@@ -1,10 +1,11 @@
 import Eyebrow from '@/components/ui/Eyebrow';
 import DevNote from '@/components/ui/DevNote';
 import { RETENTION_DAYS } from '@/lib/retention.mjs';
+import { SERVICE_PROVIDERS, PRIVACY_UPDATED, CONTACT_EMAIL } from '@/lib/privacy-info.mjs';
 
 export const metadata = {
   title: 'Privacy',
-  description: 'What Empatherapy collects, why, who can see it, how long we keep it, and how to ask us to delete it.',
+  description: 'What Empatherapy collects, why, who can see it, where it goes, how long we keep it, and how to ask us to see, change or delete it, wherever you live.',
 };
 
 export default function PrivacyPage() {
@@ -15,13 +16,19 @@ export default function PrivacyPage() {
           <Eyebrow>Privacy</Eyebrow>
           <h1>Your privacy, in plain words</h1>
           <p className="lede">We collect as little as we can. For Seekers, that is nothing at all.</p>
+          <p style={{ color: 'var(--muted)' }}>Last updated {PRIVACY_UPDATED}.</p>
         </div>
       </section>
 
       <section className="section">
         <div className="container container--narrow">
           <div className="stack" style={{ gap: '1.8rem' }}>
-            <DevNote>Retention periods confirmed by Cassidy (14 Nov 2026). Before launch: check the database provider and region named in &ldquo;Where it is kept&rdquo;, and have a privacy professional review this notice against the Australian Privacy Act.</DevNote>
+            <DevNote>Written 16 Nov 2026 to hold for people in Australia, the UK and EU, and elsewhere. A privacy professional should review it before launch for: the legal entity and address to name under &ldquo;Who we are&rdquo;; whether an EU or UK representative is needed; signed data processing agreements and transfer clauses with Supabase, Resend and Vercel; the 30-day promise; age limits; and breach notification. Providers and their locations live in lib/privacy-info.mjs, not in this page.</DevNote>
+
+            <div className="stack">
+              <h2>Who we are</h2>
+              <p>Empatherapy is run by Cassidy Dugan from Australia, and is open to people in many countries. Questions, requests and complaints about privacy all go to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, and a person reads them.</p>
+            </div>
 
             <div className="stack">
               <h2>If you are a Seeker</h2>
@@ -36,7 +43,7 @@ export default function PrivacyPage() {
               <p><strong>What we collect.</strong> Only what the application form asks for: your name, email, introduction, story, practices, qualifications, experience, location, how you work, pricing and links. We also record the time you agreed to this notice.</p>
               <p><strong>Why.</strong> To review your application, to contact you about it, and, only if you are approved and agree, to build your public profile with you. Nothing is published without a person checking it with you first.</p>
               <p><strong>Who can see it.</strong> Only the small Empatherapy team who review applications, each with their own sign-in. We do not sell or share your details, and we do not use them for marketing.</p>
-              <p><strong>Where it is kept.</strong> In a private database that the public cannot read, accessed only by our server. It is protected by individual accounts and sign-in limits.</p>
+              <p><strong>Where it is kept.</strong> In a private database that the public cannot read, run for us by one of the service providers listed under &ldquo;Where your information goes&rdquo; below. Only our server can reach it, and it is protected by individual accounts and sign-in limits.</p>
               <p><strong>How long we keep it.</strong> Declined applications are deleted {RETENTION_DAYS.declined} days after they are declined. All other applications are deleted 12 months after we last touched them, unless you have asked us to keep them for longer.</p>
               <p><strong>Spam protection.</strong> To stop automated abuse we briefly keep a scrambled (hashed) version of the network address a form was sent from, so it cannot be read back. It is deleted within {RETENTION_DAYS.ratelimits} days.</p>
             </div>
@@ -45,10 +52,10 @@ export default function PrivacyPage() {
               <h2>If you send an enquiry to an Alchemist</h2>
               <p><strong>What we collect.</strong> Your name, your email and your message, and the time you agreed to this notice. Nothing else about your device or where you are.</p>
               <p><strong>Who sees it.</strong> The Alchemist you wrote to, who replies to you directly by email, and Empatherapy&rsquo;s small team, only to keep things safe and to understand how introductions go. We do not sell it or use it for marketing.</p>
-              <p><strong>Emails.</strong> We send the Alchemist your message, send you a confirmation, and let the Empatherapy team know that an Alchemist was reached (without your message).</p>
+              <p><strong>Emails.</strong> We send the Alchemist your message, send you a confirmation, and let the Empatherapy team know that an Alchemist was reached (without your message). An email delivery service carries these, so your name, email address and message pass through it on the way, as described under &ldquo;Where your information goes&rdquo; below.</p>
               <p><strong>How long we keep it.</strong> Six months after we last touched it, then it is deleted. You can ask us to delete it sooner. Once the Alchemist has your message by email, what they do with it is between you and them.</p>
-              <p><strong>Referral codes.</strong> If you type a referral code, we note which Alchemist's code it was and the agreed discount, so your Alchemist can apply it. The Alchemist who gave you the code is told only how many people have used it, never who.</p>
-              <p><strong>If you are struggling.</strong> Empatherapy is not crisis care. In an emergency call 000, or Lifeline on 13 11 14.</p>
+              <p><strong>Referral codes.</strong> If you type a referral code, we note which Alchemist&rsquo;s code it was and the agreed discount, so your Alchemist can apply it. The Alchemist who gave you the code is told only how many people have used it, never who.</p>
+              <p><strong>If you are struggling.</strong> Empatherapy is not crisis care. In an emergency, call your local emergency number: 000 in Australia, 112 in the European Union, 999 in the UK, 911 in the United States and Canada. In Australia you can also call Lifeline on 13 11 14. Elsewhere, <a href="https://findahelpline.com" rel="noopener noreferrer">findahelpline.com</a> lists free helplines by country.</p>
             </div>
 
             <div className="stack">
@@ -62,8 +69,25 @@ export default function PrivacyPage() {
             </div>
 
             <div className="stack">
-              <h2>Your choices</h2>
-              <p>You can ask to see, correct or delete your application at any time. Email <a href="mailto:hello@empatherapy.co">hello@empatherapy.co</a> and we will do it, usually within a few days. Deleting is permanent.</p>
+              <h2>Why we may use your information</h2>
+              <p>For three reasons only. Because you asked us to do something, such as sending an enquiry or applying. Because you agreed, such as saving a shortlist or letting us publish your photos or writing. And to keep the site safe and working, such as spam protection. Where we rely on your agreement, you can take it back at any time.</p>
+            </div>
+
+            <div className="stack" id="where-it-goes">
+              <h2>Where your information goes</h2>
+              <p>A few trusted companies help us run Empatherapy. They handle information only on our behalf, to provide the service, and we do not let them use it for their own purposes. Because Empatherapy is open to people in many countries, your information may be stored or handled in a country other than the one you live in. Today, these are the companies and where they work:</p>
+              <ul className="tick-list">
+                {SERVICE_PROVIDERS.map((p) => (
+                  <li key={p.name}><span><strong>{p.name}</strong>: {p.purpose}. Located in: {p.where}.</span></li>
+                ))}
+              </ul>
+              <p>We choose providers that give written commitments to protect personal information, and where the law of your country asks for extra safeguards when information is sent abroad, we use them. We never sell information. If a company on this list changes, or one of them moves, we will update this list and the date at the top of this page.</p>
+            </div>
+
+            <div className="stack">
+              <h2>Your rights, wherever you live</h2>
+              <p>You can ask us at any time to show you what we hold about you, correct it, delete it, limit how we use it, or give you a copy you can take elsewhere. Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we will do it, usually within a few days and always within 30 days. Deleting is permanent. You do not need to give a reason.</p>
+              <p>These rights are the same for everyone, whether you live in Australia (the Privacy Act 1988), the UK or the European Union (the GDPR), or anywhere else. If you are not happy with how we handled something, please tell us first so we can put it right. You can also complain to your privacy regulator: in Australia, the Office of the Australian Information Commissioner (oaic.gov.au); in the UK, the Information Commissioner&rsquo;s Office; in the EU, the data protection authority in your country.</p>
             </div>
 
             <div className="stack">
