@@ -16,9 +16,14 @@ const step = async (label, fn) => {
 console.log(`Store setting: ${env.EMPATHERAPY_STORE || '(not set)'}`);
 if (env.EMPATHERAPY_STORE !== 'supabase') say(false, 'EMPATHERAPY_STORE is not "supabase", so this would only test local files.');
 if (!env.SUPABASE_URL) say(false, 'SUPABASE_URL is not set.');
-else if (!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(env.SUPABASE_URL)) say(false, 'SUPABASE_URL does not look like https://your-project.supabase.co');
+else if (!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(env.SUPABASE_URL)) {
+  const ref = env.SUPABASE_URL.match(/supabase\.com\/dashboard\/project\/([a-z0-9]+)/i)?.[1];
+  say(false, ref
+    ? `SUPABASE_URL is the dashboard address from the browser. The Project URL is https://${ref}.supabase.co`
+    : 'SUPABASE_URL does not look like https://your-project.supabase.co (no path, no spaces, no quote marks).');
+}
 if (!env.SUPABASE_SERVICE_ROLE_KEY) say(false, 'SUPABASE_SERVICE_ROLE_KEY is not set.');
-else if (env.SUPABASE_SERVICE_ROLE_KEY.length < 20) say(false, 'SUPABASE_SERVICE_ROLE_KEY looks too short.');
+else if (env.SUPABASE_SERVICE_ROLE_KEY.length < 40) say(false, `The secret key is only ${env.SUPABASE_SERVICE_ROLE_KEY.length} characters. A real one is much longer (a long string starting "eyJ", or one starting "sb_secret_"). Check you copied the key and not the database password.`);
 if (failed || !storeKind(env)) { console.log('\nThese settings are not ready, so nothing was tested. Fix the lines marked FAIL above and run this again.'); process.exit(1); }
 
 const store = getStore(env);
