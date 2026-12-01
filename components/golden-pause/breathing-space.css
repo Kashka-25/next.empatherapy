@@ -6,7 +6,7 @@
   --ink-deep: #4A2F0C;                       /* the title and the step that is on: 10:1 on the backdrop's lightest */
   --ink-soft: #5A4630;                       /* the other steps: above 4.5:1 on their backing */
   --line-amber: #9C661B;                     /* the lotus and the arrows (decorative) */
-  --orb-y: 56%;
+  --orb-y: 54%;                              /* wide: a little up, so the steps clear the film's buttons (golden-pause-dock.css) */
   --box: calc(0.40 * var(--stage-h));        /* the orb's ring, across, when the breath is full */
   --s: 0.58; --full: 0; --glow: 0.35; --ain: 0; --aout: 0; --leave: 0;
   position: absolute; inset: 0; z-index: 6; overflow: hidden;
@@ -15,7 +15,7 @@
   cursor: default;
 }
 .gp--square .gp-breathe {
-  --orb-y: 53%;
+  --orb-y: 51%;                              /* a little up, so the step sits above the film's buttons */
   --box: calc(0.36 * var(--stage-h));
   background-image: url("/golden-pause/breathe-square.jpg");
 }
@@ -79,7 +79,8 @@
 
 /* the four steps, as in the design; the one you are on in the deeper ink, with a honey line under it */
 .gp-breathe__steps {
-  position: absolute; left: 9%; right: 9%; top: 83%;      /* in from the corners, where the backdrop has lemon and daisies */
+  position: absolute; left: 9%; right: 9%; top: 79%;      /* in from the corners, where the backdrop has lemon and daisies,
+                                                             and above the film's buttons in the bottom corner */
   display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; margin: 0; padding: 0;
   text-align: center; isolation: isolate; transition: opacity 0.8s ease;
 }
@@ -106,7 +107,7 @@
   font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: calc(0.0158 * var(--stage-w)); line-height: 1.25;
 }
 .gp-breathe__rest {
-  position: absolute; left: 0; right: 0; top: 85%; max-width: none; text-align: center; opacity: 0;
+  position: absolute; left: 0; right: 0; top: 81%; max-width: none; text-align: center; opacity: 0;
   font-family: var(--font-display); font-style: italic; font-size: calc(0.022 * var(--stage-w)); color: var(--ink-deep);
   transition: opacity 0.8s ease;
 }
@@ -117,13 +118,18 @@
 .gp--square .gp-breathe__lotus { width: calc(0.42 * var(--stage-w)); }
 .gp--square .gp-breathe__title { font-size: calc(0.085 * var(--stage-w)); }
 .gp--square .gp-breathe__sub { font-size: calc(0.026 * var(--stage-w)); letter-spacing: 0.22em; }
-.gp--square .gp-breathe__steps { top: 82%; grid-template-columns: 1fr; }
+.gp--square .gp-breathe__steps { top: 74%; grid-template-columns: 1fr; }   /* clear of the buttons along the bottom */
 .gp--square .gp-breathe__steps::before { display: none; }   /* one step: its own backing is enough */
 .gp--square .gp-breathe__steps li::before { inset: -30% 13% -36%; }   /* and only as wide as the words need */
 .gp--square .gp-breathe__steps li[data-on="false"] { display: none; }
 .gp--square .gp-breathe__label { font-size: calc(0.042 * var(--stage-w)); }
 .gp--square .gp-breathe__line { font-size: calc(0.04 * var(--stage-w)); }
-.gp--square .gp-breathe__rest { font-size: calc(0.05 * var(--stage-w)); }
+.gp--square .gp-breathe__rest { top: 76%; font-size: calc(0.05 * var(--stage-w)); }
+@media (max-width: 380px) {
+  /* the smallest phones: the buttons take a larger share of the frame's height, so the step sits a little higher */
+  .gp--square .gp-breathe__steps { top: 70%; }
+  .gp--square .gp-breathe__rest { top: 72%; }
+}
 
 /* ---------- the button that opens it, beside the film's own controls ----------
    Offered whenever the film is not running (at the end, on the calm still, when paused, or when autoplay was refused).
