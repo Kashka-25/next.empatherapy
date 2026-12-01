@@ -21,7 +21,7 @@ export default function PrivacyPage() {
       <section className="section">
         <div className="container container--narrow">
           <div className="stack" style={{ gap: '1.8rem' }}>
-            <DevNote>Retention periods confirmed by Cassidy (14 Nov 2026). Before launch: check the database provider and region named in &ldquo;Where it is kept&rdquo;, and have a privacy professional review this notice against the Australian Privacy Act.</DevNote>
+            <DevNote>Retention periods confirmed by Cassidy (14 Nov 2026). The database (Supabase, Singapore) and email (Resend, Ireland) are now named below (16 Nov 2026), and both are outside Australia, which a privacy professional should look at under the Australian Privacy Act before launch.</DevNote>
 
             <div className="stack">
               <h2>If you are a Seeker</h2>
@@ -36,7 +36,7 @@ export default function PrivacyPage() {
               <p><strong>What we collect.</strong> Only what the application form asks for: your name, email, introduction, story, practices, qualifications, experience, location, how you work, pricing and links. We also record the time you agreed to this notice.</p>
               <p><strong>Why.</strong> To review your application, to contact you about it, and, only if you are approved and agree, to build your public profile with you. Nothing is published without a person checking it with you first.</p>
               <p><strong>Who can see it.</strong> Only the small Empatherapy team who review applications, each with their own sign-in. We do not sell or share your details, and we do not use them for marketing.</p>
-              <p><strong>Where it is kept.</strong> In a private database that the public cannot read, accessed only by our server. It is protected by individual accounts and sign-in limits.</p>
+              <p><strong>Where it is kept.</strong> In a private database run by Supabase, in Singapore, which means your information is stored outside Australia. The public cannot read it, and only our server can reach it. It is protected by individual accounts and sign-in limits.</p>
               <p><strong>How long we keep it.</strong> Declined applications are deleted {RETENTION_DAYS.declined} days after they are declined. All other applications are deleted 12 months after we last touched them, unless you have asked us to keep them for longer.</p>
               <p><strong>Spam protection.</strong> To stop automated abuse we briefly keep a scrambled (hashed) version of the network address a form was sent from, so it cannot be read back. It is deleted within {RETENTION_DAYS.ratelimits} days.</p>
             </div>
@@ -45,7 +45,7 @@ export default function PrivacyPage() {
               <h2>If you send an enquiry to an Alchemist</h2>
               <p><strong>What we collect.</strong> Your name, your email and your message, and the time you agreed to this notice. Nothing else about your device or where you are.</p>
               <p><strong>Who sees it.</strong> The Alchemist you wrote to, who replies to you directly by email, and Empatherapy&rsquo;s small team, only to keep things safe and to understand how introductions go. We do not sell it or use it for marketing.</p>
-              <p><strong>Emails.</strong> We send the Alchemist your message, send you a confirmation, and let the Empatherapy team know that an Alchemist was reached (without your message).</p>
+              <p><strong>Emails.</strong> We send the Alchemist your message, send you a confirmation, and let the Empatherapy team know that an Alchemist was reached (without your message). These emails are delivered by a service called Resend, whose servers are in Ireland, so your name, email address and message pass through them on the way. The database that holds your enquiry is run by Supabase, in Singapore.</p>
               <p><strong>How long we keep it.</strong> Six months after we last touched it, then it is deleted. You can ask us to delete it sooner. Once the Alchemist has your message by email, what they do with it is between you and them.</p>
               <p><strong>Referral codes.</strong> If you type a referral code, we note which Alchemist's code it was and the agreed discount, so your Alchemist can apply it. The Alchemist who gave you the code is told only how many people have used it, never who.</p>
               <p><strong>If you are struggling.</strong> Empatherapy is not crisis care. In an emergency call 000, or Lifeline on 13 11 14.</p>
