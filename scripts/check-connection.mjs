@@ -37,7 +37,17 @@ const png = Uint8Array.from(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAA
 const imgId = newImageId('png');
 await step('Photo bucket: write a test image', async () => { await blobs.put(imgId, png, 'image/png'); });
 await step('Photo bucket: read it back', async () => { const r = await blobs.get(imgId); if (!r || r.bytes.length !== png.length) throw new Error('The image did not come back.'); });
-await step('Photo bucket: delete it', async () => { await blobs.remove(imgId); if (await blobs.get(imgId)) throw new Error('The image is still there.'); });
+// Deleting should make a photo disappear for good, so this step looks closely: it records what the delete request said,
+// then checks for up to 20 seconds in case the storage service is slow to let go of a cached copy.
+await step('Photo bucket: delete it', async () => {
+  const removed = await blobs.remove(imgId);
+  let seconds = 0;
+  while (await blobs.get(imgId)) {
+    if (seconds >= 20) throw new Error(`The image is still there after 20 seconds. The delete request reported: ${removed ? 'deleted' : 'nothing deleted'}.`);
+    await new Promise((r) => setTimeout(r, 2000)); seconds += 2;
+  }
+  if (seconds) console.log(`      (the delete request reported: ${removed ? 'deleted' : 'nothing deleted'}; the image took about ${seconds} seconds to disappear)`);
+});
 
 console.log(failed ? '\nSomething did not work. Nothing was left behind except possibly a test record. Check the lines above.' : '\nAll good: the database and the photo bucket both work with these settings.');
 process.exit(failed ? 1 : 0);
