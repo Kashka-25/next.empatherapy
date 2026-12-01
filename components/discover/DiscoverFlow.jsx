@@ -163,7 +163,7 @@ function Results({ r, restart, back, modalities }) {
           {r.alchemists.map((x) => <AlchemistResult key={x.alchemist.id} x={x} modalities={modalities} />)}
         </div>
       ) : (
-        <p>We couldn&rsquo;t find an Alchemist who matches your practical needs just yet. Here are some practices you might still enjoy learning about.</p>
+        <p>We couldn&rsquo;t find an Alchemist who matches your practical needs just yet. Empatherapy is still welcoming its first Alchemists, so the circle is small right now, and <Link href="/alchemists" className="link-arrow">you can see who is here</Link>. Here are some practices you might still enjoy learning about.</p>
       )}
 
       {r.modalities.length ? (

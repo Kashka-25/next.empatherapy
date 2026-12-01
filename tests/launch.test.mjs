@@ -56,7 +56,11 @@ test('fictional examples and unconfirmed items block, and are named without secr
   const demo = { id: 'd1', name: 'Example One', demo: true };
   const unsure = { ...real, id: 'a2', name: 'Unsure Person', qualifications: [{ title: 'Cert', confirm: true }] };
   const c = launchChecks({ env: goodEnv, accounts: [], alchemists: [demo, real, unsure] });
-  assert.match(by(c, 'examples').detail, /1 fictional example is/);
+  assert.match(by(c, 'examples').detail, /1 fictional example is still visible/);
+  assert.equal(by(c, 'examples').status, 'todo');
+  const off = launchChecks({ env: { ...goodEnv, EMPATHERAPY_EXAMPLES: 'off' }, accounts: [], alchemists: [demo, real] });
+  assert.equal(by(off, 'examples').status, 'ready', 'hiding the examples with the setting counts as done');
+  assert.match(by(off, 'examples').detail, /switched off/);
   assert.equal(by(c, 'confirm-items').status, 'todo');
   assert.match(by(c, 'confirm-items').detail, /Unsure Person/);
   assert.ok(!by(c, 'confirm-items').detail.includes('Real Person'));
