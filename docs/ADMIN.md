@@ -99,7 +99,7 @@ The code is ready. These steps need a person with the accounts, and none has bee
 5. **Confirm the privacy notice and the retention rule**, and have a privacy professional read `/privacy`.
 6. **Back up** the database and test a restore (Supabase has scheduled backups on paid plans; otherwise export regularly).
 7. Use HTTPS only (the session cookie is `Secure` in production).
-8. Remove the six fictional example profiles before any public launch.
+8. Hide the six fictional example profiles before any public launch: set **`EMPATHERAPY_EXAMPLES=off`** in the host's settings and redeploy. Only the exact word `off` does it; nothing is deleted, so they come back if you remove the setting. They disappear from the directory, profiles, discovery, shortlist, sitemap and enquiries. With only one or two real Alchemists the directory also drops its search filters, drops the "examples are fictional" note, and says Empatherapy is just beginning. The launch checklist counts the examples as hidden once the setting is on.
 
 ## Email (for enquiries)
 When an Alchemist has a login, their enquiry email also links them to the enquiry in their space.

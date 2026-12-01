@@ -7,7 +7,7 @@ import { filterAlchemists, curatedOrder } from '@/lib/directory.mjs';
 const FORMATS = [{ v: '', l: 'Any format' }, { v: 'online', l: 'Online' }, { v: 'in-person', l: 'In person' }, { v: 'hybrid', l: 'Both online and in person' }];
 const PRICES = [{ v: '', l: 'Any price' }, { v: '90', l: 'Up to $90' }, { v: '150', l: 'Up to $150' }, { v: '200', l: 'Up to $200' }];
 
-export default function Directory({ alchemists, modalities, locations }) {
+export default function Directory({ alchemists, modalities, locations, showFilters = true }) {
   const [f, setF] = useState({ query: '', modality: '', format: '', location: '', maxPrice: '' });
   const set = (k) => (e) => setF((s) => ({ ...s, [k]: e.target.value }));
   const results = useMemo(() => curatedOrder(filterAlchemists(alchemists, f, modalities)), [alchemists, modalities, f]);
@@ -15,7 +15,7 @@ export default function Directory({ alchemists, modalities, locations }) {
 
   return (
     <div>
-      <form className="filters" role="search" aria-label="Search Alchemists" onSubmit={(e) => e.preventDefault()}>
+      {showFilters ? <form className="filters" role="search" aria-label="Search Alchemists" onSubmit={(e) => e.preventDefault()}>
         <div className="field">
           <label htmlFor="q" className="filter-label">Search by name, practice or what you are curious about</label>
           <input id="q" type="search" value={f.query} onChange={set('query')} placeholder="For example: breath, grief, rest, nature" />
@@ -36,12 +36,14 @@ export default function Directory({ alchemists, modalities, locations }) {
           <div><label htmlFor="price" className="filter-label">Price from</label>
             <select id="price" value={f.maxPrice} onChange={set('maxPrice')}>{PRICES.map((o) => <option key={o.v} value={o.v}>{o.l}</option>)}</select></div>
         </div>
-      </form>
+      </form> : null}
 
-      <div className="results-bar" aria-live="polite">
-        <span>{results.length === 1 ? '1 Alchemist' : `${results.length} Alchemists`}{active ? ' match' : ''}</span>
-        {active ? <button type="button" className="btn btn--soft btn--sm" onClick={() => setF({ query: '', modality: '', format: '', location: '', maxPrice: '' })}>Clear filters</button> : null}
-      </div>
+      {showFilters ? (
+        <div className="results-bar" aria-live="polite">
+          <span>{results.length === 1 ? '1 Alchemist' : `${results.length} Alchemists`}{active ? ' match' : ''}</span>
+          {active ? <button type="button" className="btn btn--soft btn--sm" onClick={() => setF({ query: '', modality: '', format: '', location: '', maxPrice: '' })}>Clear filters</button> : null}
+        </div>
+      ) : null}
 
       {results.length ? (
         <div className="grid-cards">{results.map((a) => <AlchemistCard key={a.id} alchemist={a} modalities={modalities} />)}</div>
