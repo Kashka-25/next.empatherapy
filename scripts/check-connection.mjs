@@ -37,16 +37,32 @@ const png = Uint8Array.from(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAA
 const imgId = newImageId('png');
 await step('Photo bucket: write a test image', async () => { await blobs.put(imgId, png, 'image/png'); });
 await step('Photo bucket: read it back', async () => { const r = await blobs.get(imgId); if (!r || r.bytes.length !== png.length) throw new Error('The image did not come back.'); });
-// Deleting should make a photo disappear for good, so this step looks closely: it records what the delete request said,
-// then checks for up to 20 seconds in case the storage service is slow to let go of a cached copy.
+// Deleting must make a photo disappear for good, so this step asks the storage service three different ways:
+//   1. the normal read (which a cache in front of the service may keep answering for a while),
+//   2. a read with a throwaway cache-busting address, and
+//   3. the service's own listing of what is in the bucket (the source of truth).
+// It only fails if the service itself still has the image. A leftover cached copy is reported but is not a failure,
+// because the site never serves a photo straight from the bucket: /media only serves photos still on a public profile.
 await step('Photo bucket: delete it', async () => {
   const removed = await blobs.remove(imgId);
-  let seconds = 0;
-  while (await blobs.get(imgId)) {
-    if (seconds >= 20) throw new Error(`The image is still there after 20 seconds. The delete request reported: ${removed ? 'deleted' : 'nothing deleted'}.`);
+  const call = (path, init = {}) => fetch(`${env.SUPABASE_URL.replace(/\/+$/, '')}/storage/v1/${path}`, { ...init, headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`, 'Content-Type': 'application/json' }, cache: 'no-store' });
+  const listed = async () => {
+    const res = await call('object/list/alchemist-photos', { method: 'POST', body: JSON.stringify({ prefix: '', search: imgId, limit: 10 }) });
+    if (!res.ok) throw new Error(`Could not ask the bucket for its listing (${res.status}).`);
+    return (await res.json()).some((o) => o.name === imgId);
+  };
+  const freshRead = async () => (await call(`object/alchemist-photos/${imgId}?cb=${Date.now()}`)).ok;
+  let seconds = 0, plainStillThere = true;
+  for (;;) {
+    plainStillThere = Boolean(await blobs.get(imgId));
+    if (!plainStillThere || seconds >= 20) break;
     await new Promise((r) => setTimeout(r, 2000)); seconds += 2;
   }
-  if (seconds) console.log(`      (the delete request reported: ${removed ? 'deleted' : 'nothing deleted'}; the image took about ${seconds} seconds to disappear)`);
+  const inListing = await listed();
+  const freshStillThere = await freshRead();
+  const facts = `delete request: ${removed ? 'deleted' : 'nothing deleted'}; bucket listing: ${inListing ? 'STILL LISTED' : 'not listed'}; fresh read: ${freshStillThere ? 'STILL READABLE' : 'not found'}; normal read after ${seconds}s: ${plainStillThere ? 'still returned it (a cached copy)' : 'not found'}`;
+  if (inListing || freshStillThere) throw new Error(`The storage service still has the image. ${facts}`);
+  if (plainStillThere) console.log(`      The image is really gone from the bucket, but a normal read still returned a cached copy. ${facts}`);
 });
 
 console.log(failed ? '\nSomething did not work. Nothing was left behind except possibly a test record. Check the lines above.' : '\nAll good: the database and the photo bucket both work with these settings.');
