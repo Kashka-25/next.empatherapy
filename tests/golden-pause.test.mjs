@@ -226,6 +226,8 @@ test('the logo is the teacup beside Cassidy\'s title artwork, in the header and 
   // the film's title has no chamomile flower (Cassidy, 1 Dec 2026), so it is narrower than the artwork (1854 px)
   // and drawn smaller across, which keeps its letters the size they were
   assert.match(layers, /^TITLE_DAISY = False/m);
+  assert.match(layers, /^LOGO_DAISY = False/m, 'the logo matches the title');
+  assert.ok(letters[0] < 1200, `the logo's layers are trimmed where the daisy was (${letters})`);
   assert.ok(title[0] < 1854 && title[1] === 364, `the title is trimmed where the daisy was (${title})`);
   assert.ok(Math.abs(cues.layout.wide.wordmark.widthFrac - 0.4 * title[0] / 1854) < 0.0005, 'wide: the letters keep their size');
   assert.ok(Math.abs(cues.layout.square.wordmark.widthFrac - 0.62 * title[0] / 1854) < 0.0005, 'square: the letters keep their size');
@@ -252,7 +254,7 @@ test('the header fits: the logo never gives way, links stay on one line, and the
   const css = read('app/globals.css');
   assert.match(css, /\.site-nav \.wordmark \{ flex: none; \}/, 'the logo keeps its size');
   assert.match(css, /\.nav-links a\.nav-link, \.nav-links \.btn \{ white-space: nowrap; \}/, 'no label breaks onto two lines');
-  // Logo (about 258px) + 16px + seven items (about 746px) + six 1.5rem gaps + two 32px gutters is about 1,230px.
+  // Logo (about 250px) + 16px + seven items (about 746px) + six 1.5rem gaps + two 32px gutters is about 1,220px.
   assert.match(css, /\.nav-links \{ display: flex; align-items: center; gap: 1\.5rem; \}/);
   const breakpoint = Number(css.match(/@media \(max-width: (\d+)px\) \{\s*\.nav-toggle \{ display: inline-block; \}/)[1]);
   assert.ok(breakpoint >= 1230, `the Menu button shows below ${breakpoint}px`);

@@ -24,7 +24,7 @@ SRC = os.path.join(HERE, 'source', 'wordmark.png')
 PUB = os.path.join(HERE, '..', '..', 'public')
 
 TITLE_DAISY = False      # Cassidy, 1 Dec 2026: the film's title without the chamomile flower
-LOGO_DAISY = True        # the logo in the header and footer keeps it
+LOGO_DAISY = False       # Cassidy, 1 Dec 2026: the logo matches the title
 OUTLINE_PX = 12          # the white outline is a few pixels wide; never flood further than this
 LIGHT = 185.0            # luminance above which a pixel can be outline
 BROWN_AXIS_TOL = 38.0    # distance from the brown-to-white line that still counts as letter or outline
@@ -160,11 +160,11 @@ def main():
     title = save_rgba(out_c[:, :tw], out_a[:, :tw, 0], os.path.join(PUB, 'golden-pause', 'wordmark.webp'))
 
     # a check picture: letters green on parchment, brown on parchment, cream on the footer green
-    def over(bg, letter_col, scale_w=LETTERS_W):
+    def over(bg, letter_col):
         L = np.asarray(lm).astype(np.float64) / 255.0
         F = np.asarray(fl).astype(np.float64) / 255.0
         h = L.shape[0]
-        out = np.empty((h, scale_w, 3)); out[:] = np.array(bg) / 255.0
+        out = np.empty((h, L.shape[1], 3)); out[:] = np.array(bg) / 255.0
         out = out * (1 - L[..., 3:4]) + np.array(letter_col) / 255.0 * L[..., 3:4]
         out = out * (1 - F[..., 3:4]) + F[..., :3] * F[..., 3:4]
         return (out * 255).round().astype(np.uint8)
