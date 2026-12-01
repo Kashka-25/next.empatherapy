@@ -94,7 +94,7 @@ Without a session secret of 32+ characters the admin stays off. There is no defa
 The code is ready. These steps need a person with the accounts, and none has been done:
 1. **Create a Supabase project.** Choose a region (Sydney is closest) and write it into `/privacy`.
 2. **Run `supabase/schema.sql`** in the Supabase SQL editor. It creates one table with row-level security **on** and **no policies**, so the public and signed-in roles can read and write nothing, and a **private** `alchemist-photos` storage bucket. Only the server's service-role key can reach either.
-3. **Set secrets in the host's settings only** (never in the repo, never in a `NEXT_PUBLIC_` variable): `EMPATHERAPY_STORE=supabase`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_SESSION_SECRET` (32+ random characters) and, for first sign-in only, `ADMIN_PASSWORD_HASH`.
+3. **Set secrets in the host's settings only** (never in the repo, never in a `NEXT_PUBLIC_` variable): `EMPATHERAPY_STORE=supabase`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_SESSION_SECRET` (32+ random characters) and, for first sign-in only, `ADMIN_PASSWORD_HASH`. **Check the connection** before deploying: set `EMPATHERAPY_STORE`, `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in your own terminal for that one session (not in a file in the repo) and run `npm run check:connection`. It writes, reads back and deletes one test record and one test image, and never prints a secret.
 4. **Create the first owner account**, then delete `ADMIN_PASSWORD_HASH` from the host.
 5. **Confirm the privacy notice and the retention rule**, and have a privacy professional read `/privacy`.
 6. **Back up** the database and test a restore (Supabase has scheduled backups on paid plans; otherwise export regularly).
