@@ -221,7 +221,31 @@ test('the logo is the teacup beside Cassidy\'s title artwork, in the header and 
   assert.match(read('components/golden-pause/GoldenPause.jsx'), new RegExp(`src="/golden-pause/wordmark\\.webp" alt="Empatherapy" width="${title[0]}" height="${title[1]}"`));
   assert.deepEqual(readFileSync(new URL('../public/golden-pause/wordmark.webp', import.meta.url)),
     readFileSync(new URL('../film/golden-pause/preview/wordmark.webp', import.meta.url)), 'the preview has the same title');
-  assert.match(read('film/golden-pause/wordmark_layers.py'), /SRC = os\.path\.join\(HERE, 'source', 'wordmark\.png'\)/, 'made from Cassidy\'s artwork');
+  const layers = read('film/golden-pause/wordmark_layers.py');
+  assert.match(layers, /SRC = os\.path\.join\(HERE, 'source', 'wordmark\.png'\)/, 'made from Cassidy\'s artwork');
+  // the film's title has no chamomile flower (Cassidy, 1 Dec 2026), so it is narrower than the artwork (1854 px)
+  // and drawn smaller across, which keeps its letters the size they were
+  assert.match(layers, /^TITLE_DAISY = False/m);
+  assert.ok(title[0] < 1854 && title[1] === 364, `the title is trimmed where the daisy was (${title})`);
+  assert.ok(Math.abs(cues.layout.wide.wordmark.widthFrac - 0.4 * title[0] / 1854) < 0.0005, 'wide: the letters keep their size');
+  assert.ok(Math.abs(cues.layout.square.wordmark.widthFrac - 0.62 * title[0] / 1854) < 0.0005, 'square: the letters keep their size');
+});
+
+test('on the homepage the caption and the controls sit inside the picture, along its bottom edge', () => {
+  const jsx = read('components/golden-pause/GoldenPause.jsx');
+  assert.match(jsx, /import '\.\/golden-pause\.css';\s*import '\.\/golden-pause-dock\.css';/, 'the dock styles come after the shared stage styles');
+  assert.match(jsx, /\{space \? null : \(\s*<p className="gp__caption">/, 'while the breathing space shows its own heading, the caption steps aside');
+  const dock = strip(read('components/golden-pause/golden-pause-dock.css'));
+  assert.match(dock, /\.gp \.gp__bar \{ position: absolute;[^}]*bottom: var\(--dock-inset\);/, 'the bar lies over the frame\'s bottom edge');
+  assert.match(dock, /\.gp \.gp__bar > \* \{ pointer-events: auto; \}/, 'only the caption and buttons take clicks');
+  assert.match(dock, /\.gp--square \.gp-btn:not\(\.gp-btn--breathe\) \.gp-btn__label \{ position: absolute; width: 1px;/, 'phone buttons keep their names for screen readers');
+  // the shared stage styles (the preview's) still put the bar under the frame; only the homepage moves it
+  assert.match(strip(siteCss), /\.gp__bar \{ display: flex;/);
+  // room for the bar: the breathing steps sit higher than they did (83% wide, 82% square), the phone tagline too
+  const bs = read('components/golden-pause/breathing-space.css');
+  assert.match(bs, /\.gp-breathe__steps \{\s*position: absolute; left: 9%; right: 9%; top: 79%;/);
+  assert.match(bs, /\.gp--square \.gp-breathe__steps \{ top: 74%;/);
+  assert.ok(cues.layout.square.tagline.centerPost <= 0.815, 'the phone tagline sits above the buttons');
 });
 
 test('the header fits: the logo never gives way, links stay on one line, and the Menu takes over before they would not fit', () => {

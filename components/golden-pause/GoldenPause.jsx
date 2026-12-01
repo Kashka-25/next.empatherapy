@@ -4,6 +4,7 @@ import cues from '@/film/golden-pause/cues.json';
 // The player is shared with the film's preview (film/golden-pause/preview), where it is tested in a real browser.
 import GoldenPausePlayer from '@/film/golden-pause/preview/player.js';
 import './golden-pause.css';
+import './golden-pause-dock.css';
 import BreathingSpace from './BreathingSpace';
 
 // Start the player before the first paint, so the no-player still never flashes up on a client-side visit.
@@ -109,7 +110,7 @@ export default function GoldenPause({ skipTo }) {
                 the teacup; the tagline settles under the cup. */}
             <div className="gp__welcome" aria-hidden="true">
               <div className="gp__wm-track" data-gp="wordmark-track">
-                <img className="gp__wordmark" data-gp="wordmark" src="/golden-pause/wordmark.webp" alt="Empatherapy" width="1854" height="364" decoding="async" />
+                <img className="gp__wordmark" data-gp="wordmark" src="/golden-pause/wordmark.webp" alt="Empatherapy" width="1777" height="364" decoding="async" />
               </div>
               <p className="gp__tagline" data-gp="tagline">Discover new pathways to yourself.</p>
             </div>
@@ -124,12 +125,16 @@ export default function GoldenPause({ skipTo }) {
             </span>
           </div>
 
+          {/* Inside the picture, along its bottom edge (golden-pause-dock.css): the caption on the left, the controls on
+              the right. While the breathing space shows, its own heading names it, so the caption steps aside. */}
           <div className="gp__bar">
-            <p className="gp__caption"><b>The Golden Pause</b> <span>{space === 'open' ? 'breathe along if you like, or in your own way' : space === 'intro' ? 'one breath, then the honey film, just if you like' : '13 seconds, just if you like'}</span></p>
+            {space ? null : (
+              <p className="gp__caption"><b>The Golden Pause</b> <span>13 seconds, just if you like</span></p>
+            )}
             <div className="gp__controls" role="group" aria-label="Film controls">
               <button type="button" className="gp-btn gp-btn--breathe" onClick={() => setSpace((s) => (s === 'open' ? null : 'open'))}>
                 <svg className="gp-ico gp-ico--orb" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><circle cx="12" cy="12" r="8.2" strokeDasharray="2.6 2.4" /></svg>
-                <span className="gp-btn__label">{space === 'open' ? 'Finish' : 'Breathe with us'}</span>
+                <span className="gp-btn__label">{space === 'open' ? 'Finish' : <>Breathe<span className="gp-btn__more"> with us</span></>}</span>
               </button>
               <button type="button" className="gp-btn" data-gp="toggle" data-state="pause">
                 <svg className="gp-ico gp-ico--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6.5v11M15 6.5v11" /></svg>

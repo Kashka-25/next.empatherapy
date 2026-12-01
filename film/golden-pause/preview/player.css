@@ -83,7 +83,7 @@ a { color: inherit; text-decoration: none; }
   --stage-w: 100cqw;
   --stage-h: 56.25cqw;
   --gp-bl-center: 0.93;     /* layout.wide.breathLines.center */
-  --gp-wm-frac: 0.4;       /* layout.wide.wordmark.widthFrac (of the stage width) */
+  --gp-wm-frac: 0.3834;    /* layout.wide.wordmark.widthFrac (of the stage width) */
   --gp-tagline-y: 0.865;    /* layout.wide.tagline.centerPost */
   --band-margin: 6px;       /* the least room left under the permission line */
   --line-size: clamp(0.95rem, 2.05cqw, 1.75rem);
@@ -95,8 +95,8 @@ a { color: inherit; text-decoration: none; }
 .gp--square {
   --stage-h: 100cqw;
   --gp-bl-center: 0.9;      /* layout.square.breathLines.center */
-  --gp-wm-frac: 0.62;       /* layout.square.wordmark.widthFrac (of the stage width) */
-  --gp-tagline-y: 0.85;     /* layout.square.tagline.centerPost */
+  --gp-wm-frac: 0.5943;    /* layout.square.wordmark.widthFrac (of the stage width) */
+  --gp-tagline-y: 0.815;    /* layout.square.tagline.centerPost */
   --line-size: clamp(1rem, 4.6cqw, 1.6rem);
   /* small enough that the permission line stays on one line down to a 320px phone: on two lines the band
      would have to rise into the name */

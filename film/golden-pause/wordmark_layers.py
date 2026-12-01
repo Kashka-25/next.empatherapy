@@ -23,10 +23,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'source', 'wordmark.png')
 PUB = os.path.join(HERE, '..', '..', 'public')
 
+TITLE_DAISY = False      # Cassidy, 1 Dec 2026: the film's title without the chamomile flower
+LOGO_DAISY = True        # the logo in the header and footer keeps it
 OUTLINE_PX = 12          # the white outline is a few pixels wide; never flood further than this
 LIGHT = 185.0            # luminance above which a pixel can be outline
 BROWN_AXIS_TOL = 38.0    # distance from the brown-to-white line that still counts as letter or outline
 DAISY_BOX = (1672, 176)  # x, y from which the daisy sits (to the right edge and the bottom)
+BRANCH_TAPER = (1660, 1700)   # without the daisy, its branch tapers from this x to a tip at this x
+LEAVES = [(1588, 222, 1636, 306), (1588, 306, 1714, 354)]   # the two leaves' boxes (x0, y0, x1, y1): upper, lower
 LETTERS_W = 1200         # the mask and flower are drawn at most ~700 px wide on screen (3x a 230 px logo)
 
 
@@ -81,6 +85,44 @@ def main():
     flower_w = np.where(flower_area & ~halo, 1.0 - letter_w, 0.0)
     flower_a = al * flower_w
 
+    # Without the daisy: the leaves stay (the green pixels), the daisy goes, and the short branch that ran into it,
+    # cut off where the petals covered it, tapers to a stem tip instead.
+    def without_daisy(letters_a, flower_a):
+        la, fa = letters_a.copy(), np.zeros_like(flower_a)
+        for x0, y0, x1, y1 in LEAVES:                     # the two leaves, and nothing of the daisy
+            fa[y0:y1, x0:x1] = (flower_a * green)[y0:y1, x0:x1]
+        dark = (al > 0.5) & (np.linalg.norm(rgb - brown, axis=-1) < 60)
+        xs, cs, hs = [], [], []
+        for x in range(1642, 1691):                       # the branch: the lowest dark run in rows 268..310
+            rows = np.nonzero(dark[268:311, x])[0] + 268
+            if not len(rows): continue
+            run = [rows[-1]]
+            for y in rows[::-1][1:]:
+                if y == run[-1] - 1: run.append(y)
+                else: break
+            xs.append(x); cs.append((run[0] + run[-1]) / 2); hs.append((run[0] - run[-1] + 1) / 2)
+        slope, icpt = np.polyfit(xs, cs, 1)
+        h0 = float(np.median(hs))
+        x_from, tip = BRANCH_TAPER
+        yy = np.arange(H)[:, None]
+        for x in range(x_from, min(W, tip + 24)):
+            yc = icpt + slope * x
+            w = h0 * max(0.0, (tip - x) / (tip - x_from)) ** 0.9
+            near = np.abs(yy[:, 0] - yc) <= 12             # only the branch, never the y above it
+            keep = np.clip(w + 0.6 - np.abs(yy[:, 0] - yc), 0, 1) if x < tip else np.zeros(H)
+            la[near, x] *= keep[near]
+        # In the daisy's area, the letters layer also caught a few soft pixels of the petals' gold outline (the daisy
+        # covered them). Keep only what lies within 2 px of the solid brown of the "y" and the branch.
+        solid_brown = dark.copy()
+        for _ in range(2):
+            g2 = solid_brown.copy()
+            g2[1:, :] |= solid_brown[:-1, :]; g2[:-1, :] |= solid_brown[1:, :]
+            g2[:, 1:] |= solid_brown[:, :-1]; g2[:, :-1] |= solid_brown[:, 1:]
+            solid_brown = g2
+        box = np.zeros_like(solid_brown); box[DAISY_BOX[1]:, DAISY_BOX[0]:] = True
+        la[box & ~solid_brown] = 0.0
+        return la, fa
+
     def save_rgba(rgb_, alpha, path, width=None):
         im = Image.fromarray(np.dstack([np.clip(rgb_, 0, 255), np.clip(alpha * 255, 0, 255)]).round().astype(np.uint8), 'RGBA')
         if width and width < im.width:
@@ -95,18 +137,27 @@ def main():
         im.save(path, 'WEBP', lossless=True, quality=100, method=6)
         return im
 
+    def trimmed_width(*alphas):
+        """Without the daisy the artwork ends sooner: keep as much room on the right as on the left, so the image's
+        centre stays the name's centre."""
+        cols = np.nonzero(np.maximum.reduce(alphas).max(axis=0) > 0.02)[0]
+        return int(min(W, cols[-1] + 1 + cols[0]))
+
     os.makedirs(os.path.join(PUB, 'brand'), exist_ok=True)
     white_rgb = np.full_like(rgb, 255.0)
-    lm = save_rgba(white_rgb, letters_a, os.path.join(PUB, 'brand', 'name-letters.webp'), LETTERS_W)
-    fl = save_rgba(rgb, flower_a, os.path.join(PUB, 'brand', 'name-flower.webp'), LETTERS_W)
+    logo_l, logo_f = (letters_a, flower_a) if LOGO_DAISY else without_daisy(letters_a, flower_a)
+    lw = trimmed_width(logo_l, logo_f)
+    lm = save_rgba(white_rgb[:, :lw], logo_l[:, :lw], os.path.join(PUB, 'brand', 'name-letters.webp'), round(LETTERS_W * lw / W))
+    fl = save_rgba(rgb[:, :lw], logo_f[:, :lw], os.path.join(PUB, 'brand', 'name-flower.webp'), round(LETTERS_W * lw / W))
 
-    # the film's title: the letters in the artwork's own brown, with the daisy, outline removed, at full size
-    title_rgb = np.where(letters_a[..., None] >= flower_a[..., None] - 1e-9, brown, rgb)
-    # composite letters (brown) under the flower layer, premultiplied
-    la, fa = letters_a[..., None], flower_a[..., None]
+    # the film's title: the letters in the artwork's own brown over the leaves (and the daisy, if it has one),
+    # outline removed, at full size
+    title_l, title_f = (letters_a, flower_a) if TITLE_DAISY else without_daisy(letters_a, flower_a)
+    la, fa = title_l[..., None], title_f[..., None]
     out_a = fa + la * (1 - fa)
-    out_c = (rgb * fa + brown * la * (1 - fa)) / np.maximum(out_a, 1e-6)
-    save_rgba(np.where(out_a > 0, out_c, title_rgb), out_a[..., 0], os.path.join(PUB, 'golden-pause', 'wordmark.webp'))
+    out_c = np.where(out_a > 0, (rgb * fa + brown * la * (1 - fa)) / np.maximum(out_a, 1e-6), brown)
+    tw = trimmed_width(title_l, title_f)
+    title = save_rgba(out_c[:, :tw], out_a[:, :tw, 0], os.path.join(PUB, 'golden-pause', 'wordmark.webp'))
 
     # a check picture: letters green on parchment, brown on parchment, cream on the footer green
     def over(bg, letter_col, scale_w=LETTERS_W):
@@ -122,7 +173,8 @@ def main():
     Image.fromarray(np.vstack(rows)).save(os.path.join(HERE, 'work', 'name-preview.png'))
 
     print('brown', brown.round(1), 'outline px removed', int(halo.sum()), 'letters px', int((letters_a > 0.5).sum()),
-          'flower px', int((flower_a > 0.5).sum()), 'mask size', lm.size)
+          'flower px', int((flower_a > 0.5).sum()), 'logo size', lm.size, 'title size', title.size,
+          'title aspect', round(title.size[0] / title.size[1], 4))
     for p in ('brand/name-letters.webp', 'brand/name-flower.webp', 'golden-pause/wordmark.webp'):
         print(p, os.path.getsize(os.path.join(PUB, p)), 'B')
 
