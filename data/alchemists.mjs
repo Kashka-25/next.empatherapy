@@ -109,7 +109,7 @@ export const alchemists = [
       from: 0,
       sessions: [
         // Cassidy, 21 Dec 2026: "lowest price will donation based for those wanting a quick friend for relief"; "sometimes all we need is love from a compassionate and trained ear that isn't clinical nor having to wait". 15 minutes (her word).
-        { title: 'A friendly ear', duration: '15 min', price: 'By donation', description: 'Sometimes all we need is love from a compassionate, trained ear: not clinical, and without a wait. Pay what you feel the time was worth. Not crisis care.' },
+        { title: 'IntoTheLighthouse', duration: '15 min', price: 'By donation', description: 'Sometimes all we need is love from a compassionate, trained ear: not clinical, and without a wait. Pay what you feel the time was worth. Not crisis care.' },
         { title: 'Trial session', duration: '30 min', price: '$110', description: 'A gentle introduction to working together.', confirm: true },
         { title: 'One-to-one session', duration: '60 min', price: '$220', description: 'Open conversation with reflective and body-aware practices, plus a follow-up check-in.', confirm: true },
       ],

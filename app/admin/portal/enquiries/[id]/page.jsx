@@ -28,6 +28,7 @@ export default async function PortalEnquiry({ params, searchParams }) {
         <section className="admin-card stack" aria-label="Enquiry">
           <dl className="admin-dl">
             <div><dt>Message</dt><dd style={{ whiteSpace: 'pre-wrap' }}>{e.message}</dd></div>
+            {e.session ? <div><dt>Session they would like</dt><dd>{e.session}</dd></div> : null}
             {e.where ? <div><dt>Where they are</dt><dd>{e.where}</dd></div> : null}
             {e.meet ? <div><dt>How they would like to meet</dt><dd>{MEET_OPTIONS[e.meet] ?? e.meet}</dd></div> : null}
             <div><dt>Their email</dt><dd><a href={`mailto:${e.email}`} className="link-arrow">{e.email}</a></dd></div>

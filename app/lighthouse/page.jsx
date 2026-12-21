@@ -4,20 +4,26 @@ import { Lighthouse } from '@/components/art/Botanicals';
 
 export const metadata = {
   title: 'IntoTheLighthouse',
-  description: 'A human connection and peer-support space within Empatherapy. Sometimes you do not need a session. You just need someone to care.',
+  description: 'Fifteen minutes with a compassionate, trained ear, by donation. Not clinical, and without a long wait.',
 };
 
-const who = ['Empathetic listeners', 'Peer supporters', 'Community volunteers', 'People with lived experience', 'Trained support companions', 'Qualified professionals who also wish to contribute'];
-const is = ['A place to be heard by someone who cares', 'Kindness, presence and a moment of company', 'Run by people who are not necessarily therapists'];
+/*
+ * IntoTheLighthouse (Cassidy, 21 Dec 2026): the 15-minute, by-donation experience. Cassidy offers it first; other
+ * practitioners who wish to join the movement may offer it too, once they have been reviewed.
+ * Never market it as crisis care, and keep the signposting worldwide, not Australia-only.
+ */
+const is = [
+  'Fifteen minutes with a compassionate, trained ear',
+  'Warm and human, not clinical',
+  'Here when you need it, without a long wait',
+  'Online anywhere, or in person where the practitioner is',
+];
 const isNot = ['Crisis intervention or an emergency service', 'A replacement for professional mental health care', 'Therapy, diagnosis or treatment'];
-const safeguards = [
-  'Clear boundaries between peer support and professional care',
-  'Verification and onboarding of every volunteer',
-  'Moderation and a simple way to report a concern',
-  'Consent and privacy controls you can see and change',
-  'Honest expectations about availability and response times',
-  'Emergency signposting and escalation paths',
-  'Protection against dependency, exploitation and people claiming to be professionals when they are not',
+const steps = [
+  { t: 'Send a request', p: 'Say you would like IntoTheLighthouse, and a few words about what is on your mind.' },
+  { t: 'Find a time', p: 'You get a reply by email with a time that suits you both.' },
+  { t: 'Fifteen minutes', p: 'Someone listens, with care. If you ask, they share a practical tool to take with you.' },
+  { t: 'Give what it was worth', p: 'Pay by donation, whatever you feel the time was worth. Money is received as a gift.' },
 ];
 
 export default function LighthousePage() {
@@ -29,12 +35,12 @@ export default function LighthousePage() {
           <div className="hero__copy">
             <span className="hand">a little light</span>
             <Eyebrow>IntoTheLighthouse</Eyebrow>
-            <h1>You don&rsquo;t have to navigate everything alone.</h1>
-            <p className="lede" style={{ color: 'rgba(233,239,234,.85)' }}>Sometimes people don&rsquo;t need a modality. They don&rsquo;t need a session or someone to teach them something. Sometimes they just need someone to care.</p>
-            <p style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: '1.4rem', color: 'var(--lantern)' }}>You can always find a little light.</p>
+            <h1>Sometimes all we need is someone who cares.</h1>
+            <p className="lede" style={{ color: 'rgba(233,239,234,.85)' }}>Fifteen minutes with a compassionate, trained ear. Not clinical, without a long wait, and by donation: you give what you feel the time was worth.</p>
+            <p style={{ fontFamily: 'var(--font-display)', fontStyle: 'italic', fontSize: '1.4rem', color: 'var(--lantern)' }}>You are never alone.</p>
             <div className="row">
-              <a href="#status" className="btn btn--lantern btn--lg">Where we are</a>
-              <a href="#safety" className="btn btn--outline btn--lg" style={{ borderColor: 'var(--lantern)', color: 'var(--lantern)' }}>How we keep people safe</a>
+              <Button href="/book?session=IntoTheLighthouse" variant="lantern" size="lg">Book IntoTheLighthouse</Button>
+              <a href="#join" className="btn btn--outline btn--lg" style={{ borderColor: 'var(--lantern)', color: 'var(--lantern)' }}>Offer it with us</a>
             </div>
           </div>
           <div className="hero__art" style={{ display: 'grid', placeItems: 'center' }}><Lighthouse size={230} /></div>
@@ -43,49 +49,38 @@ export default function LighthousePage() {
 
       <section className="lh-section">
         <div className="container">
-          <div className="section-head"><Eyebrow>What it is</Eyebrow><h2>A space for human connection</h2></div>
+          <div className="section-head"><Eyebrow>How it works</Eyebrow><h2>Four simple steps</h2></div>
+          <div className="grid-cards">
+            {steps.map((s, i) => <div className="lh-card" key={s.t}><h3>{i + 1}. {s.t}</h3><p>{s.p}</p></div>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="lh-section lh-section--alt">
+        <div className="container">
           <div className="grid-cards">
             <div className="lh-card"><h3>What it is</h3><ul className="lh-list">{is.map((x) => <li key={x}>{x}</li>)}</ul></div>
             <div className="lh-card"><h3>What it is not</h3><ul className="lh-list lh-list--no">{isNot.map((x) => <li key={x}>{x}</li>)}</ul></div>
-            <div className="lh-card"><h3>Who might show up for you</h3><ul className="lh-list">{who.map((x) => <li key={x}>{x}</li>)}</ul></div>
           </div>
         </div>
       </section>
 
-      <section id="status" className="lh-section lh-section--alt">
+      <section id="join" className="lh-section">
         <div className="container container--narrow">
           <div className="stack">
-            <Eyebrow>Where we are</Eyebrow>
-            <h2>We are building this carefully</h2>
-            <p>IntoTheLighthouse is not open yet. We are not going to pretend there is a support network waiting before there is one. Peer support involves real people at vulnerable moments, so we will switch it on only when the safeguards below are in place.</p>
-            <p>IntoTheLighthouse is its own project, and it is designed so that it can grow into a product of its own without Empatherapy having to change.</p>
-            <div className="row"><Button href="mailto:hello@empatherapy.co?subject=IntoTheLighthouse" variant="lantern">Tell us you are interested</Button></div>
+            <Eyebrow>A growing movement</Eyebrow>
+            <h2>Practitioners are welcome to join</h2>
+            <p>IntoTheLighthouse begins with Empatherapy&rsquo;s founder. As it grows, other trained practitioners who share the belief that love is the strongest medicine can offer it too. Everyone who joins is reviewed before they appear.</p>
+            <div className="row"><Button href="/become-an-alchemist" variant="lantern">Apply to join</Button></div>
           </div>
         </div>
       </section>
 
-      <section id="safety" className="lh-section">
+      <section id="safety" className="lh-section lh-section--alt">
         <div className="container container--narrow">
-          <div className="stack" style={{ gap: '1.6rem' }}>
-            <Eyebrow>Safeguarding</Eyebrow>
-            <h2>What has to be true before anyone is connected</h2>
-            <ul className="lh-list">{safeguards.map((x) => <li key={x}>{x}</li>)}</ul>
-            <div className="lh-signpost" role="note">
-              <h3>If you need help right now</h3>
-              <p>IntoTheLighthouse is not an emergency service. If you are in danger, call <strong>000</strong>. For crisis support in Australia, call <strong>Lifeline on 13 11 14</strong>, any time. If you are elsewhere, please contact your local emergency number or crisis line.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="lh-section lh-section--alt" style={{ textAlign: 'center' }}>
-        <div className="container container--narrow">
-          <div className="stack" style={{ justifyItems: 'center' }}>
-            <h2>Looking for a practice or a practitioner instead?</h2>
-            <div className="row" style={{ justifyContent: 'center' }}>
-              <Button href="/discover" variant="lantern">Begin your discovery</Button>
-              <Button href="/alchemists" variant="outline" style={{ borderColor: 'var(--lantern)', color: 'var(--lantern)' }}>Discover Alchemists</Button>
-            </div>
+          <div className="lh-signpost" role="note">
+            <h3>If you need help right now</h3>
+            <p>IntoTheLighthouse is not an emergency service. If you are in danger, call your local emergency number: <strong>000</strong> in Australia, <strong>112</strong> in India and across Europe. In Australia you can also call <strong>Lifeline on 13 11 14</strong>, any time. Elsewhere, please contact your local crisis line.</p>
           </div>
         </div>
       </section>

@@ -159,5 +159,16 @@ test("a by-donation lowest price reads as a donation, never as $0", () => {
   const cass = alchemists.find((a) => a.id === 'alch-cassidy');
   assert.equal(cass.pricing.from, 0);
   assert.equal(priceFrom(cass), 'from a donation · sliding scale');
-  assert.ok(cass.pricing.sessions.some((s) => s.price === 'By donation' && /not crisis care/i.test(s.description)));
+  assert.ok(cass.pricing.sessions.some((s) => s.title === 'IntoTheLighthouse' && s.duration === '15 min' && s.price === 'By donation' && /not crisis care/i.test(s.description)));
+});
+
+test('a booking request carries the chosen session to the email and the fallback link', () => {
+  const d = validateEnquiry({ ...good, session: 'IntoTheLighthouse' }).data;
+  assert.equal(d.session, 'IntoTheLighthouse');
+  assert.equal('session' in validateEnquiry(good).data, false);
+  const link = decodeURIComponent(enquiryMailto('hello@empatherapy.co', 'Cassidy', d));
+  assert.match(link, /Booking request: IntoTheLighthouse, from Alex Rivers/);
+  assert.match(link, /I would like to book: IntoTheLighthouse/);
+  const cass = alchemists.find((a) => a.id === 'alch-cassidy');
+  assert.match(alchemistEmail({ id: 'e1', name: 'Alex', email: 'a@b.co', message: 'Hi', session: 'IntoTheLighthouse' }, cass, {}).text, /Session they would like to book: IntoTheLighthouse/);
 });

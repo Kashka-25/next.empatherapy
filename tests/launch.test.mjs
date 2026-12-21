@@ -55,10 +55,10 @@ test('owners without two-step are counted; inactive owners are ignored', () => {
 test('fictional examples and unconfirmed items block, and are named without secrets', () => {
   const demo = { id: 'd1', name: 'Example One', demo: true };
   const unsure = { ...real, id: 'a2', name: 'Unsure Person', qualifications: [{ title: 'Cert', confirm: true }] };
-  const c = launchChecks({ env: goodEnv, accounts: [], alchemists: [demo, real, unsure] });
+  const c = launchChecks({ env: { ...goodEnv, EMPATHERAPY_EXAMPLES: 'on' }, accounts: [], alchemists: [demo, real, unsure] });
   assert.match(by(c, 'examples').detail, /1 fictional example is still visible/);
   assert.equal(by(c, 'examples').status, 'todo');
-  const off = launchChecks({ env: { ...goodEnv, EMPATHERAPY_EXAMPLES: 'off' }, accounts: [], alchemists: [demo, real] });
+  const off = launchChecks({ env: goodEnv, accounts: [], alchemists: [demo, real] });
   assert.equal(by(off, 'examples').status, 'ready', 'hiding the examples with the setting counts as done');
   assert.match(by(off, 'examples').detail, /switched off/);
   assert.equal(by(c, 'confirm-items').status, 'todo');

@@ -32,6 +32,7 @@ export default async function EnquiryPage({ params, searchParams }) {
           <dl className="admin-dl">
             <div><dt>From</dt><dd>{e.name}, {e.email}</dd></div>
             <div><dt>Message</dt><dd style={{ whiteSpace: 'pre-wrap' }}>{e.message}</dd></div>
+            {e.session ? <div><dt>Session they would like</dt><dd>{e.session}</dd></div> : null}
             {e.where ? <div><dt>Where they are</dt><dd>{e.where}</dd></div> : null}
             {e.meet ? <div><dt>How they would like to meet</dt><dd>{MEET_OPTIONS[e.meet] ?? e.meet}</dd></div> : null}
             {e.referral ? <div><dt>Referral</dt><dd>{e.referral.referrer_name}&rsquo;s code ({e.referral.code}), {e.referral.percent}% off a first session</dd></div> : null}

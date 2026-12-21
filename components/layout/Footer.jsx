@@ -13,8 +13,9 @@ export default function Footer() {
           <div>
             <h4>Explore</h4>
             <ul>
+              <li><Link href="/book">Book a session</Link></li>
+              <li><Link href="/alchemists">Practitioners</Link></li>
               <li><Link href="/discover">Begin your discovery</Link></li>
-              <li><Link href="/alchemists">Discover Alchemists</Link></li>
               <li><Link href="/modalities">Explore Modalities</Link></li>
               <li><Link href="/knowledge">Knowledge feed</Link></li>
               <li><Link href="/shortlist">My shortlist</Link></li>
@@ -40,12 +41,8 @@ export default function Footer() {
         </div>
         <div className="footer-bar">
           <p>
-            <strong>This site is a work in progress.</strong> Profiles marked &ldquo;Example&rdquo; are fictional people
-            created to show how Empatherapy will work. Nothing here can be booked yet.
-          </p>
-          <p>
-            Empatherapy offers exploration and connection. It is not emergency or crisis care. If you are in danger
-            or need urgent help in Australia, call 000, or Lifeline on 13 11 14.
+            Empatherapy offers exploration and connection. It is not emergency or crisis care. If you are in danger,
+            call your local emergency number (000 in Australia, 112 in India). In Australia, Lifeline is on 13 11 14.
           </p>
           <p>&copy; 2026 Empatherapy</p>
         </div>

@@ -4,17 +4,17 @@ import { validateEnquiry, enquiryMailto, MEET_OPTIONS } from '@/lib/enquiries.mj
 import { detectCrisis } from '@/lib/matching/index.mjs';
 import { SUPPORT_MESSAGE } from '@/lib/matching/vocabulary.mjs';
 
-const blank = { website_url: '', name: '', email: '', message: '', where: '', meet: '', referral_code: '', consent: false };
+const blank = { website_url: '', name: '', email: '', message: '', session: '', where: '', meet: '', referral_code: '', consent: false };
 
 /**
  * "Reach out": a Seeker asks to be put in touch with an Alchemist. Says plainly who reads the message and how long it
  * is kept, and only sends after the consent box is ticked. If the words suggest someone is struggling, support
  * information appears straight away (and again after sending), and the message is never held back.
  */
-export default function EnquiryForm({ alchemistId, firstName, fallbackEmail, formats = [] }) {
+export default function EnquiryForm({ alchemistId, firstName, fallbackEmail, formats = [], sessions = [], initialSession = '', startOpen = false, heading }) {
   const both = formats.includes('online') && formats.includes('in-person');
-  const [open, setOpen] = useState(false);
-  const [v, setV] = useState(blank);
+  const [open, setOpen] = useState(startOpen);
+  const [v, setV] = useState({ ...blank, session: sessions.some((s) => s.title === initialSession) ? initialSession : '' });
   const [errors, setErrors] = useState({});
   const [done, setDone] = useState(null); // null | { kind: 'sent' | 'preview', support }
   const [busy, setBusy] = useState(false);
@@ -65,7 +65,7 @@ export default function EnquiryForm({ alchemistId, firstName, fallbackEmail, for
       <div className="stack" role="status" style={{ gap: '0.8rem' }}>
         {done.kind === 'sent' ? (
           <>
-            <h3>Your message is on its way</h3>
+            <h3>Your request is on its way</h3>
             <p>{firstName} will reply to you by email. It can take a few days. A confirmation is on its way to your inbox too.</p>
             {done.referral === 'applied' ? <p><strong>Your code worked.</strong> {firstName} has agreed to take {done.percent}% off your first session, as a thank you from {done.referrer}&rsquo;s circle. They will confirm it with you.</p> : null}
             {done.referral === 'not_applied' ? <p>That referral code did not apply here, so no discount was noted. Your message was still sent.</p> : null}
@@ -92,16 +92,33 @@ export default function EnquiryForm({ alchemistId, firstName, fallbackEmail, for
   if (!open) {
     return (
       <div className="stack" style={{ gap: '0.6rem' }}>
-        <button type="button" className="btn btn--honey btn--lg" onClick={() => setOpen(true)} aria-expanded="false">Reach out to {firstName}</button>
-        <p style={{ fontSize: '0.88rem', color: 'var(--muted)' }}>Send a short message and {firstName} will reply by email. Online booking is not available yet.</p>
+        <button type="button" className="btn btn--honey btn--lg" onClick={() => setOpen(true)} aria-expanded="false">Book a session with {firstName}</button>
+        <p style={{ fontSize: '0.88rem', color: 'var(--muted)' }}>Choose a session and send a short message. {firstName} will reply by email to find a time that suits you.</p>
       </div>
     );
   }
 
   return (
     <form onSubmit={submit} noValidate className="stack" style={{ gap: '1rem' }} aria-label={`Message ${firstName}`}>
-      <h3 style={{ fontSize: '1.2rem' }}>Reach out to {firstName}</h3>
+      <h3 style={{ fontSize: '1.2rem' }}>{heading ?? `Book a session with ${firstName}`}</h3>
       {problem ? <p className="error" role="alert">{problem}</p> : null}
+      {sessions.length ? (
+        <fieldset className="field">
+          <legend>Which session would you like?</legend>
+          <div className="stack" style={{ gap: '0.4rem' }}>
+            {sessions.map((s, i) => (
+              <label key={s.title} className="check" htmlFor={`enq-session-${i}`}>
+                <input id={`enq-session-${i}`} type="radio" name="enq-session" value={s.title} checked={v.session === s.title} onChange={set('session')} />
+                <span><strong>{s.title}</strong> · {s.duration} · {s.price}</span>
+              </label>
+            ))}
+            <label className="check" htmlFor="enq-session-unsure">
+              <input id="enq-session-unsure" type="radio" name="enq-session" value="" checked={v.session === ''} onChange={set('session')} />
+              <span>Not sure yet, I would like to talk first</span>
+            </label>
+          </div>
+        </fieldset>
+      ) : null}
       <div className="field">
         <label htmlFor="enq-name">Your name</label>
         <input id="enq-name" type="text" autoComplete="name" value={v.name} onChange={set('name')} maxLength={80} {...aria('name')} />
@@ -115,7 +132,7 @@ export default function EnquiryForm({ alchemistId, firstName, fallbackEmail, for
       </div>
       <div className="field">
         <label htmlFor="enq-message">Your message</label>
-        <span className="hint">What is on your mind, and what you are hoping for. A few sentences is plenty.</span>
+        <span className="hint">What is on your mind, what you are hoping for, and when suits you. A few sentences is plenty.</span>
         <textarea id="enq-message" value={v.message} onChange={set('message')} maxLength={1500} style={{ minHeight: '8rem' }} {...aria('message')} />
         {err('message')}
       </div>
@@ -167,7 +184,7 @@ export default function EnquiryForm({ alchemistId, firstName, fallbackEmail, for
         <button type="submit" className="btn btn--honey" disabled={busy}>{busy ? 'Sending…' : 'Send message'}</button>
         <button type="button" className="btn btn--soft" onClick={() => setOpen(false)}>Cancel</button>
       </div>
-      <p style={{ fontSize: '0.88rem', color: 'var(--muted)' }}>Empatherapy is not crisis care. In an emergency call 000, or Lifeline on 13 11 14.</p>
+      <p style={{ fontSize: '0.88rem', color: 'var(--muted)' }}>Empatherapy is not crisis care. In an emergency, call your local emergency number (000 in Australia, 112 in India), or a crisis line such as Lifeline on 13 11 14 in Australia.</p>
     </form>
   );
 }

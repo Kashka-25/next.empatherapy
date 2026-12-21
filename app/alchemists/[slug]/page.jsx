@@ -238,7 +238,7 @@ export default async function AlchemistPage({ params }) {
               <div><dt>Sessions</dt><dd>{priceFrom(a)}</dd></div>
             </dl>
             {canEnquire ? (
-              <EnquiryForm alchemistId={a.id} firstName={first} fallbackEmail={a.enquiry_email} formats={a.delivery_formats} />
+              <EnquiryForm alchemistId={a.id} firstName={first} fallbackEmail={a.enquiry_email} formats={a.delivery_formats} sessions={a.pricing.sessions} />
             ) : (
               <>
                 <button type="button" className="btn btn--soft btn--lg" disabled>{a.demo ? 'Enquiries open at launch' : 'Enquiries not open yet'}</button>
