@@ -99,17 +99,17 @@ export const alchemists = [
     ],
     delivery_formats: ['online', 'in-person'],
     location: { label: 'Travelling', region: 'travelling', note: 'Online sessions anywhere. In person, including nature-based sessions, wherever I am travelling.' },
-    // Cassidy's own plans (21 Dec 2026): in Goa now, back to Australia in January. Exact dates and city still to confirm.
+    // Cassidy (21 Dec 2026): leaves Goa on 27 January 2027, then Melbourne.
     travel: [
-      { place: 'Goa, India', from: '2026-12', to: '2027-01', note: 'In person while I am here', confirm: true },
-      { place: 'Australia', from: '2027-01', note: 'City to be announced', confirm: true },
+      { place: 'Goa, India', from: '2026-12', to: '2027-01-27', note: 'In person while I am here' },
+      { place: 'Melbourne, Australia', from: '2027-01', note: 'In person from late January' },
     ],
     pricing: {
       currency: 'AUD',
       from: 0,
       sessions: [
-        // Cassidy, 21 Dec 2026: "lowest price will donation based for those wanting a quick friend for relief"; "sometimes all we need is love from a compassionate and trained ear that isn't clinical nor having to wait". Length to confirm.
-        { title: 'A friendly ear', duration: 'Short', price: 'By donation', description: 'Sometimes all we need is love from a compassionate, trained ear: not clinical, and without a wait. Pay what you feel the time was worth. Not crisis care.', confirm: true },
+        // Cassidy, 21 Dec 2026: "lowest price will donation based for those wanting a quick friend for relief"; "sometimes all we need is love from a compassionate and trained ear that isn't clinical nor having to wait". 15 minutes (her word).
+        { title: 'A friendly ear', duration: '15 min', price: 'By donation', description: 'Sometimes all we need is love from a compassionate, trained ear: not clinical, and without a wait. Pay what you feel the time was worth. Not crisis care.' },
         { title: 'Trial session', duration: '30 min', price: '$110', description: 'A gentle introduction to working together.', confirm: true },
         { title: 'One-to-one session', duration: '60 min', price: '$220', description: 'Open conversation with reflective and body-aware practices, plus a follow-up check-in.', confirm: true },
       ],

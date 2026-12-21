@@ -83,10 +83,14 @@ test('the directory finds a travelling Alchemist by where they are going, and ca
   assert.match(placeAndFormat({ ...traveller, travel: [] }), /^Travelling · /);
 });
 
-test("Cassidy's own travel is marked for her to confirm", () => {
+test("Cassidy's travel: Goa until 27 January 2027, then Melbourne", () => {
   const cass = alchemists.find((a) => a.id === 'alch-cassidy');
-  assert.ok(cass.travel.length >= 1);
-  assert.ok(cass.travel.every((s) => s.confirm === true));
+  assert.equal(travelNow(cass, '2027-01-27').place, 'Goa, India');
+  assert.equal(travelNow(cass, '2027-01-28').place, 'Melbourne, Australia');
+  assert.equal(sayWhen(currentTravel(cass, '2026-12-21')[0]), 'Now, until 27 January 2027');
+  const jan = currentTravel(cass, '2027-01-10');
+  assert.deepEqual(jan.map((s) => s.now), [true, false], 'only one place is now, even when the next stop starts with the month');
+  assert.equal(sayWhen(jan[1]), 'From January 2027');
 });
 
 const good = { name: 'Alex Rivers', email: 'alex@example.com', message: 'I would love to talk about feeling overwhelmed lately.', consent: true };
