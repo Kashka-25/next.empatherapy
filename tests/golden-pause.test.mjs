@@ -197,3 +197,15 @@ test('the film no longer plays on the homepage; one breath, with no backdrop, co
   assert.match(component, /intro: true/, 'the page opens on the breath');
   assert.match(read('film/golden-pause/preview/player.js'), /opts\.intro/);
 });
+
+test('the breath says Inhale and Exhale, and Breathe with us repeats it until stopped, scrolled away or left', () => {
+  const m = read('components/golden-pause/BreathMoment.jsx');
+  assert.match(m, /word: 'Inhale'/);
+  assert.match(m, /word: 'Exhale'/);
+  assert.match(m, />Breathe with us</);
+  assert.match(m, />Stop</);
+  assert.match(m, /IntersectionObserver/, 'stops when scrolled out of view');
+  assert.match(m, /visibilitychange/, 'stops when the visitor switches away');
+  assert.match(m, /pagehide/, 'stops when the visitor leaves the page');
+  assert.match(read('components/art/Botanicals.jsx'), /teacup\.svg/, 'the header mark is the blue teacup');
+});

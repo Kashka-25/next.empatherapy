@@ -55,3 +55,11 @@
 .note-box p { color: var(--ink); }
 .band-night .btn--lantern { background: var(--lantern); color: var(--night); }
 .band-night .btn--lantern:hover { background: #FBE7A8; }
+/* Inhale / Exhale, written over the orb in the handwritten face; each word fades in as its step begins */
+.bm__word { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-hand); font-size: clamp(2rem, 5vw, 2.8rem); color: #6B4310; pointer-events: none; animation: bm-word 1.4s ease both; }
+.bm__word:empty { display: none; }
+@keyframes bm-word { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.bm[data-phase="rest"] .bm__orb { transform: scale(0.62); opacity: 0.85; }
+.bm[data-mode="loop"] .bm__cup { opacity: 0; transition-duration: 0.8s; }
+.bm__btn { justify-self: center; }
+@media (prefers-reduced-motion: reduce) { .bm__word { animation: none; } }
