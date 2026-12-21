@@ -100,8 +100,8 @@ export const alchemists = [
       currency: 'AUD',
       from: 0,
       sessions: [
-        // Cassidy, 21 Dec 2026: "lowest price will donation based for those wanting a quick friend for relief". Length to confirm.
-        { title: 'A friendly ear', duration: 'Short', price: 'By donation', description: 'A short, kind conversation when you need someone to listen. Give what you can. This is support between friends, not crisis care.', confirm: true },
+        // Cassidy, 21 Dec 2026: "lowest price will donation based for those wanting a quick friend for relief"; "sometimes all we need is love from a compassionate and trained ear that isn't clinical nor having to wait". Length to confirm.
+        { title: 'A friendly ear', duration: 'Short', price: 'By donation', description: 'Sometimes all we need is love from a compassionate, trained ear: not clinical, and without a wait. Pay what you feel the time was worth. Not crisis care.', confirm: true },
         { title: 'Trial session', duration: '30 min', price: '$110', description: 'A gentle introduction to working together.', confirm: true },
         { title: 'One-to-one session', duration: '60 min', price: '$220', description: 'Open conversation with reflective and body-aware practices, plus a follow-up check-in.', confirm: true },
       ],
@@ -109,7 +109,7 @@ export const alchemists = [
       // Cassidy, 21 Dec 2026: "prices to be available as a sliding scale so that those in say india ... can also now afford it."
       // Lowest: a short by-donation conversation (her words above). Whether to show other currencies is still hers to set.
       sliding_scale: true,
-      sliding_note: 'Prices follow a sliding scale, so people in places where living costs are lower, such as India, can afford sessions too. Choose what fits your means. For a short, friendly conversation when you need someone to listen, give what you can.',
+      sliding_note: 'My time is valuable, and I believe this work was never about the money, in the spirit of yoga\'s original philosophy. Pay what you feel the time was worth, and it is received as a gift. People everywhere, including where living costs are lower such as India, can reach out.',
     },
     booking_url: null,
     enquiry_email: 'hello@empatherapy.co',

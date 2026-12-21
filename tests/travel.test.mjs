@@ -155,5 +155,5 @@ test("a by-donation lowest price reads as a donation, never as $0", () => {
   const cass = alchemists.find((a) => a.id === 'alch-cassidy');
   assert.equal(cass.pricing.from, 0);
   assert.equal(priceFrom(cass), 'from a donation · sliding scale');
-  assert.ok(cass.pricing.sessions.some((s) => s.price === 'By donation' && /not crisis care/.test(s.description)));
+  assert.ok(cass.pricing.sessions.some((s) => s.price === 'By donation' && /not crisis care/i.test(s.description)));
 });
