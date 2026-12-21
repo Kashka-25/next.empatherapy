@@ -150,3 +150,10 @@ test('discovery: a Seeker in Goa meeting in person, on a small budget, still fin
   const far = matchSeeker(input, { modalities, alchemists: [{ ...cass, travel: [] }] });
   assert.ok(far.excluded.some((x) => x.id === cass.id), 'without the Goa stop, in person in Goa is not possible');
 });
+
+test("a by-donation lowest price reads as a donation, never as $0", () => {
+  const cass = alchemists.find((a) => a.id === 'alch-cassidy');
+  assert.equal(cass.pricing.from, 0);
+  assert.equal(priceFrom(cass), 'from a donation · sliding scale');
+  assert.ok(cass.pricing.sessions.some((s) => s.price === 'By donation' && /not crisis care/.test(s.description)));
+});

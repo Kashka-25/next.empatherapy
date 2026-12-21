@@ -98,16 +98,18 @@ export const alchemists = [
     ],
     pricing: {
       currency: 'AUD',
-      from: 110,
+      from: 0,
       sessions: [
+        // Cassidy, 21 Dec 2026: "lowest price will donation based for those wanting a quick friend for relief". Length to confirm.
+        { title: 'A friendly ear', duration: 'Short', price: 'By donation', description: 'A short, kind conversation when you need someone to listen. Give what you can. This is support between friends, not crisis care.', confirm: true },
         { title: 'Trial session', duration: '30 min', price: '$110', description: 'A gentle introduction to working together.', confirm: true },
         { title: 'One-to-one session', duration: '60 min', price: '$220', description: 'Open conversation with reflective and body-aware practices, plus a follow-up check-in.', confirm: true },
       ],
       note: 'Prices carried over from the existing site and still to be confirmed for the new platform.',
       // Cassidy, 21 Dec 2026: "prices to be available as a sliding scale so that those in say india ... can also now afford it."
-      // The range itself (lowest price, and whether sessions are priced in other currencies) is still hers to set.
+      // Lowest: a short by-donation conversation (her words above). Whether to show other currencies is still hers to set.
       sliding_scale: true,
-      sliding_note: 'Prices follow a sliding scale, so people in places where living costs are lower, such as India, can afford sessions too. Choose what fits your means.',
+      sliding_note: 'Prices follow a sliding scale, so people in places where living costs are lower, such as India, can afford sessions too. Choose what fits your means. For a short, friendly conversation when you need someone to listen, give what you can.',
     },
     booking_url: null,
     enquiry_email: 'hello@empatherapy.co',
