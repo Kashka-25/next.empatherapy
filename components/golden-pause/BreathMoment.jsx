@@ -16,7 +16,7 @@ const PLAN = [
   { phase: 'cup', ms: 0, line: '' },
 ];
 
-export default function BreathMoment({ after = 'You are not alone. We will be in touch soon.', autoStart = true }) {
+export default function BreathMoment({ after = 'You are not alone. We will be in touch soon.', autoStart = true, quiet = false, className = '' }) {
   const [i, setI] = useState(autoStart ? 0 : -1);
 
   useEffect(() => {
@@ -33,8 +33,20 @@ export default function BreathMoment({ after = 'You are not alone. We will be in
     return <button type="button" className="btn btn--honey" onClick={() => setI(0)}>Take one breath with us</button>;
   }
 
+  // quiet: a picture only (the homepage square), no words and no Skip, hidden from screen readers; it ends on the cup.
+  if (quiet) {
+    return (
+      <div className={`bm bm--quiet ${className}`} data-phase={step.phase} aria-hidden="true">
+        <div className="bm__stage">
+          <img className="bm__orb" src="/golden-pause/breathe/orb-full.webp" alt="" width={960} height={960} />
+          <img className="bm__cup" src="/golden-pause/teacup.svg" alt="" width={930} height={890} />
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="bm" data-phase={step.phase}>
+    <div className={`bm ${className}`} data-phase={step.phase}>
       <div className="bm__stage" aria-hidden="true">
         <img className="bm__orb" src="/golden-pause/breathe/orb-full.webp" alt="" width={960} height={960} />
         <img className="bm__cup" src="/golden-pause/teacup.svg" alt="" width={930} height={890} />

@@ -10,7 +10,7 @@ export const metadata = {
 /** One breath on request (Cassidy, 21 Dec 2026): it no longer plays on the homepage, and it has no backdrop of its own. */
 export default function PausePage() {
   return (
-    <section className="calm-hero">
+    <section className="warm-hero">
       <div className="container container--narrow calm-prose" style={{ textAlign: 'center', justifyItems: 'center' }}>
         <h1 style={{ fontSize: 'clamp(1.8rem, 3.4vw, 2.4rem)' }}>Take a breath.</h1>
         <BreathMoment after="Welcome back. You can always find a little light here." />

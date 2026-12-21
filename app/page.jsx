@@ -1,18 +1,30 @@
 import Link from 'next/link';
 import Button from '@/components/ui/Button';
+import FadeIn from '@/components/ui/FadeIn';
+import Eyebrow from '@/components/ui/Eyebrow';
+import { Lighthouse } from '@/components/art/Botanicals';
+import BreathMoment from '@/components/golden-pause/BreathMoment';
 import { publicContent } from '@/lib/content-store.mjs';
 import { currentTravel, sayWhen } from '@/lib/travel.mjs';
 import '@/styles/calm.css';
 
 export const revalidate = 3600;
 
-export const metadata = { title: { absolute: 'Empatherapy | Where love is the strongest medicine' } };
+export const metadata = { title: { absolute: 'Empatherapy | Discover new pathways to yourself' } };
 
 /*
- * The homepage, calm and simple (Cassidy, 21 Dec 2026). Four parts, in her order of importance: who we are and the
- * one button, the philosophy, booking a session, and IntoTheLighthouse. The Golden Pause film no longer plays here:
- * its last frame is the picture, and the breath itself now comes after someone books (and at /pause, on request).
+ * The homepage (Cassidy, 21 Dec 2026). In her order of importance: Empatherapy's philosophy, then booking, then
+ * IntoTheLighthouse. Each part keeps to its own content: Empatherapy's philosophy here, Cassidy's personal practice only
+ * in her sessions (and on her profile), and IntoTheLighthouse in its own colour. Warm tones separate the sections.
+ * The hero square plays one breath (the golden orb) and ends on the teacup, with no backdrop.
  */
+
+const beliefs = [
+  { t: 'You are not broken', p: 'You do not need to be fixed to deserve support.' },
+  { t: 'Emotions are messengers', p: 'Difficult experiences can open the door to awareness and growth.' },
+  { t: 'You are your own greatest healer', p: 'Practitioners help you rediscover your own capabilities.' },
+  { t: 'There are many pathways', p: 'No single practice or person is right for everyone.' },
+];
 
 const lower = (s) => s.replace(/^(Now|From)/, (w) => w.toLowerCase());
 
@@ -21,62 +33,92 @@ export default async function HomePage() {
   const founder = alchemists.find((a) => !a.demo && a.verification_status === 'founder') ?? alchemists.find((a) => !a.demo);
   const first = founder?.name.split(' ')[0];
   const travel = founder ? currentTravel(founder).slice(0, 2) : [];
+  const sessions = (founder?.pricing.sessions ?? []).filter((s) => s.title !== 'IntoTheLighthouse');
 
   return (
     <>
-      <section className="calm-hero" aria-labelledby="hero-title">
+      <section className="warm-hero" aria-labelledby="hero-title">
         <div className="container calm-hero__grid">
           <div className="calm-hero__copy">
-            <h1 id="hero-title">Where love is the strongest medicine.</h1>
-            <p className="lede">A compassionate, trained ear that isn&rsquo;t clinical, without a long wait. Online anywhere, and in person as we travel.</p>
-            <Button href="/book" size="lg">Book a session</Button>
+            <Eyebrow>Empatherapy</Eyebrow>
+            <h1 id="hero-title">Discover new pathways to yourself.</h1>
+            <p className="lede">Gentle, human support from practitioners who listen without judging. Not clinical, and never rushed. Online anywhere, and in person where our practitioners are.</p>
+            <div className="row">
+              <Button href="/book" size="lg">Book a session</Button>
+              <Button href="/lighthouse" variant="outline" size="lg">IntoTheLighthouse</Button>
+            </div>
           </div>
-          {/* The Empatherapy teacup on the page's own colour, with no backdrop behind it. */}
-          <img className="calm-hero__img calm-hero__img--cup" src="/golden-pause/teacup.svg" alt="A cup of chamomile tea with lemon and honey" width={930} height={890} />
+          <BreathMoment quiet className="bm--hero" />
         </div>
       </section>
 
-      <section className="calm-section" id="why">
-        <div className="container container--narrow calm-prose">
-          <p className="eyebrow">Our philosophy</p>
-          <h2>We don&rsquo;t believe people need to be fixed.</h2>
-          <p>We believe love is the strongest medicine. Sometimes all we need is a compassionate, trained ear that isn&rsquo;t clinical and doesn&rsquo;t make us wait.</p>
-          <p>We are all reflections of each other, and emotions are messengers, not enemies. We navigate the depths of the ocean to bring treasure back for those seeking, so you don&rsquo;t have to do the long swim alone.</p>
-          <p>Prices follow a sliding scale, and IntoTheLighthouse is by donation, so cost is never the reason you go without.</p>
-          <p className="calm-quiet"><Link href="/about" className="link-arrow">More about how we work</Link></p>
+      {/* 1. Empatherapy's philosophy */}
+      <section className="section section--linen" id="why">
+        <div className="container">
+          <div className="section-head section-head--center">
+            <Eyebrow>Our philosophy</Eyebrow>
+            <h2>We don&rsquo;t believe people need to be fixed</h2>
+            <p>We believe they deserve to be seen, understood and supported to find their own way forward.</p>
+          </div>
+          <div className="beliefs">
+            {beliefs.map((b, i) => <FadeIn key={b.t} delay={i + 1}><div className="belief"><h3>{b.t}</h3><p>{b.p}</p></div></FadeIn>)}
+          </div>
+          <p style={{ marginTop: '2rem', textAlign: 'center', marginInline: 'auto' }}><Link href="/about" className="link-arrow">Read our philosophy</Link></p>
         </div>
       </section>
 
+      {/* 2. Booking: Cassidy's own practice, in her words */}
       {founder ? (
-        <section className="calm-section calm-section--soft" id="book">
-          <div className="container container--narrow calm-prose">
-            <p className="eyebrow">Book a session</p>
-            <h2>Choose what feels right.</h2>
-            <p className="calm-quiet">Send a short request and {first} will reply by email to find a time with you.{travel.length ? ` ${travel.map((s) => `${s.place}: ${lower(sayWhen(s))}`).join('. ')}.` : ''}</p>
-            <ul className="calm-list">
-              {founder.pricing.sessions.map((s) => (
-                <li key={s.title}>
-                  <strong>{s.title}</strong>
-                  <span className="calm-list__end"><span>{s.price}</span><Link href={`/book?session=${encodeURIComponent(s.title)}`} className="link-arrow">Book</Link></span>
-                  <small>{s.duration} · {s.description}</small>
-                </li>
+        <section className="section section--lemon" id="book">
+          <div className="container">
+            <div className="section-head">
+              <Eyebrow>Book a session</Eyebrow>
+              <h2>Sessions with {first}, our founding practitioner</h2>
+              <p>Choose a session and {first} will reply by email to find a time with you.{travel.length ? ` ${travel.map((s) => `${s.place}: ${lower(sayWhen(s))}`).join('. ')}.` : ''}</p>
+            </div>
+            <div className="session-boxes">
+              {sessions.map((s) => (
+                <div className="session-box" key={s.title}>
+                  <h3>{s.title}</h3>
+                  <span className="session-box__meta">{s.duration} · {s.price}</span>
+                  <p>{s.description}</p>
+                  <Link href={`/book?session=${encodeURIComponent(s.title)}`} className="link-arrow">Book this session</Link>
+                </div>
               ))}
-            </ul>
-            <p className="calm-quiet"><Link href={`/alchemists/${founder.slug}`} className="link-arrow">Meet {first}</Link></p>
+            </div>
+            {founder.pricing.sliding_scale && founder.pricing.sliding_note ? (
+              <div className="note-box"><p><strong>{first}&rsquo;s sliding scale.</strong> {founder.pricing.sliding_note}</p></div>
+            ) : null}
+            <p style={{ marginTop: '1.4rem' }}><Link href={`/alchemists/${founder.slug}`} className="link-arrow">Meet {first}</Link></p>
           </div>
         </section>
       ) : null}
 
-      <section className="calm-section" id="lighthouse">
-        <div className="container container--narrow calm-prose">
-          <p className="eyebrow">IntoTheLighthouse</p>
-          <h2>Fifteen minutes with someone who cares.</h2>
-          <p>Sometimes you don&rsquo;t need a full session, just a kind, trained ear. It&rsquo;s by donation: give what you feel the time was worth. As the movement grows, other practitioners will offer it too.</p>
-          <p className="calm-quiet">
-            <Link href={`/book?session=${encodeURIComponent('IntoTheLighthouse')}`} className="link-arrow">Book IntoTheLighthouse</Link>
-            {' · '}<Link href="/lighthouse" className="link-arrow">How it works</Link>
-            {' · '}<Link href="/become-an-alchemist" className="link-arrow">Practitioners, join us</Link>
-          </p>
+      {/* 3. IntoTheLighthouse, in its own colour */}
+      <section className="band-night section" id="lighthouse">
+        <div className="glow" style={{ width: 520, height: 520, right: -120, top: -80 }} />
+        <div className="container lighthouse-split" style={{ position: 'relative' }}>
+          <div className="stack">
+            <Eyebrow>IntoTheLighthouse</Eyebrow>
+            <h2>Fifteen minutes with someone who cares.</h2>
+            <p className="lede" style={{ color: 'rgba(238,243,238,.85)' }}>A 15-minute conversation with a compassionate, trained ear, by donation: give what you feel the time was worth. It is a growing movement, and practitioners who share the vision can offer it too.</p>
+            <div className="row">
+              <Button href={`/book?session=${encodeURIComponent('IntoTheLighthouse')}`} variant="lantern">Book IntoTheLighthouse</Button>
+              <Button href="/lighthouse" variant="outline">How it works</Button>
+            </div>
+          </div>
+          <div className="lighthouse-split__art"><Lighthouse size={190} /></div>
+        </div>
+      </section>
+
+      {/* Join */}
+      <section className="section section--linen">
+        <div className="container container--narrow" style={{ textAlign: 'center' }}>
+          <div className="stack" style={{ justifyItems: 'center' }}>
+            <h2>A practitioner who would like to join?</h2>
+            <p className="lede">If you would like to offer your sessions, or IntoTheLighthouse, through Empatherapy, we would love to hear your story.</p>
+            <Button href="/become-an-alchemist" variant="outline">Join Empatherapy</Button>
+          </div>
         </div>
       </section>
     </>

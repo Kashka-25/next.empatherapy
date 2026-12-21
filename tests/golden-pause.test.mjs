@@ -179,7 +179,8 @@ test('the film no longer plays on the homepage; one breath, with no backdrop, co
   // Cassidy, 21 Dec 2026: calmer homepage, and the backdrop "looks separate from the website".
   const page = read('app/page.jsx');
   assert.doesNotMatch(page, /<GoldenPause/);
-  assert.match(page, /teacup\.svg/);
+  assert.match(page, /<BreathMoment quiet/, 'the hero square breathes once and ends on the teacup');
+  assert.match(read('components/golden-pause/BreathMoment.jsx'), /teacup\.svg/);
   assert.match(read('components/alchemists/EnquiryForm.jsx'), /<BreathMoment /);
   assert.match(read('app/pause/page.jsx'), /<BreathMoment /);
   const moment = read('components/golden-pause/BreathMoment.jsx');

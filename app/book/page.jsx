@@ -21,7 +21,7 @@ export default async function BookPage({ searchParams }) {
 
   if (!a) {
     return (
-      <section className="calm-hero"><div className="container container--narrow calm-prose">
+      <section className="warm-hero"><div className="container container--narrow calm-prose">
         <h1>Book a session</h1>
         <p>Bookings are not open yet. Please write to <a className="link-arrow" href="mailto:hello@empatherapy.co">hello@empatherapy.co</a>.</p>
       </div></section>
@@ -32,7 +32,7 @@ export default async function BookPage({ searchParams }) {
   const travel = currentTravel(a);
 
   return (
-    <section className="calm-hero">
+    <section className="warm-hero">
       <div className="container container--narrow calm-prose">
         <p className="eyebrow">Book a session</p>
         <h1 style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)' }}>Let&rsquo;s find a time.</h1>
