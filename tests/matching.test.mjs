@@ -82,19 +82,25 @@ test('unpublished and unverified Alchemists are never suggested', () => {
   assert.deepEqual(r.excluded.filter((e) => e.id.startsWith('x-')).map((e) => e.reason).sort(), ['not published', 'not verified']);
 });
 
-test('modalities that require formal training only match when the Alchemist has it (founder interest does not count)', () => {
-  const cassidy = alchemists.find((a) => a.slug === 'cassidy-dugan');
+test('modalities that require formal training only match when the Alchemist has it (an interest does not count)', () => {
+  const real = alchemists.find((a) => a.slug === 'cassidy-dugan');
+  const cassidy = { ...real, modalities: [
+    { slug: 'psychedelic-integration', basis: 'interest' }, { slug: 'internal-family-systems', basis: 'study' },
+    { slug: 'holistic-counselling', basis: 'confirm' }, { slug: 'reiki-energy-work', basis: 'formal' },
+  ] };
   const offered = offeredModalities(cassidy, modalities).map((o) => o.modality.slug);
   assert.ok(!offered.includes('psychedelic-integration'), 'an interest is not an offering');
   assert.ok(!offered.includes('internal-family-systems'), 'study is not formal training');
   assert.ok(!offered.includes('holistic-counselling'), 'unconfirmed training is not treated as formal');
   assert.ok(offered.includes('reiki-energy-work'));
+  assert.ok(offeredModalities(real, modalities).some((o) => o.modality.slug === 'psychedelic-integration'), 'her certificate is formal training');
   const tomas = alchemists.find((a) => a.slug === 'tomas-reyes');
   assert.ok(offeredModalities(tomas, modalities).some((o) => o.modality.slug === 'psychedelic-integration'));
 });
 
 test('psychedelic integration is not suggested through someone with only a personal interest', () => {
-  const r = matchSeeker({ experience: 'I had an intense experience and want to make sense of it', intents: ['process'], styles: ['talking'] }, data, { maxAlchemists: 8 });
+  const interestOnly = data.alchemists.map((a) => (a.slug === 'cassidy-dugan' ? { ...a, modalities: a.modalities.map((m) => (m.slug === 'psychedelic-integration' ? { ...m, basis: 'interest' } : m)) } : a));
+  const r = matchSeeker({ experience: 'I had an intense experience and want to make sense of it', intents: ['process'], styles: ['talking'] }, { ...data, alchemists: interestOnly }, { maxAlchemists: 8 });
   const cass = r.alchemists.find((a) => a.alchemist.slug === 'cassidy-dugan');
   if (cass) assert.notEqual(cass.primaryModality.slug, 'psychedelic-integration');
   assert.ok(names(r).includes('Tomas Reyes'));
