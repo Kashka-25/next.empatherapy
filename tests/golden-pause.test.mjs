@@ -175,10 +175,17 @@ test('the player loads in Node for its timing, and starts in the browser only wh
   assert.match(src, /hasAttribute\('data-gp-manual'\)/, "the preview's self-start leaves the site's stage alone");
 });
 
-test('the homepage hero shows the film, with a way past it, and the privacy notice mentions it', () => {
+test('the film no longer plays on the homepage; one breath, with no backdrop, comes after booking and on request', () => {
+  // Cassidy, 21 Dec 2026: calmer homepage, and the backdrop "looks separate from the website".
   const page = read('app/page.jsx');
-  assert.match(page, /<GoldenPause skipTo="hero-copy" \/>/);
-  assert.match(page, /id="hero-copy"/);
+  assert.doesNotMatch(page, /<GoldenPause/);
+  assert.match(page, /teacup\.svg/);
+  assert.match(read('components/alchemists/EnquiryForm.jsx'), /<BreathMoment /);
+  assert.match(read('app/pause/page.jsx'), /<BreathMoment /);
+  const moment = read('components/golden-pause/BreathMoment.jsx');
+  assert.doesNotMatch(moment, /breathe-(wide|square)\.jpg|backdrop\.png|\.mp4/, 'no backdrop and no film behind the breath');
+  assert.match(moment, /Skip/);
+  assert.match(moment, /prefers-reduced-motion/);
   const component = read('components/golden-pause/GoldenPause.jsx');
   assert.match(component, /data-gp-manual=""/);
   assert.match(component, /data-gp-media="\/golden-pause\/"/);

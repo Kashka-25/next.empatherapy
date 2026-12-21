@@ -25,6 +25,7 @@ export default function Footer() {
             <h4>Connect</h4>
             <ul>
               <li><Link href="/lighthouse">IntoTheLighthouse</Link></li>
+              <li><Link href="/pause">Take a breath</Link></li>
               <li><Link href="/become-an-alchemist">Become an Alchemist</Link></li>
               <li><a href="mailto:hello@empatherapy.co">hello@empatherapy.co</a></li>
             </ul>

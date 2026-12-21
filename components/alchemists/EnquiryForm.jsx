@@ -1,5 +1,7 @@
 'use client';
 import { useState } from 'react';
+import '@/styles/calm.css';
+import BreathMoment from '@/components/golden-pause/BreathMoment';
 import { validateEnquiry, enquiryMailto, MEET_OPTIONS } from '@/lib/enquiries.mjs';
 import { detectCrisis } from '@/lib/matching/index.mjs';
 import { SUPPORT_MESSAGE } from '@/lib/matching/vocabulary.mjs';
@@ -18,6 +20,7 @@ export default function EnquiryForm({ alchemistId, firstName, fallbackEmail, for
   const [errors, setErrors] = useState({});
   const [done, setDone] = useState(null); // null | { kind: 'sent' | 'preview', support }
   const [busy, setBusy] = useState(false);
+  const [breath, setBreath] = useState(false); // one breath with us, after the request goes
   const [ready, setReady] = useState(null); // the checked answers, kept only in this page so the email fallback can use them
   const [problem, setProblem] = useState('');
   const [ref, setRef] = useState(null); // null | { state: 'checking' | 'yes' | 'no' | 'limited', percent, referrer }
@@ -49,7 +52,7 @@ export default function EnquiryForm({ alchemistId, firstName, fallbackEmail, for
     setBusy(true);
     try {
       const res = await fetch('/api/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...r.data, consent: true, alchemist_id: alchemistId, website_url: v.website_url, ...(v.referral_code.trim() ? { referral_code: v.referral_code.trim() } : {}) }) });
-      if (res.status === 201) { const body = await res.json().catch(() => ({})); setDone({ kind: 'sent', support: Boolean(body.support) || hardTime, referral: body.referral, percent: body.percent, referrer: body.referrer }); }
+      if (res.status === 201) { const body = await res.json().catch(() => ({})); setBreath(true); setDone({ kind: 'sent', support: Boolean(body.support) || hardTime, referral: body.referral, percent: body.percent, referrer: body.referrer }); }
       else if (res.status === 503) setDone({ kind: 'preview', support: hardTime });
       else if (res.status === 429) setProblem('You have sent a few messages already. Please try again later.');
       else if (res.status === 404) setProblem(`${firstName} is not taking enquiries through the site right now.`);
@@ -76,7 +79,7 @@ export default function EnquiryForm({ alchemistId, firstName, fallbackEmail, for
             {fallbackEmail && ready ? (
               <>
                 <p>Messages through the site are not open yet, so nothing has been sent or saved here. Send it to {firstName} from your own email instead: it opens with your words already in it.</p>
-                <a className="btn btn--honey" style={{ justifySelf: 'start' }} href={enquiryMailto(fallbackEmail, firstName, ready)}>Open it in my email</a>
+                <a className="btn btn--honey" style={{ justifySelf: 'start' }} href={enquiryMailto(fallbackEmail, firstName, ready)} onClick={() => setBreath(true)}>Open it in my email</a>
                 <p style={{ fontSize: '0.88rem', color: 'var(--muted)' }}>Or write to {firstName} at <a className="link-arrow" href={`mailto:${fallbackEmail}`}>{fallbackEmail}</a>.</p>
               </>
             ) : (
@@ -85,6 +88,12 @@ export default function EnquiryForm({ alchemistId, firstName, fallbackEmail, for
           </>
         )}
         {done.support ? <p className="demo-note">{SUPPORT_MESSAGE}</p> : null}
+        {breath ? (
+          <div className="calm-breath">
+            <p className="calm-breath__intro">While your message travels, take one breath with us.</p>
+            <BreathMoment after={`You are not alone. ${firstName} will be in touch soon.`} />
+          </div>
+        ) : null}
       </div>
     );
   }
