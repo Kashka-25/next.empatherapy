@@ -206,6 +206,11 @@ export default async function AlchemistPage({ params }) {
                 </div>
               ))}
             </div>
+            {a.pricing.sliding_scale ? (
+              <div className="demo-note" style={{ marginTop: '1rem' }}>
+                <p><strong>Sliding scale.</strong> {a.pricing.sliding_note || `Pay what fits your means, from $${a.pricing.from} ${a.pricing.currency}.`} If cost is in the way, say so when you reach out. {first} will work out a fair price with you, and nobody has to explain why.</p>
+              </div>
+            ) : null}
             <p style={{ fontSize: '0.9rem', color: 'var(--muted)', marginTop: '0.8rem' }}>{a.demo ? 'Example prices in AUD.' : 'Prices in AUD.'}</p>
           </section>
 
@@ -230,7 +235,7 @@ export default async function AlchemistPage({ params }) {
             <dl>
               <div><dt>Where</dt><dd>{here ? `Now in ${here.place}` : a.location.label}</dd><p style={{ fontSize: '0.9rem', color: 'var(--muted)', fontWeight: 400 }}>{here ? (travel.length > 1 ? `Then ${travel.filter((s) => !s.now).map((s) => s.place).join(', then ')}. ` : '') : ''}{a.location.note}</p></div>
               <div><dt>Format</dt><dd>{a.delivery_formats.map((f) => (f === 'online' ? 'Online' : 'In person')).join(' and ')}</dd></div>
-              <div><dt>Sessions</dt><dd>from ${a.pricing.from} {a.pricing.currency}</dd></div>
+              <div><dt>Sessions</dt><dd>from ${a.pricing.from} {a.pricing.currency}{a.pricing.sliding_scale ? ' · sliding scale' : ''}</dd></div>
             </dl>
             {canEnquire ? (
               <EnquiryForm alchemistId={a.id} firstName={first} fallbackEmail={a.enquiry_email} formats={a.delivery_formats} />

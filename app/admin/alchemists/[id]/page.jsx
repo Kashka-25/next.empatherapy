@@ -15,7 +15,7 @@ export const metadata = { title: 'Edit Alchemist' };
 const BLANK = {
   name: '', title: '', offering_name: '', tagline: '', short_bio: '', pull_quote: '', personal_story: '', what_brought_me: '', philosophy: '',
   modalities: '', approach_tags: '', interests: '', qualifications: '', training: '', experience: '', suits: '', outcomes: '', session_steps: '',
-  delivery_formats: [], location_label: '', location_region: '', location_note: '', travel: '', pricing_from: '', pricing_note: '', pricing_sessions: '',
+  delivery_formats: [], location_label: '', location_region: '', location_note: '', travel: '', pricing_from: '', pricing_note: '', pricing_sliding: '', pricing_sliding_note: '', pricing_sessions: '',
   safety_information: '', enquiry_email: '', website: '', publication_status: 'draft', verification_status: 'pending', featured_status: '', featured_rank: '',
 };
 

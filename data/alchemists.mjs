@@ -104,6 +104,10 @@ export const alchemists = [
         { title: 'One-to-one session', duration: '60 min', price: '$220', description: 'Open conversation with reflective and body-aware practices, plus a follow-up check-in.', confirm: true },
       ],
       note: 'Prices carried over from the existing site and still to be confirmed for the new platform.',
+      // Cassidy, 21 Dec 2026: "prices to be available as a sliding scale so that those in say india ... can also now afford it."
+      // The range itself (lowest price, and whether sessions are priced in other currencies) is still hers to set.
+      sliding_scale: true,
+      sliding_note: 'Prices follow a sliding scale, so people in places where living costs are lower, such as India, can afford sessions too. Choose what fits your means.',
     },
     booking_url: null,
     enquiry_email: 'hello@empatherapy.co',

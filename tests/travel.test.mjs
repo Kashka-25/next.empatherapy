@@ -118,3 +118,35 @@ test('while site enquiries are closed, the email fallback carries the whole mess
   assert.match(decodeURIComponent(link), /Enquiry from Alex Rivers via Empatherapy/);
   assert.ok(!enquiryMailto('a@b.co?cc=x@y.z', 'C', validateEnquiry(good).data).includes('?cc='), 'the address cannot smuggle in extra fields');
 });
+
+/* ---------- sliding scale ---------- */
+import { matchSeeker } from '../lib/matching/index.mjs';
+import { priceFrom } from '../lib/content.mjs';
+
+test('a sliding scale survives the admin round trip, and unticking it removes it', () => {
+  const cass = alchemists.find((a) => a.id === 'alch-cassidy');
+  assert.equal(cass.pricing.sliding_scale, true);
+  const form = alchemistToForm(cass);
+  assert.equal(form.pricing_sliding, 'on');
+  assert.deepEqual(validateAlchemist(form, cass, ctx).record, cass);
+  const off = validateAlchemist({ ...form, pricing_sliding: '' }, cass, ctx).record;
+  assert.equal('sliding_scale' in off.pricing, false);
+  assert.equal('sliding_note' in off.pricing, false);
+});
+
+test('cards say when prices are on a sliding scale', () => {
+  const cass = alchemists.find((a) => a.id === 'alch-cassidy');
+  assert.match(priceFrom(cass), /sliding scale$/);
+  assert.doesNotMatch(priceFrom({ ...cass, pricing: { ...cass.pricing, sliding_scale: undefined } }), /sliding/);
+});
+
+test('discovery: a Seeker in Goa meeting in person, on a small budget, still finds a travelling Alchemist with a sliding scale', () => {
+  const cass = { ...alchemists.find((a) => a.id === 'alch-cassidy'), travel: [{ place: 'Goa, India', from: '2026-01', to: '2099-12' }] };
+  const input = { experience: 'I feel overwhelmed by my emotions and want to understand myself', practical: { format: 'in-person', location: 'Goa', budget: 20 } };
+  const r = matchSeeker(input, { modalities, alchemists: [cass] });
+  assert.equal(r.excluded.find((x) => x.id === cass.id), undefined, JSON.stringify(r.excluded));
+  const hit = r.alchemists.find((x) => (x.alchemist ?? x).id === cass.id);
+  if (hit) assert.doesNotMatch(JSON.stringify(hit), /Above your budget/);
+  const far = matchSeeker(input, { modalities, alchemists: [{ ...cass, travel: [] }] });
+  assert.ok(far.excluded.some((x) => x.id === cass.id), 'without the Goa stop, in person in Goa is not possible');
+});
