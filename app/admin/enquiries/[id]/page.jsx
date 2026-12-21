@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { requireAdmin } from '@/lib/admin-auth.mjs';
 import { getStore } from '@/lib/store/index.mjs';
-import { ENQUIRY_STATUSES, ENQUIRY_LABEL } from '@/lib/enquiries.mjs';
+import { ENQUIRY_STATUSES, ENQUIRY_LABEL, MEET_OPTIONS } from '@/lib/enquiries.mjs';
 import { SUPPORT_MESSAGE } from '@/lib/matching/vocabulary.mjs';
 import { updateEnquiryAction, deleteEnquiryAction } from '../../actions';
 
@@ -32,6 +32,8 @@ export default async function EnquiryPage({ params, searchParams }) {
           <dl className="admin-dl">
             <div><dt>From</dt><dd>{e.name}, {e.email}</dd></div>
             <div><dt>Message</dt><dd style={{ whiteSpace: 'pre-wrap' }}>{e.message}</dd></div>
+            {e.where ? <div><dt>Where they are</dt><dd>{e.where}</dd></div> : null}
+            {e.meet ? <div><dt>How they would like to meet</dt><dd>{MEET_OPTIONS[e.meet] ?? e.meet}</dd></div> : null}
             {e.referral ? <div><dt>Referral</dt><dd>{e.referral.referrer_name}&rsquo;s code ({e.referral.code}), {e.referral.percent}% off a first session</dd></div> : null}
             <div><dt>Received</dt><dd>{new Date(e.created_at).toLocaleString('en-AU')}</dd></div>
             <div><dt>Consent given</dt><dd>{new Date(e.consent_at).toLocaleString('en-AU')}</dd></div>

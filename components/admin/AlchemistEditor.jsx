@@ -57,6 +57,8 @@ export default function AlchemistEditor({ action, initial, id, locked, modalityO
           <Text id="location_region" label="Region (for search)" value={v.location_region} error={e.location_region} maxLength={60} hint="A single word or two, such as sydney. Leave blank to use the location." />
         </div>
         <Text id="location_note" label="Location note (optional)" value={v.location_note} error={e.location_note} maxLength={240} />
+        <Area id="travel" label="Where they will be (optional, for travelling Alchemists)" value={v.travel} error={e.travel} rows={4}
+          hint={<>One stop per line as <code>Place | from | to | note</code>, for example <code>Goa, India | 2026-12 | 2027-01-10 | In person in North Goa</code>. A month on its own (2027-03) means the whole month. Leave the end out if it is open ended. Stops that have ended disappear by themselves. Add <code>(confirm)</code> to a line that still needs checking.</>} />
         <Text id="pricing_from" label="Sessions from (AUD)" value={v.pricing_from} error={e.pricing_from} type="number" maxLength={6} />
         <Area id="pricing_sessions" label="Sessions and prices" value={v.pricing_sessions} error={e.pricing_sessions} rows={4} hint={<>One per line as <code>Title | duration | price | description</code>. Add <code>(confirm)</code> at the end if a price still needs checking.</>} />
         <Text id="pricing_note" label="Price note (optional)" value={v.pricing_note} error={e.pricing_note} maxLength={240} />

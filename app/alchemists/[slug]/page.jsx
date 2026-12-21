@@ -8,6 +8,7 @@ import { publicPhotos } from '@/lib/photos.mjs';
 import Eyebrow from '@/components/ui/Eyebrow';
 import DevNote from '@/components/ui/DevNote';
 import { bySlug, modalitiesOf, BASIS_LABEL, placeAndFormat } from '@/lib/content.mjs';
+import { currentTravel, sayWhen } from '@/lib/travel.mjs';
 import { publicContent } from '@/lib/content-store.mjs';
 import { getStore } from '@/lib/store/index.mjs';
 import { hasPortal } from '@/lib/accounts.mjs';
@@ -37,7 +38,9 @@ export default async function AlchemistPage({ params }) {
   const mods = modalitiesOf(a, modalities);
   const offered = mods.filter((m) => m.basis !== 'confirm');
   const drawn = mods.filter((m) => m.basis === 'confirm');
-  const needsConfirm = [...a.qualifications, ...a.experience, ...a.pricing.sessions].filter((x) => x.confirm).length;
+  const travel = currentTravel(a);
+  const here = travel.find((s) => s.now);
+  const needsConfirm = [...a.qualifications, ...a.experience, ...a.pricing.sessions, ...travel].filter((x) => x.confirm).length;
   const founder = !a.demo;
   const photos = publicPhotos(a);
   const writing = postsBy(await loadPublicPosts(), a.id).slice(0, 3);
@@ -175,6 +178,23 @@ export default async function AlchemistPage({ params }) {
             </ol>
           </section>
 
+          {travel.length ? (
+            <section className="profile-section" aria-labelledby="travel-h">
+              <Eyebrow>On the road</Eyebrow>
+              <h2 id="travel-h">Where I&rsquo;ll be</h2>
+              <p>{a.delivery_formats.includes('online') ? `Online sessions wherever you are. In person when ${first} is nearby:` : `In person when ${first} is nearby:`}</p>
+              <div className="price-list">
+                {travel.map((s) => (
+                  <div className="price-row" key={`${s.place}-${s.from}`}>
+                    <div><strong>{s.place}</strong>{s.note ? <small>{s.note}</small> : null}</div>
+                    <span style={{ textAlign: 'right' }}>{sayWhen(s)}</span>
+                  </div>
+                ))}
+              </div>
+              <p style={{ fontSize: '0.9rem', color: 'var(--muted)', marginTop: '0.8rem' }}>Plans can change. Say where you are when you reach out and {first} will tell you what is possible.</p>
+            </section>
+          ) : null}
+
           <section className="profile-section" aria-labelledby="price-h">
             <Eyebrow>Sessions and pricing</Eyebrow>
             <h2 id="price-h">Ways to work together</h2>
@@ -208,12 +228,12 @@ export default async function AlchemistPage({ params }) {
         <aside className="profile-aside" aria-label="Details and enquiries">
           <div className="aside-card">
             <dl>
-              <div><dt>Where</dt><dd>{a.location.label}</dd><p style={{ fontSize: '0.9rem', color: 'var(--muted)', fontWeight: 400 }}>{a.location.note}</p></div>
+              <div><dt>Where</dt><dd>{here ? `Now in ${here.place}` : a.location.label}</dd><p style={{ fontSize: '0.9rem', color: 'var(--muted)', fontWeight: 400 }}>{here ? (travel.length > 1 ? `Then ${travel.filter((s) => !s.now).map((s) => s.place).join(', then ')}. ` : '') : ''}{a.location.note}</p></div>
               <div><dt>Format</dt><dd>{a.delivery_formats.map((f) => (f === 'online' ? 'Online' : 'In person')).join(' and ')}</dd></div>
               <div><dt>Sessions</dt><dd>from ${a.pricing.from} {a.pricing.currency}</dd></div>
             </dl>
             {canEnquire ? (
-              <EnquiryForm alchemistId={a.id} firstName={first} fallbackEmail={a.enquiry_email} />
+              <EnquiryForm alchemistId={a.id} firstName={first} fallbackEmail={a.enquiry_email} formats={a.delivery_formats} />
             ) : (
               <>
                 <button type="button" className="btn btn--soft btn--lg" disabled>{a.demo ? 'Enquiries open at launch' : 'Enquiries not open yet'}</button>

@@ -1,0 +1,120 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { currentTravel, travelNow, sayWhen, sayDate, isTravelDate, travelToForm, travelFromForm } from '../lib/travel.mjs';
+import { clean } from '../lib/validation.mjs';
+import { alchemistToForm, validateAlchemist } from '../lib/admin-content.mjs';
+import { alchemists } from '../data/alchemists.mjs';
+import { modalities } from '../data/modalities.mjs';
+import { filterAlchemists } from '../lib/directory.mjs';
+import { placeAndFormat } from '../lib/content.mjs';
+import { validateEnquiry, enquiryMailto } from '../lib/enquiries.mjs';
+import { alchemistEmail } from '../lib/notify.mjs';
+
+const traveller = {
+  ...alchemists.find((a) => a.id === 'alch-cassidy'),
+  travel: [
+    { place: 'Australia', from: '2027-01-12', note: 'Sydney first' },
+    { place: 'Goa, India', from: '2026-12', to: '2027-01-11' },
+    { place: 'Lisbon, Portugal', from: '2026-09', to: '2026-11' },
+  ],
+};
+const ctx = { modalities, alchemists };
+
+test('dates: a month or a real day, nothing else', () => {
+  for (const ok of ['2027-01', '2027-01-31', '2028-02-29']) assert.equal(isTravelDate(ok), true, ok);
+  for (const bad of ['2027-1', '2027-13', '2027-02-30', '2027-02-29', '27-01-01', 'soon', '', null]) assert.equal(isTravelDate(bad), false, String(bad));
+  assert.equal(sayDate('2027-01'), 'January 2027');
+  assert.equal(sayDate('2027-01-09'), '9 January 2027');
+});
+
+test('ended stops disappear, the current one is marked, soonest first', () => {
+  const list = currentTravel(traveller, new Date('2026-12-21T10:00:00Z'));
+  assert.deepEqual(list.map((s) => s.place), ['Goa, India', 'Australia']);
+  assert.equal(list[0].now, true);
+  assert.equal(list[1].now, false);
+  assert.equal(travelNow(traveller, '2026-12-21').place, 'Goa, India');
+  assert.equal(travelNow(traveller, '2027-01-11').place, 'Goa, India', 'the last day still counts');
+  assert.equal(travelNow(traveller, '2027-01-12').place, 'Australia');
+  assert.equal(travelNow({ ...traveller, travel: undefined }, '2026-12-21'), null);
+  assert.equal(currentTravel({ travel: [{ place: 'Somewhere', from: '2027-01', to: '2026-12' }, { place: 'Broken', from: 'soon' }] }, '2026-12-21').length, 1, 'bad dates are skipped, never shown');
+});
+
+test('a month on its own lasts the whole month', () => {
+  const a = { travel: [{ place: 'Bali', from: '2027-03', to: '2027-03' }] };
+  assert.equal(travelNow(a, '2027-03-31').place, 'Bali');
+  assert.equal(currentTravel(a, '2027-04-01').length, 0);
+});
+
+test('when a stop happens, said plainly', () => {
+  assert.equal(sayWhen({ now: true, to: '2027-01-11' }), 'Now, until 11 January 2027');
+  assert.equal(sayWhen({ now: true }), 'Now');
+  assert.equal(sayWhen({ from: '2027-01' }), 'From January 2027');
+  assert.equal(sayWhen({ from: '2027-03-01', to: '2027-03-20' }), '1 to 20 March 2027');
+  assert.equal(sayWhen({ from: '2027-03', to: '2027-05' }), 'March to May 2027');
+  assert.equal(sayWhen({ from: '2027-04', to: '2027-04' }), 'April 2027');
+  assert.equal(sayWhen({ from: '2027-11-20', to: '2028-01-05' }), '20 November 2027 to 5 January 2028');
+});
+
+test('the admin form round trip keeps travel exactly, confirm marks included', () => {
+  const withConfirm = { ...traveller, travel: [{ place: 'Goa, India', from: '2026-12', to: '2027-01', note: 'North Goa | by the sea', confirm: true }, { place: 'Australia', from: '2027-01' }] };
+  const r = validateAlchemist(alchemistToForm(withConfirm), withConfirm, ctx);
+  assert.deepEqual(r.errors, {});
+  assert.deepEqual(r.record, withConfirm);
+  assert.equal(travelToForm(withConfirm.travel), 'Goa, India | 2026-12 | 2027-01 | North Goa | by the sea (confirm)\nAustralia | 2027-01');
+});
+
+test('the admin form explains a stop it cannot read, and clearing it removes travel', () => {
+  const form = alchemistToForm(traveller);
+  assert.match(validateAlchemist({ ...form, travel: 'Goa' }, traveller, ctx).errors.travel, /place and a start date/);
+  assert.match(validateAlchemist({ ...form, travel: 'Goa | next week' }, traveller, ctx).errors.travel, /2027-01/);
+  assert.match(validateAlchemist({ ...form, travel: 'Goa | 2027-02 | 2027-01' }, traveller, ctx).errors.travel, /before the start/);
+  const cleared = validateAlchemist({ ...form, travel: '' }, traveller, ctx);
+  assert.deepEqual(cleared.errors, {});
+  assert.equal('travel' in cleared.record, false);
+  assert.equal(travelFromForm('a | 2027-01\n\n b | 2027-02-01 | | quiet', clean).stops.length, 2);
+});
+
+test('the directory finds a travelling Alchemist by where they are going, and cards say where they are now', () => {
+  const list = [traveller];
+  assert.equal(filterAlchemists(list, { location: 'goa' }).length, 1);
+  assert.equal(filterAlchemists(list, { location: 'australia' }).length, 1);
+  assert.equal(filterAlchemists(list, { location: 'lisbon' }).length, 0, 'a stop that has ended is not a place to find them');
+  assert.match(placeAndFormat(traveller, new Date('2026-12-21')), /^Now in Goa, India · /);
+  assert.match(placeAndFormat({ ...traveller, travel: [] }), /^Travelling · /);
+});
+
+test("Cassidy's own travel is marked for her to confirm", () => {
+  const cass = alchemists.find((a) => a.id === 'alch-cassidy');
+  assert.ok(cass.travel.length >= 1);
+  assert.ok(cass.travel.every((s) => s.confirm === true));
+});
+
+const good = { name: 'Alex Rivers', email: 'alex@example.com', message: 'I would love to talk about feeling overwhelmed lately.', consent: true };
+
+test('an enquiry can say where the Seeker is and how they would like to meet, and both are optional', () => {
+  assert.equal('where' in validateEnquiry(good).data, false);
+  const d = validateEnquiry({ ...good, where: ' Anjuna <b>Goa</b> ', meet: 'in-person' }).data;
+  assert.equal(d.where, 'Anjuna bGoa/b');
+  assert.equal(d.meet, 'in-person');
+  assert.equal('meet' in validateEnquiry({ ...good, meet: 'toString' }).data, false, 'only the three real choices');
+  assert.equal('meet' in validateEnquiry({ ...good, meet: 'teleport' }).data, false);
+});
+
+test('the Alchemist email includes where they are and how they would like to meet', () => {
+  const mail = alchemistEmail({ id: 'e1', name: 'Alex', email: 'alex@example.com', message: 'Hello there', where: 'Goa', meet: 'either' }, traveller, {});
+  assert.match(mail.text, /Where they are: Goa/);
+  assert.match(mail.text, /How they would like to meet: Either is fine/);
+  assert.doesNotMatch(alchemistEmail({ id: 'e1', name: 'Alex', email: 'a@b.co', message: 'Hi' }, traveller, {}).text, /Where they are/);
+});
+
+test('while site enquiries are closed, the email fallback carries the whole message to the right address', () => {
+  const link = enquiryMailto('hello@empatherapy.co', 'Cassidy', validateEnquiry({ ...good, where: 'Goa', meet: 'online' }).data);
+  assert.ok(link.startsWith('mailto:hello@empatherapy.co?subject='));
+  const body = decodeURIComponent(new URL(link).searchParams.get('body') ?? link.split('body=')[1]);
+  assert.match(body, /^Hello Cassidy,/);
+  assert.match(body, /feeling overwhelmed/);
+  assert.match(body, /Where I am: Goa/);
+  assert.match(body, /How I would like to meet: Online/);
+  assert.match(decodeURIComponent(link), /Enquiry from Alex Rivers via Empatherapy/);
+  assert.ok(!enquiryMailto('a@b.co?cc=x@y.z', 'C', validateEnquiry(good).data).includes('?cc='), 'the address cannot smuggle in extra fields');
+});

@@ -90,7 +90,12 @@ export const alchemists = [
       { title: 'You take something with you', text: 'Reflective exercises, journaling prompts and integration guidance for between sessions, plus one follow-up check-in.' },
     ],
     delivery_formats: ['online', 'in-person'],
-    location: { label: 'Sydney, NSW', region: 'sydney', note: 'Online sessions anywhere. Selected in-person and nature-based sessions in Sydney.' },
+    location: { label: 'Travelling', region: 'travelling', note: 'Online sessions anywhere. In person, including nature-based sessions, wherever I am travelling.' },
+    // Cassidy's own plans (21 Dec 2026): in Goa now, back to Australia in January. Exact dates and city still to confirm.
+    travel: [
+      { place: 'Goa, India', from: '2026-12', to: '2027-01', note: 'In person while I am here', confirm: true },
+      { place: 'Australia', from: '2027-01', note: 'City to be announced', confirm: true },
+    ],
     pricing: {
       currency: 'AUD',
       from: 110,

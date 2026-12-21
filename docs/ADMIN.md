@@ -102,6 +102,8 @@ The code is ready. These steps need a person with the accounts, and none has bee
 8. Hide the six fictional example profiles before any public launch: set **`EMPATHERAPY_EXAMPLES=off`** in the host's settings and redeploy. Only the exact word `off` does it; nothing is deleted, so they come back if you remove the setting. They disappear from the directory, profiles, discovery, shortlist, sitemap and enquiries. With only one or two real Alchemists the directory also drops its search filters, drops the "examples are fictional" note, and says Empatherapy is just beginning. The launch checklist counts the examples as hidden once the setting is on.
 
 ## Email (for enquiries)
+While storage is off, the enquiry form cannot send anything itself. It then offers the Seeker an "Open it in my email" button: their own email app opens with their message, where they are and how they'd like to meet, addressed to the Alchemist's enquiry email. Nothing passes through Empatherapy. So the enquiry email on a profile must be an inbox someone reads.
+
 When an Alchemist has a login, their enquiry email also links them to the enquiry in their space.
 Mail is off unless `EMPATHERAPY_MAIL` is set. Options: `resend` (Resend's API; needs `RESEND_API_KEY` and `MAIL_FROM`, an address on a domain verified with Resend) or `log` (writes messages to `.data/outbox.jsonl` for local work). Set `ADMIN_NOTIFY_EMAIL` to the address that should hear about every enquiry, and `SITE_URL` so the link in that email is right. Setting up Resend (or another provider) needs an account, which is Cassidy's to create. Another provider only needs a new branch in `lib/mailer.mjs`.
 
