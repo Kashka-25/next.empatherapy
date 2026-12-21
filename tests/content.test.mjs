@@ -50,7 +50,7 @@ test('the founding profile keeps training, study, interest and unconfirmed items
   assert.match(f.safety_information, /make sense of experiences you have already had/);
   assert.match(f.safety_information, /do not provide, supply, recommend or guide the use of any substance/);
   assert.ok(!f.interests.some((i) => /psychedelic/i.test(i)), 'her personal experience is not presented on the profile');
-  assert.equal(f.modalities.find((m) => m.slug === 'somatic-practices').basis, 'confirm', 'unconfirmed items stay marked');
+  assert.equal(f.modalities.find((m) => m.slug === 'somatic-practices').basis, 'experience', 'confirmed by Cassidy as a current practice');
 });
 
 test('weekly features: one to three active, and never empty', () => {

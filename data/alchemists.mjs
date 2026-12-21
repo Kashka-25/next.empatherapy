@@ -52,9 +52,10 @@ export const alchemists = [
       { slug: 'meditation-mindfulness', basis: 'experience' },
       { slug: 'reiki-energy-work', basis: 'formal' },
       { slug: 'psychedelic-integration', basis: 'formal' },
-      { slug: 'somatic-practices', basis: 'confirm' },
-      { slug: 'nature-based-practice', basis: 'confirm' },
-      { slug: 'expressive-arts', basis: 'confirm' },
+      // Cassidy confirmed these as current practices (21 Dec 2026).
+      { slug: 'somatic-practices', basis: 'experience' },
+      { slug: 'nature-based-practice', basis: 'experience' },
+      { slug: 'expressive-arts', basis: 'experience' },
     ],
     practices_drawn_on: [
       'Meditation', 'Imagination and visualisation', 'Dream interpretation', 'Shadow work', 'Yoga',
@@ -69,7 +70,7 @@ export const alchemists = [
       { title: 'Mental Health First Aid certificate', basis: 'formal' },
       { title: '500-hour yoga teacher training (multi-style)', basis: 'formal' },
       { title: 'Reiki Level 2', basis: 'formal' },
-      { title: 'AHHCA Registered', basis: 'formal', confirm: true, note: 'Carried over from the existing profile.' },
+      { title: 'AHHCA Registered', basis: 'formal' },
     ],
     training: [],
     experience: [
