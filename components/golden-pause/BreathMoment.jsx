@@ -23,19 +23,25 @@ const ROUND = [
 ];
 const CUP = { phase: 'cup', ms: 0, word: '' };
 
-export default function BreathMoment({ after = '', quiet = false, className = '' }) {
+export default function BreathMoment({ after = '', quiet = false, className = '', waitForOpening = false }) {
   const rootRef = useRef(null);
-  const [mode, setMode] = useState('intro'); // intro | cup | loop
+  const [mode, setMode] = useState('intro'); // wait | intro | cup | loop
   const [i, setI] = useState(0);
   const [still, setStill] = useState(false); // reduced motion
 
   useEffect(() => {
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { setStill(true); setMode('cup'); }
-  }, []);
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { setStill(true); setMode('cup'); return undefined; }
+    // on the homepage, the breath waits until the opening film has finished
+    if (!waitForOpening || window.__empOpening !== 'playing') return undefined;
+    setMode('wait');
+    const go = () => { setI(0); setMode('intro'); };
+    window.addEventListener('emp-opening-done', go, { once: true });
+    return () => window.removeEventListener('emp-opening-done', go);
+  }, [waitForOpening]);
 
   // step through the intro once, or the rounds again and again
   useEffect(() => {
-    if (mode === 'cup') return undefined;
+    if (mode === 'cup' || mode === 'wait') return undefined;
     const plan = mode === 'intro' ? INTRO : ROUND;
     const t = setTimeout(() => {
       if (mode === 'intro' && i === plan.length - 1) { setMode('cup'); setI(0); return; }
@@ -65,7 +71,7 @@ export default function BreathMoment({ after = '', quiet = false, className = ''
     };
   }, [mode]);
 
-  const step = mode === 'cup' ? CUP : (mode === 'intro' ? INTRO : ROUND)[i];
+  const step = mode === 'cup' ? CUP : mode === 'wait' ? INTRO[0] : (mode === 'intro' ? INTRO : ROUND)[i];
 
   return (
     <div ref={rootRef} className={`bm${quiet ? ' bm--quiet' : ''} ${className}`} data-phase={step.phase} data-mode={mode}>

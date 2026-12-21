@@ -4,6 +4,7 @@ import FadeIn from '@/components/ui/FadeIn';
 import Eyebrow from '@/components/ui/Eyebrow';
 import { Lighthouse } from '@/components/art/Botanicals';
 import BreathMoment from '@/components/golden-pause/BreathMoment';
+import OpeningFilm from '@/components/golden-pause/OpeningFilm';
 import { publicContent } from '@/lib/content-store.mjs';
 import { currentTravel, sayWhen } from '@/lib/travel.mjs';
 import '@/styles/calm.css';
@@ -16,7 +17,8 @@ export const metadata = { title: { absolute: 'Empatherapy | Discover new pathway
  * The homepage (Cassidy, 21 Dec 2026). In her order of importance: Empatherapy's philosophy, then booking, then
  * IntoTheLighthouse. Each part keeps to its own content: Empatherapy's philosophy here, Cassidy's personal practice only
  * in her sessions (and on her profile), and IntoTheLighthouse in its own colour. Warm tones separate the sections.
- * The hero square plays one breath (the golden orb) and ends on the teacup, with no backdrop.
+ * The site opens on the honey film, full screen, then fades into this page (OpeningFilm). The hero square then plays
+ * one breath (the golden orb) and ends on the teacup, with no backdrop.
  */
 
 const beliefs = [
@@ -37,6 +39,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <OpeningFilm />
       <section className="warm-hero" aria-labelledby="hero-title">
         <div className="container calm-hero__grid">
           <div className="calm-hero__copy">
@@ -48,7 +51,7 @@ export default async function HomePage() {
               <Button href="/lighthouse" variant="outline" size="lg">IntoTheLighthouse</Button>
             </div>
           </div>
-          <BreathMoment quiet className="bm--hero" />
+          <BreathMoment quiet waitForOpening className="bm--hero" />
         </div>
       </section>
 
