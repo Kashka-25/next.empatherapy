@@ -89,7 +89,7 @@ export default function AlchemistEditor({ action, initial, id, locked, modalityO
       </Section>}
 
       <div className="row" style={{ position: 'sticky', bottom: '1rem', zIndex: 5 }}>
-        <button type="submit" className="btn btn--honey btn--lg">{portal ? 'Send changes for review' : 'Save changes'}</button>
+        <button type="submit" className="btn btn--honey btn--lg">{portal ? 'Save and publish my changes' : 'Save changes'}</button>
       </div>
     </form>
   );

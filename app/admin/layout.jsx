@@ -20,29 +20,39 @@ export default async function AdminLayout({ children }) {
                 <Link href="/admin/portal">Your space</Link>
                 <Link href="/admin/portal/profile">Your profile</Link>
                 <Link href="/admin/portal/photos">Photos</Link>
-                <Link href="/admin/portal/posts">Writing</Link>
                 <Link href="/admin/portal/enquiries">Enquiries</Link>
-                <Link href="/admin/portal/summary">What we brought you</Link>
-                <Link href="/admin/portal/circle">Referrals</Link>
-                <Link href="/admin/account">My account</Link>
+                <details className="admin-more">
+                  <summary>More</summary>
+                  <div className="admin-more__menu">
+                    <Link href="/admin/portal/posts">Writing</Link>
+                    <Link href="/admin/portal/summary">What Empatherapy brought you</Link>
+                    <Link href="/admin/portal/circle">Referral circle</Link>
+                    <Link href="/admin/account">My account</Link>
+                  </div>
+                </details>
                 <form action={logout}><button type="submit" className="btn btn--soft btn--sm">Sign out</button></form>
               </nav>
             ) : (
             <nav className="admin-nav" aria-label="Admin">
               <Link href="/admin">Overview</Link>
-              {can(me.role, 'applications') ? <Link href="/admin/applications">Applications</Link> : null}
-              {can(me.role, 'enquiries') ? <Link href="/admin/enquiries">Enquiries</Link> : null}
-              {can(me.role, 'enquiries') ? <Link href="/admin/referrals">Referrals</Link> : null}
               {can(me.role, 'content') ? <Link href="/admin/alchemists">Alchemists</Link> : null}
-              {can(me.role, 'content') ? <Link href="/admin/modalities">Modalities</Link> : null}
-              {can(me.role, 'content') ? <Link href="/admin/posts">Writing</Link> : null}
-              {can(me.role, 'content') ? <Link href="/admin/features">Weekly features</Link> : null}
+              {can(me.role, 'enquiries') ? <Link href="/admin/enquiries">Enquiries</Link> : null}
+              {can(me.role, 'applications') ? <Link href="/admin/applications">Applications</Link> : null}
               {can(me.role, 'accounts') ? <Link href="/admin/accounts">Accounts</Link> : null}
-              {can(me.role, 'activity') ? <Link href="/admin/activity">Activity</Link> : null}
-              {can(me.role, 'accounts') ? <Link href="/admin/launch">Launch</Link> : null}
-              {can(me.role, 'retention') ? <Link href="/admin/retention">Clean-up</Link> : null}
+              <details className="admin-more">
+                <summary>More</summary>
+                <div className="admin-more__menu">
+                  {can(me.role, 'content') ? <Link href="/admin/modalities">Practices (modalities)</Link> : null}
+                  {can(me.role, 'content') ? <Link href="/admin/posts">Writing</Link> : null}
+                  {can(me.role, 'content') ? <Link href="/admin/features">Weekly features</Link> : null}
+                  {can(me.role, 'enquiries') ? <Link href="/admin/referrals">Referrals</Link> : null}
+                  {can(me.role, 'activity') ? <Link href="/admin/activity">Activity log</Link> : null}
+                  {can(me.role, 'accounts') ? <Link href="/admin/launch">Launch checklist</Link> : null}
+                  {can(me.role, 'retention') ? <Link href="/admin/retention">Clean-up</Link> : null}
+                  {me.id !== 'bootstrap' ? <Link href="/admin/account" title={`${me.name} (${ROLE_LABEL[me.role]})`}>My account</Link> : null}
+                </div>
+              </details>
               <Link href="/" target="_blank">View site</Link>
-              {me.id !== 'bootstrap' ? <Link href="/admin/account" title={`${me.name} (${ROLE_LABEL[me.role]})`}>My account</Link> : null}
               <form action={logout}><button type="submit" className="btn btn--soft btn--sm">Sign out</button></form>
             </nav>
             )

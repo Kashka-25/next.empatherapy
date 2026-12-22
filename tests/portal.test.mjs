@@ -175,3 +175,21 @@ test('an Alchemist can keep their own note and report an outcome without touchin
   assert.equal(r.record.alchemist_note, 'bBooked/b for Tuesday');
   assert.equal(r.record.first_session_fee, 80);
 });
+
+test('an Alchemist saving their own profile goes live, with verification and publishing kept as they were', async () => {
+  const { saveOwnChanges } = await import('../lib/proposals.mjs');
+  const { alchemistToForm } = await import('../lib/admin-content.mjs');
+  const pick = (mod) => Object.values(mod).find(Array.isArray);
+  const alchemists = pick(await import('../data/alchemists.mjs'));
+  const modalities = pick(await import('../data/modalities.mjs'));
+  const profile = alchemists.find((a) => !a.demo);
+  const form = alchemistToForm(profile);
+  const r = saveOwnChanges(profile, { ...form, tagline: 'A new tagline in my own words', verification_status: 'unverified', publication_status: 'hidden' }, { alchemists, modalities });
+  assert.equal(r.ok, true, JSON.stringify(r.errors));
+  assert.deepEqual(r.changed, ['tagline']);
+  assert.equal(r.record.tagline, 'A new tagline in my own words');
+  assert.equal(r.record.verification_status, profile.verification_status, 'verification is not theirs to change');
+  assert.equal(r.record.publication_status, profile.publication_status, 'publishing is not theirs to change');
+  assert.equal(r.record.pending, undefined);
+  assert.deepEqual(saveOwnChanges(profile, form, { alchemists, modalities }), { ok: true, same: true });
+});

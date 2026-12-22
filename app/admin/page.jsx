@@ -3,13 +3,12 @@ import { redirect } from 'next/navigation';
 import { requireAdmin } from '@/lib/admin-auth.mjs';
 import { getStore, storeEnabled } from '@/lib/store/index.mjs';
 import { listApplications } from '@/lib/applications.mjs';
-import { loadFeatures } from '@/lib/features.mjs';
-import { activeFeatures } from '@/data/features.mjs';
 import { loadContent } from '@/lib/content-store.mjs';
 import { listEnquiries } from '@/lib/enquiries.mjs';
 import { can, ROLE_LABEL } from '@/lib/accounts.mjs';
 import { waitingPhotos } from '@/lib/photos.mjs';
 import { loadPosts } from '@/lib/posts-store.mjs';
+import { listAudit } from '@/lib/audit.mjs';
 
 export default async function AdminHome({ searchParams }) {
   const me = await requireAdmin();
@@ -25,15 +24,17 @@ export default async function AdminHome({ searchParams }) {
   const seeEnquiries = can(me.role, 'enquiries');
   const enquiries = store && seeEnquiries ? await listEnquiries(store) : [];
   const newEnquiries = enquiries.filter((e) => e.status === 'new').length;
-  const features = await loadFeatures(store);
-  const live = activeFeatures(new Date(), features);
   const waiting = apps.filter((a) => a.status === 'new').length;
+  const real = alchemists.filter((a) => !a.demo);
+  const founder = real.find((a) => a.verification_status === 'founder');
+  // What Alchemists changed themselves lately (their saves go live straight away), so the team can glance at it.
+  const selfEdits = store && can(me.role, 'activity') ? (await listAudit(store, 300)).filter((x) => x.actor_role === 'alchemist' && ['alchemist_saved', 'photo_changed'].includes(x.action)).slice(0, 5) : [];
 
   return (
     <div className="stack" style={{ gap: '2rem' }}>
       <div className="stack">
         <h1 style={{ fontSize: '2.4rem' }}>Overview</h1>
-        <p className="lede">The behind-the-scenes of Empatherapy. Nothing here is visible to the public.{me.id !== 'bootstrap' ? ` You are signed in as ${me.name} (${ROLE_LABEL[me.role]}).` : ''}</p>
+        <p className="lede">Nothing here is visible to the public.{me.id !== 'bootstrap' ? ` Signed in as ${me.name} (${ROLE_LABEL[me.role]}).` : ''}</p>
       </div>
 
       {me.id !== 'bootstrap' && !me.two_step ? <p className="demo-note" role="status"><strong>Protect your account.</strong> Two-step sign-in adds a code from your phone to your password. <Link href="/admin/account" className="link-arrow">Turn it on</Link></p> : null}
@@ -43,41 +44,39 @@ export default async function AdminHome({ searchParams }) {
       ) : null}
 
       <div className="admin-grid">
-        {seeApps ? <Link href="/admin/applications" className="admin-card admin-card--link">
-          <span className="eyebrow">Applications</span>
-          <strong className="admin-stat">{store ? waiting : '–'}</strong>
-          <span>{store ? `waiting for a first look, ${apps.length} in total` : 'storage is off'}</span>
+        {seeContent ? <Link href="/admin/alchemists" className="admin-card admin-card--link">
+          <span className="eyebrow">Alchemists</span>
+          <strong className="admin-stat">{real.length}</strong>
+          <span>{real.length === 1 ? 'profile' : 'profiles'}: edit stories, sessions, prices and photos</span>
         </Link> : null}
         {seeEnquiries ? <Link href="/admin/enquiries" className="admin-card admin-card--link">
           <span className="eyebrow">Enquiries</span>
           <strong className="admin-stat">{store ? newEnquiries : '–'}</strong>
           <span>{store ? `new, ${enquiries.length} in total` : 'storage is off'}</span>
         </Link> : null}
-        {seeContent ? <Link href="/admin/features" className="admin-card admin-card--link">
-          <span className="eyebrow">Weekly features</span>
-          <strong className="admin-stat">{live.length}</strong>
-          <span>live this week{store ? '' : ' (sample schedule)'}</span>
+        {seeApps ? <Link href="/admin/applications" className="admin-card admin-card--link">
+          <span className="eyebrow">Applications</span>
+          <strong className="admin-stat">{store ? waiting : '–'}</strong>
+          <span>{store ? `waiting for a first look, ${apps.length} in total` : 'storage is off'}</span>
         </Link> : null}
         {seeContent && (profileChanges || photoReviews || postReviews) ? <Link href={postReviews && !profileChanges && !photoReviews ? '/admin/posts' : '/admin/alchemists'} className="admin-card admin-card--link">
-          <span className="eyebrow">Waiting for your review</span>
+          <span className="eyebrow">Waiting for you</span>
           <strong className="admin-stat">{profileChanges + photoReviews + postReviews}</strong>
-          <span>{profileChanges} profile {profileChanges === 1 ? 'change' : 'changes'}, {photoReviews} {photoReviews === 1 ? 'photo' : 'photos'}, {postReviews} {postReviews === 1 ? 'post' : 'posts'}</span>
-        </Link> : null}
-        {seeContent ? <Link href="/admin/alchemists" className="admin-card admin-card--link">
-          <span className="eyebrow">Alchemists</span>
-          <strong className="admin-stat">{alchemists.length}</strong>
-          <span>{alchemists.filter((a) => a.demo).length} are fictional examples that must be removed before launch</span>
+          <span>{[profileChanges && `${profileChanges} older profile ${profileChanges === 1 ? 'change' : 'changes'}`, photoReviews && `${photoReviews} ${photoReviews === 1 ? 'photo' : 'photos'}`, postReviews && `${postReviews} ${postReviews === 1 ? 'post' : 'posts'}`].filter(Boolean).join(', ')}</span>
         </Link> : null}
       </div>
 
-      <section className="admin-card stack">
-        <h2 style={{ fontSize: '1.4rem' }}>Still to build</h2>
-        <ul className="tick-list">
-          <li>Photo uploads for Alchemists.</li>
-          <li>Turning an approved application into a profile in one step.</li>
-          <li>Homepage content and image management, and reviews moderation once reviews exist.</li>
-        </ul>
-      </section>
+      {seeContent && founder ? <p><Link href={`/admin/alchemists/${encodeURIComponent(founder.id)}`} className="link-arrow">Edit your own profile ({founder.name})</Link></p> : null}
+
+      {selfEdits.length ? (
+        <section className="admin-card stack" aria-label="Recent changes by Alchemists">
+          <h2 style={{ fontSize: '1.2rem' }}>Recent changes by Alchemists</h2>
+          <p style={{ color: 'var(--muted)' }}>These went live when they were saved. The full list is in the <Link href="/admin/activity">activity log</Link>.</p>
+          <ul className="stack" style={{ listStyle: 'none', padding: 0, gap: '0.4rem' }}>
+            {selfEdits.map((x) => <li key={x.id}>{new Date(x.at).toLocaleDateString('en-AU')}: {x.summary}</li>)}
+          </ul>
+        </section>
+      ) : null}
     </div>
   );
 }
