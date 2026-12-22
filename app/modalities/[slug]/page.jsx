@@ -14,7 +14,8 @@ import PostCard from '@/components/knowledge/PostCard';
 export const revalidate = 60;
 
 export async function generateStaticParams() {
-  return (await publicContent()).modalities.map((m) => ({ slug: m.slug }));
+  try { return (await publicContent()).modalities.map((m) => ({ slug: m.slug })); }
+  catch { return []; } // the database is not needed to build: pages are then made on first visit
 }
 
 export async function generateMetadata({ params }) {

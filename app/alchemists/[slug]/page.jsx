@@ -23,7 +23,8 @@ import { CRISIS_SHORT } from '@/lib/crisis.mjs';
 export const revalidate = 60;
 
 export async function generateStaticParams() {
-  return (await publicContent()).alchemists.map((a) => ({ slug: a.slug }));
+  try { return (await publicContent()).alchemists.map((a) => ({ slug: a.slug })); }
+  catch { return []; } // the database is not needed to build: pages are then made on first visit
 }
 
 export async function generateMetadata({ params }) {

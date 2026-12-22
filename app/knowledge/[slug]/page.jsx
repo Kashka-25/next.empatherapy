@@ -12,7 +12,8 @@ import { CRISIS_SHORT } from '@/lib/crisis.mjs';
 export const revalidate = 60;
 
 export async function generateStaticParams() {
-  return (await loadPublicPosts()).map((p) => ({ slug: p.slug }));
+  try { return (await loadPublicPosts()).map((p) => ({ slug: p.slug })); }
+  catch { return []; } // the database is not needed to build: pages are then made on first visit
 }
 
 export async function generateMetadata({ params }) {
