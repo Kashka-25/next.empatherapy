@@ -70,3 +70,15 @@ test('Seekers keep reaching Alchemists by email until both storage and real emai
   assert.equal(enquiriesByEmail({ ...env, EMPATHERAPY_MAIL: 'resend' }), false);
   assert.equal(enquiriesByEmail({ EMPATHERAPY_MAIL: 'resend' }), true);
 });
+
+test('a new Supabase secret key goes only in apikey; a legacy JWT key goes in both headers', async () => {
+  const { supabaseKeyHeaders } = await import('../lib/store/supabase-auth.mjs');
+  assert.deepEqual(supabaseKeyHeaders('sb_secret_abc'), { apikey: 'sb_secret_abc' });
+  assert.deepEqual(supabaseKeyHeaders('eyJhbGciOi.x.y'), { apikey: 'eyJhbGciOi.x.y', Authorization: 'Bearer eyJhbGciOi.x.y' });
+  const { createSupabaseDriver } = await import('../lib/store/supabase.mjs');
+  let seen;
+  const d = createSupabaseDriver({ url: 'https://x.supabase.co', key: KEY, fetchImpl: async (u, init) => { seen = init.headers; return new Response('[]'); } });
+  await d.list('admins');
+  assert.equal(seen.apikey, KEY);
+  assert.equal(seen.Authorization, undefined);
+});
