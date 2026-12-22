@@ -140,7 +140,7 @@ export const alchemists = [
       { id: 'cassidy-dance', src: '/alchemists/cassidy/dance.webp', w: 1080, h: 1080, alt: 'Cassidy mid-laugh, eyes closed, in a loose white shirt and patterned scarf before a colourful mural.' },
       { id: 'cassidy-nature', src: '/alchemists/cassidy/nature.webp', w: 696, h: 928, alt: 'Cassidy smiling in a green jumper and checked overalls beside still water in a tall forest.' },
       { id: 'cassidy-lake', src: '/alchemists/cassidy/lake.webp', w: 1400, h: 933, alt: 'Cassidy leaping playfully on a rocky point above a wide blue lake and a green headland.' },
-      { id: 'cassidy-joy', src: '/alchemists/cassidy/joy.webp', w: 1050, h: 1400, alt: 'Cassidy laughing barefoot with arms crossed, in a white top and brown trousers, in a clothing shop.' },
+      { id: 'cassidy-joy', src: '/alchemists/cassidy/joy.webp', w: 1114, h: 1400, alt: 'Cassidy laughing barefoot with arms crossed, in a white top and brown trousers, in a clothing shop.' },
     ],
     website: null,
     social_links: [],
