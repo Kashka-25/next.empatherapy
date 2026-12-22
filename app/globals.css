@@ -401,3 +401,6 @@ fieldset { border: 0; }
 .lh-person { display: grid; gap: 0.5rem; }
 .lh-person .row { gap: 0.6rem; flex-wrap: wrap; }
 .belief__small { font-size: 0.92rem; font-style: italic; opacity: 0.85; }
+/* Belief boxes: every box fills its row, so no border colour shows under the shorter ones (Cassidy, 22 Dec 2026) */
+.beliefs > * { background: var(--surface); display: flex; flex-direction: column; gap: 0.5rem; }
+.beliefs > * > .belief { flex: 1; }

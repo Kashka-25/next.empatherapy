@@ -63,3 +63,6 @@
 .bm[data-mode="loop"] .bm__cup { opacity: 0; transition-duration: 0.8s; }
 .bm__btn { justify-self: center; }
 @media (prefers-reduced-motion: reduce) { .bm__word { animation: none; } }
+/* Session boxes: the "Book this session" links line up along the bottom (Cassidy, 22 Dec 2026) */
+.session-box { display: flex; flex-direction: column; gap: 0.5rem; }
+.session-box > :last-child { margin-top: auto; padding-top: 0.4rem; align-self: flex-start; }
