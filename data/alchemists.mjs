@@ -59,6 +59,8 @@ export const alchemists = [
     ],
     practices_drawn_on: [
       'Meditation', 'Imagination and visualisation', 'Dream interpretation', 'Shadow work', 'Yoga',
+      // Cassidy, 22 Dec 2026: "one of abilities of understanding is for alternate states and psychedelic integration and preparation assistance".
+      'Understanding alternate states of consciousness',
       'Reflective conversation', 'Ritual', 'Practical tools, when you ask for them',
     ],
     interests: ['emotional awareness', 'self-compassion', 'empaths and highly sensitive people', 'shadow work', 'dreams', 'authenticity'],
@@ -87,7 +89,8 @@ export const alchemists = [
       'People who feel deeply and want to understand their emotions rather than push them away',
       'Empaths, overthinkers and the quietly overwhelmed',
       'Anyone who wants help making sense of a dream',
-      'People making sense of a past psychedelic experience',
+      'People preparing for, or making sense of, a psychedelic experience in a legal setting',
+      'Anyone wanting to understand an alternate state they have been through',
       'Anyone curious about meditation, imagination and shadow work',
       'People who prefer a conversation first and structure second',
     ],
@@ -127,10 +130,22 @@ export const alchemists = [
     enquiry_email: 'hello@empatherapy.co',
     // Cassidy, 22 Dec 2026: "Reach out to me on whatsapp or via email", and her number for it.
     whatsapp: '+61 425210973',
+    // Cassidy's own photos (22 Dec 2026), in the order she sent them; the first is her profile picture. Static files in
+    // public/alchemists/cassidy (re-saved for the web, with no camera or location data).
+    photos: [
+      { id: 'cassidy-forest', src: '/alchemists/cassidy/forest.webp', w: 1050, h: 1400, alt: 'Cassidy smiling widely in a beanie and colourful scarf, under tree ferns on a rainy day in the forest.' },
+      { id: 'cassidy-tea', src: '/alchemists/cassidy/tea.webp', w: 1050, h: 1400, alt: 'Cassidy by a window looking out to tall gum trees, smiling and holding a mug of herbal tea.' },
+      { id: 'cassidy-guitar', src: '/alchemists/cassidy/guitar.webp', w: 787, h: 1400, alt: 'Cassidy laughing with a guitar, in a woven hoodie, with cloudy mountains behind.' },
+      { id: 'cassidy-mountains', src: '/alchemists/cassidy/mountains.webp', w: 1050, h: 1400, alt: 'Cassidy grinning with a pencil and notebook, sitting before a green mountain valley and a snowy peak.' },
+      { id: 'cassidy-dance', src: '/alchemists/cassidy/dance.webp', w: 1080, h: 1080, alt: 'Cassidy mid-laugh, eyes closed, in a loose white shirt and patterned scarf before a colourful mural.' },
+      { id: 'cassidy-nature', src: '/alchemists/cassidy/nature.webp', w: 696, h: 928, alt: 'Cassidy smiling in a green jumper and checked overalls beside still water in a tall forest.' },
+      { id: 'cassidy-lake', src: '/alchemists/cassidy/lake.webp', w: 1400, h: 933, alt: 'Cassidy leaping playfully on a rocky point above a wide blue lake and a green headland.' },
+      { id: 'cassidy-joy', src: '/alchemists/cassidy/joy.webp', w: 1050, h: 1400, alt: 'Cassidy laughing barefoot with arms crossed, in a white top and brown trousers, in a clothing shop.' },
+    ],
     website: null,
     social_links: [],
     safety_information:
-      'These sessions offer reflective support and exploration. They are not psychotherapy, medical treatment or crisis care. If you are in crisis, please contact emergency or crisis services where you are. Psychedelic integration support means helping you make sense of experiences you have already had: I do not provide, supply, recommend or guide the use of any substance.',
+      'These sessions offer reflective support and exploration. They are not psychotherapy, medical treatment or crisis care. If you are in crisis, please contact emergency or crisis services where you are. Psychedelic preparation and integration support means talking through your intentions, fears and questions before an experience in a legal setting (such as an approved clinical or retreat setting abroad), and helping you make sense of it afterwards. I do not provide, supply or recommend any substance, and I do not guide anyone through taking one.',
     verification_status: 'founder',
     publication_status: 'published',
     featured_status: true, featured_rank: 3,

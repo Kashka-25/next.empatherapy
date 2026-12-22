@@ -47,8 +47,12 @@ test('the founding profile keeps training, study, interest and unconfirmed items
   // It is integration support only: the safety text must say she never provides or guides the use of any substance.
   assert.equal(f.modalities.find((m) => m.slug === 'psychedelic-integration').basis, 'formal');
   assert.ok(f.qualifications.some((q) => /psychedelic-assisted therapy certificate/i.test(q.title) && q.basis === 'formal'));
-  assert.match(f.safety_information, /make sense of experiences you have already had/);
-  assert.match(f.safety_information, /do not provide, supply, recommend or guide the use of any substance/);
+  // 22 Dec 2026: preparation added, only for experiences in a legal setting, and still never supplying or guiding.
+  assert.match(f.safety_information, /before an experience in a legal setting/);
+  assert.match(f.safety_information, /make sense of it afterwards/);
+  assert.match(f.safety_information, /I do not provide, supply or recommend any substance, and I do not guide anyone through taking one/);
+  assert.equal(f.photos[0].src, '/alchemists/cassidy/forest.webp', 'her main picture');
+  assert.ok(f.photos.every((p) => p.alt.length > 20), 'every photo described');
   assert.ok(!f.interests.some((i) => /psychedelic/i.test(i)), 'her personal experience is not presented on the profile');
   assert.equal(f.modalities.find((m) => m.slug === 'somatic-practices').basis, 'experience', 'confirmed by Cassidy as a current practice');
 });
