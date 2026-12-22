@@ -63,7 +63,7 @@ export default function AlchemistEditor({ action, initial, id, locked, modalityO
         <Area id="pricing_sessions" label="Sessions and prices" value={v.pricing_sessions} error={e.pricing_sessions} rows={4} hint={<>One per line as <code>Title | duration | price | description</code>. Add <code>(confirm)</code> at the end if a price still needs checking.</>} />
         <Text id="pricing_note" label="Price note (optional)" value={v.pricing_note} error={e.pricing_note} maxLength={240} />
         <Check id="pricing_sliding" label="Offer a sliding scale (people can pay what fits their means, down to the &quot;from&quot; price)" checked={Boolean(v.pricing_sliding)} />
-        <Area id="pricing_sliding_note" label="Sliding scale note (optional, shown on the profile)" value={v.pricing_sliding_note} error={e.pricing_sliding_note} rows={2} maxLength={400} hint="In their own words, for example how to choose a price, or that people in lower-cost countries pay less." />
+        <Area id="pricing_sliding_note" label="Sliding scale note (optional, shown on the profile)" value={v.pricing_sliding_note} error={e.pricing_sliding_note} rows={3} maxLength={600} hint="In their own words, for example how to choose a price, or that people in lower-cost countries pay less." />
       </Section>
 
       <Section title="Safety and contact">

@@ -110,17 +110,24 @@ export const alchemists = [
       sessions: [
         // Cassidy, 21 Dec 2026: "lowest price will donation based for those wanting a quick friend for relief"; "sometimes all we need is love from a compassionate and trained ear that isn't clinical nor having to wait". 15 minutes (her word).
         { title: 'IntoTheLighthouse', duration: '15 min', price: 'By donation', description: 'Sometimes all we need is love from a compassionate, trained ear: not clinical, and without a wait. Pay what you feel the time was worth. Not crisis care.' },
-        { title: 'Trial session', duration: '30 min', price: '$110', description: 'A gentle introduction to working together.', confirm: true },
-        { title: 'One-to-one session', duration: '60 min', price: '$220', description: 'Open conversation with reflective and body-aware practices, plus a follow-up check-in.', confirm: true },
+        // Cassidy, 22 Dec 2026: "money shouldn't stop someone from receiving love and release". The old $110 / $220 were
+        // never confirmed, so no fixed figure is shown: these are on her sliding scale.
+        { title: 'Trial session', duration: '30 min', price: 'Sliding scale', description: 'A gentle introduction to working together.' },
+        { title: 'One-to-one session', duration: '60 min', price: 'Sliding scale', description: 'Open conversation with reflective and body-aware practices, plus a follow-up check-in.' },
       ],
-      note: 'Prices carried over from the existing site and still to be confirmed for the new platform.',
+      note: '',
       // Cassidy, 21 Dec 2026: "prices to be available as a sliding scale so that those in say india ... can also now afford it."
       // Lowest: a short by-donation conversation (her words above). Whether to show other currencies is still hers to set.
       sliding_scale: true,
-      sliding_note: 'My time is valuable, and I believe this work was never about the money, in the spirit of yoga\'s original philosophy. Pay what you feel the time was worth, and it is received as a gift. People everywhere, including where living costs are lower such as India, can reach out.',
+      // Cassidy, 22 Dec 2026: "It is important for me to get the message across that money shouldn't stop someone from
+      // receiving love and release. A sliding scale/donation based is encouraged for quicker more spontaneous sessions."
+      sliding_note: 'Money should never stop someone from receiving love and release. For quicker, more spontaneous sessions, a sliding scale or a donation is encouraged. My time is valuable, and I believe this work was never about the money, in the spirit of yoga\'s original philosophy. Pay what you feel the time was worth, and it is received as a gift. People everywhere, including where living costs are lower such as India, can reach out.',
     },
     booking_url: null,
     enquiry_email: 'hello@empatherapy.co',
+    // Cassidy, 22 Dec 2026: "Reach out to me on whatsapp or via email". Her WhatsApp number, in international form
+    // (for example +61...), shows a WhatsApp button once it is here. Not yet given.
+    whatsapp: null,
     website: null,
     social_links: [],
     safety_information:

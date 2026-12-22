@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import AlchemistPortrait from '@/components/alchemists/AlchemistPortrait';
 import PhotoCarousel from '@/components/alchemists/PhotoCarousel';
 import EnquiryForm from '@/components/alchemists/EnquiryForm';
+import ContactLinks from '@/components/alchemists/ContactLinks';
 import { storeEnabled } from '@/lib/store/index.mjs';
 import ShortlistButton from '@/components/alchemists/ShortlistButton';
 import { publicPhotos } from '@/lib/photos.mjs';
@@ -213,7 +214,7 @@ export default async function AlchemistPage({ params }) {
                 <p><strong>Sliding scale.</strong> {a.pricing.sliding_note || `Pay what fits your means, from ${lowestPrice(a)}.`} If cost is in the way, say so when you reach out. {first} will work out a fair price with you, and nobody has to explain why.</p>
               </div>
             ) : null}
-            <p style={{ fontSize: '0.9rem', color: 'var(--muted)', marginTop: '0.8rem' }}>{a.demo ? 'Example prices in AUD.' : 'Prices in AUD.'}</p>
+            {a.pricing.sessions.some((s) => /\d/.test(s.price)) ? <p style={{ fontSize: '0.9rem', color: 'var(--muted)', marginTop: '0.8rem' }}>{a.demo ? 'Example prices in AUD.' : 'Prices in AUD.'}</p> : null}
           </section>
 
           <section className="profile-section" aria-labelledby="safe-h">
@@ -240,7 +241,10 @@ export default async function AlchemistPage({ params }) {
               <div><dt>Sessions</dt><dd>{priceFrom(a)}</dd></div>
             </dl>
             {canEnquire ? (
-              <EnquiryForm emailOnly={!storeEnabled()} alchemistId={a.id} firstName={first} fallbackEmail={a.enquiry_email} formats={a.delivery_formats} sessions={a.pricing.sessions} />
+              <>
+                <EnquiryForm emailOnly={!storeEnabled()} alchemistId={a.id} firstName={first} fallbackEmail={a.enquiry_email} formats={a.delivery_formats} sessions={a.pricing.sessions} />
+                <ContactLinks firstName={first} email={a.enquiry_email} whatsapp={a.whatsapp} style={{ marginTop: '0.8rem' }} />
+              </>
             ) : (
               <>
                 <button type="button" className="btn btn--soft btn--lg" disabled>{a.demo ? 'Enquiries open at launch' : 'Enquiries not open yet'}</button>

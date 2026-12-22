@@ -200,3 +200,15 @@ test('crisis signposting is worldwide wherever Seekers read it, not Australia-on
     assert.doesNotMatch(s, /in Australia, call 000|emergency call 000, or Lifeline/, p);
   }
 });
+
+test('Cassidy\'s prices: money never stops anyone, no unconfirmed figures, and WhatsApp shows once she gives a number', async () => {
+  const { alchemists } = await import('../data/alchemists.mjs');
+  const { whatsappLink } = await import('../lib/contact.mjs');
+  const c = alchemists.find((a) => a.slug === 'cassidy-dugan');
+  assert.match(c.pricing.sliding_note, /^Money should never stop someone from receiving love and release/);
+  assert.ok(c.pricing.sessions.every((s) => !s.confirm && !/\$\d/.test(s.price)), 'no unconfirmed fixed prices');
+  assert.equal(whatsappLink(null), null);
+  assert.equal(whatsappLink('+61 400 000 000'), 'https://wa.me/61400000000');
+  assert.equal(whatsappLink('12'), null);
+  for (const p of ['app/book/page.jsx', 'app/alchemists/[slug]/page.jsx']) assert.match(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'), /<ContactLinks /, p);
+});
