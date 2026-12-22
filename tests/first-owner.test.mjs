@@ -82,3 +82,14 @@ test('a new Supabase secret key goes only in apikey; a legacy JWT key goes in bo
   assert.equal(seen.apikey, KEY);
   assert.equal(seen.Authorization, undefined);
 });
+
+test('during the build, unreadable storage gives empty reads instead of stopping the build', async () => {
+  const { buildSafe } = await import('../lib/store/index.mjs');
+  const broken = { name: 'x', list: async () => { throw new Error('Storage request failed (401).'); }, get: async () => { throw new Error('down'); }, put: async () => { throw new Error('no'); } };
+  const warnings = [];
+  const s = buildSafe(broken, (m) => warnings.push(m));
+  assert.deepEqual(await s.list('alchemists'), []);
+  assert.equal(await s.get('alchemists', 'a'), null);
+  assert.equal(warnings.length, 1, 'warned once');
+  await assert.rejects(() => s.put('alchemists', {}), 'writes still fail loudly');
+});
