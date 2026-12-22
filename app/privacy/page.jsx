@@ -65,7 +65,7 @@ export default function PrivacyPage() {
 
             <div className="stack">
               <h2>Photos</h2>
-              <p>If you become an Alchemist, we publish photos of you only with your agreement, and you can ask us to remove or replace any of them at any time. A profile can show up to five. We remove hidden details such as location and camera information from every photo before it is stored, so only the picture itself is kept.</p>
+              <p>If you become an Alchemist, we publish photos of you only with your agreement, and you can ask us to remove or replace any of them at any time. A profile can show up to ten. We remove hidden details such as location and camera information from every photo before it is stored, so only the picture itself is kept.</p>
             </div>
 
             <div className="stack">
