@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { currentTravel, travelNow, sayWhen, sayDate, isTravelDate, travelToForm, travelFromForm } from '../lib/travel.mjs';
 import { clean } from '../lib/validation.mjs';
@@ -171,4 +172,31 @@ test('a booking request carries the chosen session to the email and the fallback
   assert.match(link, /I would like to book: IntoTheLighthouse/);
   const cass = alchemists.find((a) => a.id === 'alch-cassidy');
   assert.match(alchemistEmail({ id: 'e1', name: 'Alex', email: 'a@b.co', message: 'Hi', session: 'IntoTheLighthouse' }, cass, {}).text, /Session they would like to book: IntoTheLighthouse/);
+});
+
+test('while the site stores nothing, booking is one press into the Seeker\'s own email, and Copy covers anyone without an email app', async () => {
+  const { enquiryText, enquiryMailto } = await import('../lib/enquiries.mjs');
+  const data = { name: 'Asha', email: 'asha@example.com', message: 'Could we meet next week?', session: 'Trial session', where: 'Goa', meet: 'in-person' };
+  const text = enquiryText('Cassidy', data);
+  assert.match(text, /^Subject: Booking request: Trial session, from Asha/);
+  assert.match(text, /I would like to book: Trial session/);
+  assert.match(decodeURIComponent(enquiryMailto('hello@empatherapy.co', 'Cassidy', data)), /Hello Cassidy,\n\nI would like to book: Trial session/);
+  const form = readFileSync(new URL('../components/alchemists/EnquiryForm.jsx', import.meta.url), 'utf8');
+  assert.match(form, /emailOnly = false/);
+  assert.match(form, /Write it in my email/);
+  assert.match(form, /Copy my message/);
+  assert.match(form, /window\.location\.href = enquiryMailto/, 'opens inside the press');
+  for (const p of ['app/book/page.jsx', 'app/alchemists/[slug]/page.jsx']) {
+    assert.match(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'), /emailOnly=\{!storeEnabled\(\)\}/, p);
+  }
+});
+
+test('crisis signposting is worldwide wherever Seekers read it, not Australia-only', async () => {
+  const { CRISIS_SHORT, CRISIS_EMAIL } = await import('../lib/crisis.mjs');
+  for (const t of [CRISIS_SHORT, CRISIS_EMAIL]) { assert.match(t, /112/); assert.match(t, /000/); assert.match(t, /findahelpline\.com/); assert.match(t, /not crisis care/); }
+  for (const p of ['app/about/page.jsx', 'app/alchemists/[slug]/page.jsx', 'app/knowledge/page.jsx', 'app/knowledge/[slug]/page.jsx', 'components/alchemists/EnquiryForm.jsx']) {
+    const s = readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
+    assert.match(s, /CRISIS_SHORT/, p);
+    assert.doesNotMatch(s, /in Australia, call 000|emergency call 000, or Lifeline/, p);
+  }
 });

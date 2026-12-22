@@ -7,6 +7,7 @@ import PostCard from '@/components/knowledge/PostCard';
 import { loadPublicPosts } from '@/lib/posts-store.mjs';
 import { publicContent } from '@/lib/content-store.mjs';
 import { KIND_LABEL, KIND_HELP, LICENSE, readingMinutes } from '@/lib/posts.mjs';
+import { CRISIS_SHORT } from '@/lib/crisis.mjs';
 
 export const revalidate = 60;
 
@@ -66,7 +67,7 @@ export default async function PostPage({ params }) {
             </div>
           </aside>
 
-          <p className="demo-note" role="note">This is educational writing, not medical advice, and it is one person&rsquo;s view or summary. Please speak with a doctor or qualified professional about health concerns. Empatherapy is not crisis care: in an emergency call 000, or Lifeline on 13 11 14.</p>
+          <p className="demo-note" role="note">This is educational writing, not medical advice, and it is one person&rsquo;s view or summary. Please speak with a doctor or qualified professional about health concerns. {CRISIS_SHORT}</p>
           <p style={{ color: 'var(--muted)' }}>Shared under <a href={LICENSE.url} rel="license noopener" className="link-arrow">{LICENSE.name}</a>. You may copy and adapt it, with credit to {a.name} and a link back to this page.</p>
         </div>
       </article>

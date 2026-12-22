@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import AlchemistPortrait from '@/components/alchemists/AlchemistPortrait';
 import PhotoCarousel from '@/components/alchemists/PhotoCarousel';
 import EnquiryForm from '@/components/alchemists/EnquiryForm';
+import { storeEnabled } from '@/lib/store/index.mjs';
 import ShortlistButton from '@/components/alchemists/ShortlistButton';
 import { publicPhotos } from '@/lib/photos.mjs';
 import Eyebrow from '@/components/ui/Eyebrow';
@@ -15,6 +16,7 @@ import { hasPortal } from '@/lib/accounts.mjs';
 import { loadPublicPosts } from '@/lib/posts-store.mjs';
 import { postsBy } from '@/lib/posts.mjs';
 import PostCard from '@/components/knowledge/PostCard';
+import { CRISIS_SHORT } from '@/lib/crisis.mjs';
 
 export const revalidate = 60;
 
@@ -218,7 +220,7 @@ export default async function AlchemistPage({ params }) {
             <div className="note-card note-card--safety">
               <h2 id="safe-h" style={{ fontSize: '1.35rem' }}>Good to know before you begin</h2>
               <p>{a.safety_information}</p>
-              <p style={{ fontSize: '0.92rem' }}>If you are in danger or need urgent help in Australia, call 000, or Lifeline on 13 11 14.</p>
+              <p style={{ fontSize: '0.92rem' }}>{CRISIS_SHORT}</p>
             </div>
           </section>
 
@@ -238,7 +240,7 @@ export default async function AlchemistPage({ params }) {
               <div><dt>Sessions</dt><dd>{priceFrom(a)}</dd></div>
             </dl>
             {canEnquire ? (
-              <EnquiryForm alchemistId={a.id} firstName={first} fallbackEmail={a.enquiry_email} formats={a.delivery_formats} sessions={a.pricing.sessions} />
+              <EnquiryForm emailOnly={!storeEnabled()} alchemistId={a.id} firstName={first} fallbackEmail={a.enquiry_email} formats={a.delivery_formats} sessions={a.pricing.sessions} />
             ) : (
               <>
                 <button type="button" className="btn btn--soft btn--lg" disabled>{a.demo ? 'Enquiries open at launch' : 'Enquiries not open yet'}</button>

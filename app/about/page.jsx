@@ -2,6 +2,7 @@ import Button from '@/components/ui/Button';
 import Eyebrow from '@/components/ui/Eyebrow';
 import FadeIn from '@/components/ui/FadeIn';
 import { Sprig, HoneyDrip } from '@/components/art/Botanicals';
+import { CRISIS_SHORT } from '@/lib/crisis.mjs';
 
 export const metadata = {
   title: 'About Empatherapy',
@@ -77,7 +78,7 @@ export default function AboutPage() {
             <ul className="tick-list">
               <li>What you write in Begin your discovery stays in your browser. It is not sent anywhere or saved, and it is gone when you leave.</li>
               <li>If you ever want us to share something with an Alchemist, we will ask you first.</li>
-              <li>Empatherapy is not crisis or emergency care. If you are in danger in Australia, call 000, or Lifeline on 13 11 14.</li>
+              <li>{CRISIS_SHORT}</li>
               <li>Some practices, such as psychedelic integration, carry legal and safety considerations. We describe them plainly and list only Alchemists with suitable training.</li>
             </ul>
             <div className="row"><Button href="/discover">Begin your discovery</Button><Button href="/alchemists" variant="outline">Discover Alchemists</Button></div>

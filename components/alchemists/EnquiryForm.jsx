@@ -2,9 +2,10 @@
 import { useState } from 'react';
 import '@/styles/calm.css';
 import BreathMoment from '@/components/golden-pause/BreathMoment';
-import { validateEnquiry, enquiryMailto, MEET_OPTIONS } from '@/lib/enquiries.mjs';
+import { validateEnquiry, enquiryMailto, enquiryText, MEET_OPTIONS } from '@/lib/enquiries.mjs';
 import { detectCrisis } from '@/lib/matching/index.mjs';
 import { SUPPORT_MESSAGE } from '@/lib/matching/vocabulary.mjs';
+import { CRISIS_SHORT } from '@/lib/crisis.mjs';
 
 const blank = { website_url: '', name: '', email: '', message: '', session: '', where: '', meet: '', referral_code: '', consent: false };
 
@@ -12,8 +13,11 @@ const blank = { website_url: '', name: '', email: '', message: '', session: '', 
  * "Reach out": a Seeker asks to be put in touch with an Alchemist. Says plainly who reads the message and how long it
  * is kept, and only sends after the consent box is ticked. If the words suggest someone is struggling, support
  * information appears straight away (and again after sending), and the message is never held back.
+ * emailOnly (while the site stores nothing): one press opens the Seeker's own email with the request written out,
+ * addressed to the practitioner. Nothing is sent or kept by the site, so there is no consent box or referral code,
+ * and "Copy my message" covers anyone without an email app.
  */
-export default function EnquiryForm({ alchemistId, firstName, fallbackEmail, formats = [], sessions = [], initialSession = '', startOpen = false, heading }) {
+export default function EnquiryForm({ alchemistId, firstName, fallbackEmail, formats = [], sessions = [], initialSession = '', startOpen = false, heading, emailOnly = false }) {
   const both = formats.includes('online') && formats.includes('in-person');
   const [open, setOpen] = useState(startOpen);
   const [v, setV] = useState({ ...blank, session: sessions.some((s) => s.title === initialSession) ? initialSession : '' });
@@ -24,6 +28,8 @@ export default function EnquiryForm({ alchemistId, firstName, fallbackEmail, for
   const [ready, setReady] = useState(null); // the checked answers, kept only in this page so the email fallback can use them
   const [problem, setProblem] = useState('');
   const [ref, setRef] = useState(null); // null | { state: 'checking' | 'yes' | 'no' | 'limited', percent, referrer }
+  const [copied, setCopied] = useState(false);
+  const direct = emailOnly && Boolean(fallbackEmail);
   const set = (k) => (e) => setV((s) => ({ ...s, [k]: e.target.value }));
   const hardTime = detectCrisis(v.message);
   const err = (k) => (errors[k] ? <span className="error" id={`enq-${k}-err`} role="alert">{errors[k]}</span> : null);
@@ -42,9 +48,25 @@ export default function EnquiryForm({ alchemistId, firstName, fallbackEmail, for
     } catch { setRef({ state: 'no' }); }
   };
 
+  const copyMessage = async () => {
+    if (!ready) return;
+    const text = `To: ${fallbackEmail}\n\n${enquiryText(firstName, ready)}`;
+    try { await navigator.clipboard.writeText(text); setCopied(true); } catch { setCopied(false); }
+  };
+
   const submit = async (e) => {
     e.preventDefault();
     setProblem('');
+    if (direct) {
+      const r = validateEnquiry({ ...v, consent: true });
+      setErrors(r.errors);
+      if (!r.valid) { document.getElementById(`enq-${Object.keys(r.errors)[0]}`)?.focus(); return; }
+      setReady(r.data);
+      setDone({ kind: 'emailed', support: hardTime });
+      setBreath(true);
+      window.location.href = enquiryMailto(fallbackEmail, firstName, r.data); // inside the press, so the email app may open
+      return;
+    }
     const r = validateEnquiry(v);
     setErrors(r.errors);
     if (!r.valid) { document.getElementById(`enq-${Object.keys(r.errors)[0]}`)?.focus(); return; }
@@ -66,7 +88,17 @@ export default function EnquiryForm({ alchemistId, firstName, fallbackEmail, for
   if (done) {
     return (
       <div className="stack" role="status" style={{ gap: '0.8rem' }}>
-        {done.kind === 'sent' ? (
+        {done.kind === 'emailed' ? (
+          <>
+            <h3>Your request is ready in your email</h3>
+            <p>Your email should have opened with your message to {firstName} written out. Press Send there, and {firstName} will reply to you by email.</p>
+            <div className="row">
+              <a className="btn btn--soft btn--sm" href={enquiryMailto(fallbackEmail, firstName, ready)}>Open my email again</a>
+              <button type="button" className="btn btn--soft btn--sm" onClick={copyMessage}>{copied ? 'Copied' : 'Copy my message'}</button>
+            </div>
+            <p style={{ fontSize: '0.88rem', color: 'var(--muted)' }}>If nothing opened, copy your message and send it to {firstName} at <a className="link-arrow" href={`mailto:${fallbackEmail}`}>{fallbackEmail}</a>.</p>
+          </>
+        ) : done.kind === 'sent' ? (
           <>
             <h3>Your request is on its way</h3>
             <p>{firstName} will reply to you by email. It can take a few days. A confirmation is on its way to your inbox too.</p>
@@ -163,7 +195,7 @@ export default function EnquiryForm({ alchemistId, firstName, fallbackEmail, for
           </div>
         </fieldset>
       ) : null}
-      <div className="field">
+      {direct ? null : (<div className="field">
         <label htmlFor="enq-ref">Referral code (optional)</label>
         <span className="hint">If someone who knows {firstName} gave you a code, it may give you a discount on your first session.</span>
         <div className="row" style={{ flexWrap: 'nowrap' }}>
@@ -175,25 +207,27 @@ export default function EnquiryForm({ alchemistId, firstName, fallbackEmail, for
           {ref?.state === 'no' ? <span style={{ color: 'var(--muted)' }}>That code does not give a discount here. You can still send your message.</span> : null}
           {ref?.state === 'limited' ? <span style={{ color: 'var(--muted)' }}>Please try again a little later.</span> : null}
         </span>
-      </div>
+      </div>)}
       {hardTime ? <p className="demo-note" role="status">{SUPPORT_MESSAGE}</p> : null}
       {/* spam trap: people never see or fill this */}
       <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }}>
         <label htmlFor="enq-website">Leave this empty</label>
         <input id="enq-website" type="text" tabIndex={-1} autoComplete="off" value={v.website_url} onChange={set('website_url')} />
       </div>
-      <div className="field">
+      {direct ? (
+        <p className="hint">Pressing the button opens your own email with your message written out to {firstName}. Nothing is sent until you press Send there, and this site keeps nothing. <a href="/privacy" target="_blank" rel="noopener">Privacy notice</a>.</p>
+      ) : (<div className="field">
         <label className="check" htmlFor="enq-consent">
           <input id="enq-consent" type="checkbox" checked={v.consent} onChange={(e) => setV((s) => ({ ...s, consent: e.target.checked }))} {...aria('consent')} />
           <span>I am happy for Empatherapy to pass this message to {firstName}. Empatherapy&rsquo;s small team can also read it, only to keep things safe, and it is deleted after six months. <a href="/privacy" target="_blank" rel="noopener">Privacy notice</a>.</span>
         </label>
         {err('consent')}
-      </div>
+      </div>)}
       <div className="row">
-        <button type="submit" className="btn btn--honey" disabled={busy}>{busy ? 'Sending…' : 'Send message'}</button>
+        <button type="submit" className="btn btn--honey" disabled={busy}>{busy ? 'Sending…' : direct ? 'Write it in my email' : 'Send message'}</button>
         <button type="button" className="btn btn--soft" onClick={() => setOpen(false)}>Cancel</button>
       </div>
-      <p style={{ fontSize: '0.88rem', color: 'var(--muted)' }}>Empatherapy is not crisis care. In an emergency, call your local emergency number (000 in Australia, 112 in India), or a crisis line such as Lifeline on 13 11 14 in Australia.</p>
+      <p style={{ fontSize: '0.88rem', color: 'var(--muted)' }}>{CRISIS_SHORT}</p>
     </form>
   );
 }
