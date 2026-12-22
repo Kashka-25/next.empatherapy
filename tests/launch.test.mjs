@@ -43,7 +43,8 @@ test('mail needs the provider key and a from address, not only the mode', () => 
 
 test('the site address must be https, and the secret long enough', () => {
   assert.equal(by(launchChecks({ env: { ...goodEnv, SITE_URL: 'http://example.test' } }), 'site-url').status, 'todo');
-  assert.equal(by(launchChecks({ env: { ...goodEnv, ADMIN_SESSION_SECRET: 'short' } }), 'session-secret').status, 'todo');
+  assert.equal(by(launchChecks({ env: { ...goodEnv, ADMIN_SESSION_SECRET: 'short', EMPATHERAPY_STORE: undefined } }), 'session-secret').status, 'todo');
+  assert.equal(by(launchChecks({ env: { ...goodEnv, ADMIN_SESSION_SECRET: 'short' } }), 'session-secret').status, 'ready', 'falls back to the key made from Supabase');
 });
 
 test('owners without two-step are counted; inactive owners are ignored', () => {

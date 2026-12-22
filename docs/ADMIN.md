@@ -92,10 +92,11 @@ Without a session secret of 32+ characters the admin stays off. There is no defa
 
 ## Going live (needs Cassidy)
 The code is ready. These steps need a person with the accounts, and none has been done:
-1. **Create a Supabase project.** Choose a region (Sydney is closest) and write it into `/privacy`.
-2. **Run `supabase/schema.sql`** in the Supabase SQL editor. It creates one table with row-level security **on** and **no policies**, so the public and signed-in roles can read and write nothing, and a **private** `alchemist-photos` storage bucket. Only the server's service-role key can reach either.
-3. **Set secrets in the host's settings only** (never in the repo, never in a `NEXT_PUBLIC_` variable): `EMPATHERAPY_STORE=supabase`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_SESSION_SECRET` (32+ random characters) and, for first sign-in only, `ADMIN_PASSWORD_HASH`.
-4. **Create the first owner account**, then delete `ADMIN_PASSWORD_HASH` from the host.
+1. **Supabase project:** done. Project "Empatherapy", region Singapore (ap-southeast-1), as `/privacy` says.
+2. **Schema:** done. `supabase/schema.sql` is applied (checked 22 Dec 2026): one table with row-level security **on** and **no policies**, so the public and signed-in roles can read and write nothing, and a **private** `alchemist-photos` bucket. Only the server's service-role key can reach either. Supabase's security check shows only the expected note that the table has no policies.
+3. **Three settings on the host, nothing else needed** (never in the repo, never in a `NEXT_PUBLIC_` variable): `EMPATHERAPY_STORE=supabase`, `SUPABASE_URL=https://kuahefjkikaoxemxjeoi.supabase.co` and `SUPABASE_SERVICE_ROLE_KEY` (copied from Supabase, Project Settings, API Keys). The sign-in secret is then made from the service-role key (`lib/session-secret.mjs`); setting `ADMIN_SESSION_SECRET` (32+ random characters) overrides it. Changing the service-role key signs everyone out.
+4. **Create the first owner account** at `/admin/setup` (linked from the sign-in page while no owner exists). It asks for the service-role key to prove the site is yours, checks it and does not store it, then makes the owner account. It closes for good once an owner exists. `ADMIN_PASSWORD_HASH` (`npm run admin:hash`) still works as the older way in, and should be removed once an owner exists.
+   - Turning storage on does **not** change how Seekers reach Alchemists: booking stays "one press into the Seeker's own email" until real email (`EMPATHERAPY_MAIL=resend`) is connected too (`lib/enquiry-route.mjs`), so no message can sit unseen in the admin.
 5. **Confirm the privacy notice and the retention rule**, and have a privacy professional read `/privacy`.
 6. **Back up** the database and test a restore (Supabase has scheduled backups on paid plans; otherwise export regularly).
 7. Use HTTPS only (the session cookie is `Secure` in production).

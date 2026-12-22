@@ -1,3 +1,4 @@
+import { enquiriesByEmail } from '@/lib/enquiry-route.mjs';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import AlchemistPortrait from '@/components/alchemists/AlchemistPortrait';
@@ -5,7 +6,6 @@ import PhotoCarousel from '@/components/alchemists/PhotoCarousel';
 import EnquiryForm from '@/components/alchemists/EnquiryForm';
 import { DEFAULT_SLIDING_NOTE } from '@/lib/pricing-rows.mjs';
 import ContactLinks from '@/components/alchemists/ContactLinks';
-import { storeEnabled } from '@/lib/store/index.mjs';
 import ShortlistButton from '@/components/alchemists/ShortlistButton';
 import { publicPhotos } from '@/lib/photos.mjs';
 import Eyebrow from '@/components/ui/Eyebrow';
@@ -243,7 +243,7 @@ export default async function AlchemistPage({ params }) {
             </dl>
             {canEnquire ? (
               <>
-                <EnquiryForm emailOnly={!storeEnabled()} alchemistId={a.id} firstName={first} fallbackEmail={a.enquiry_email} formats={a.delivery_formats} sessions={a.pricing.sessions} />
+                <EnquiryForm emailOnly={enquiriesByEmail()} alchemistId={a.id} firstName={first} fallbackEmail={a.enquiry_email} formats={a.delivery_formats} sessions={a.pricing.sessions} />
                 <ContactLinks firstName={first} email={a.enquiry_email} whatsapp={a.whatsapp} style={{ marginTop: '0.8rem' }} />
               </>
             ) : (

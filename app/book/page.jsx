@@ -1,7 +1,7 @@
+import { enquiriesByEmail } from '@/lib/enquiry-route.mjs';
 import Link from 'next/link';
 import EnquiryForm from '@/components/alchemists/EnquiryForm';
 import ContactLinks from '@/components/alchemists/ContactLinks';
-import { storeEnabled } from '@/lib/store/index.mjs';
 import { publicContent } from '@/lib/content-store.mjs';
 import { currentTravel, sayWhen } from '@/lib/travel.mjs';
 import '@/styles/calm.css';
@@ -46,7 +46,7 @@ export default async function BookPage({ searchParams }) {
           {' '}<Link href={`/alchemists/${a.slug}`} className="link-arrow">Meet {first} first</Link>
         </p>
         <div style={{ marginTop: '1rem' }}>
-          <EnquiryForm emailOnly={!storeEnabled()} alchemistId={a.id} firstName={first} fallbackEmail={a.enquiry_email} formats={a.delivery_formats}
+          <EnquiryForm emailOnly={enquiriesByEmail()} alchemistId={a.id} firstName={first} fallbackEmail={a.enquiry_email} formats={a.delivery_formats}
             sessions={a.pricing.sessions} initialSession={wanted} startOpen heading="Your booking request" />
         </div>
         <ContactLinks firstName={first} email={a.enquiry_email} whatsapp={a.whatsapp} style={{ marginTop: '1.2rem' }} />

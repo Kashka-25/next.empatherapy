@@ -187,7 +187,7 @@ test('while the site stores nothing, booking is one press into the Seeker\'s own
   assert.match(form, /Copy my message/);
   assert.match(form, /window\.location\.href = enquiryMailto/, 'opens inside the press');
   for (const p of ['app/book/page.jsx', 'app/alchemists/[slug]/page.jsx']) {
-    assert.match(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'), /emailOnly=\{!storeEnabled\(\)\}/, p);
+    assert.match(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'), /emailOnly=\{enquiriesByEmail\(\)\}/, p);
   }
 });
 
