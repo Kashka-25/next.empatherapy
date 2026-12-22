@@ -125,9 +125,8 @@ export const alchemists = [
     },
     booking_url: null,
     enquiry_email: 'hello@empatherapy.co',
-    // Cassidy, 22 Dec 2026: "Reach out to me on whatsapp or via email". Her WhatsApp number, in international form
-    // (for example +61...), shows a WhatsApp button once it is here. Not yet given.
-    whatsapp: null,
+    // Cassidy, 22 Dec 2026: "Reach out to me on whatsapp or via email", and her number for it.
+    whatsapp: '+61 425210973',
     website: null,
     social_links: [],
     safety_information:
