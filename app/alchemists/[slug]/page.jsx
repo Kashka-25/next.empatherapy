@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import AlchemistPortrait from '@/components/alchemists/AlchemistPortrait';
 import PhotoCarousel from '@/components/alchemists/PhotoCarousel';
 import EnquiryForm from '@/components/alchemists/EnquiryForm';
+import { DEFAULT_SLIDING_NOTE } from '@/lib/pricing-rows.mjs';
 import ContactLinks from '@/components/alchemists/ContactLinks';
 import { storeEnabled } from '@/lib/store/index.mjs';
 import ShortlistButton from '@/components/alchemists/ShortlistButton';
@@ -211,7 +212,7 @@ export default async function AlchemistPage({ params }) {
             </div>
             {a.pricing.sliding_scale ? (
               <div className="demo-note" style={{ marginTop: '1rem' }}>
-                <p><strong>Sliding scale.</strong> {a.pricing.sliding_note || `Pay what fits your means, from ${lowestPrice(a)}.`} If cost is in the way, say so when you reach out. {first} will work out a fair price with you, and nobody has to explain why.</p>
+                <p><strong>Sliding scale.</strong> {a.pricing.sliding_note || DEFAULT_SLIDING_NOTE} If cost is in the way, say so when you reach out. {first} will work out a fair price with you, and nobody has to explain why.</p>
               </div>
             ) : null}
             {a.pricing.sessions.some((s) => /\d/.test(s.price)) ? <p style={{ fontSize: '0.9rem', color: 'var(--muted)', marginTop: '0.8rem' }}>{a.demo ? 'Example prices in AUD.' : 'Prices in AUD.'}</p> : null}

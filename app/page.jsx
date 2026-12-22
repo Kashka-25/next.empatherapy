@@ -5,6 +5,7 @@ import Eyebrow from '@/components/ui/Eyebrow';
 import { Lighthouse } from '@/components/art/Botanicals';
 import BreathMoment from '@/components/golden-pause/BreathMoment';
 import OpeningFilm from '@/components/golden-pause/OpeningFilm';
+import { DEFAULT_SLIDING_NOTE } from '@/lib/pricing-rows.mjs';
 import { publicContent } from '@/lib/content-store.mjs';
 import { currentTravel, sayWhen } from '@/lib/travel.mjs';
 import '@/styles/calm.css';
@@ -88,8 +89,8 @@ export default async function HomePage() {
                 </div>
               ))}
             </div>
-            {founder.pricing.sliding_scale && founder.pricing.sliding_note ? (
-              <div className="note-box"><p><strong>{first}&rsquo;s sliding scale.</strong> {founder.pricing.sliding_note}</p></div>
+            {founder.pricing.sliding_scale ? (
+              <div className="note-box"><p><strong>{first}&rsquo;s sliding scale.</strong> {founder.pricing.sliding_note || DEFAULT_SLIDING_NOTE}</p></div>
             ) : null}
             <p style={{ marginTop: '1.4rem' }}><Link href={`/alchemists/${founder.slug}`} className="link-arrow">Meet {first}</Link></p>
           </div>

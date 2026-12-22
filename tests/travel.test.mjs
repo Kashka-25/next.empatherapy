@@ -231,3 +231,36 @@ test('crisis lines by country: searchable, every line has a number, and anywhere
   assert.match(about, /Love and connection over money/);
   assert.match(about, /the Alchemist’s gold/);
 });
+
+test('profile editing as rows: sessions with a price, sliding scale or donation, and travel, round trip to the checked text', async () => {
+  const { sessionsFromText, sessionsToText, travelFromText, travelToText, fromOfSessions, priceText } = await import('../lib/pricing-rows.mjs');
+  const text = 'IntoTheLighthouse | 15 min | By donation | A friendly ear\nTrial | 30 min | Sliding scale | First meeting\nOne-to-one | 60 min | $120 | Deep work (confirm)';
+  const rows = sessionsFromText(text);
+  assert.deepEqual(rows.map((r) => r.kind), ['donation', 'sliding', 'fixed']);
+  assert.equal(rows[2].amount, '120');
+  assert.equal(rows[2].confirm, true);
+  assert.equal(sessionsToText(rows), text);
+  assert.equal(sessionsToText([{ title: 'A | B', duration: '1 h', kind: 'fixed', amount: '90', description: 'x|y' }]), 'A / B | 1 h | $90 | x/y');
+  assert.equal(priceText({ kind: 'fixed', amount: '$75' }), '$75');
+  const travel = 'Goa, India | 2026-12 | 2027-01-27 | In person while I am here\nMelbourne, Australia | 2027-01';
+  assert.equal(travelToText(travelFromText(travel)), travel);
+  assert.equal(fromOfSessions([{ price: '$120' }, { price: 'By donation' }]), 0);
+  assert.equal(fromOfSessions([{ price: '$120' }, { price: '$90' }, { price: 'Sliding scale' }]), 90);
+});
+
+test('sliding scale wording: the default leaves no note of their own, own words are kept, and Sessions from is worked out when empty', async () => {
+  const { alchemists } = await import('../data/alchemists.mjs');
+  const { alchemistToForm, validateAlchemist } = await import('../lib/admin-content.mjs');
+  const real = alchemists.find((a) => a.slug === 'cassidy-dugan');
+  const ctx = { alchemists, modalities: (await import('../data/modalities.mjs')).modalities };
+  const form = alchemistToForm(real);
+  assert.equal(form.pricing_sliding_wording, 'own');
+  const def = validateAlchemist({ ...form, pricing_sliding_wording: 'default' }, real, ctx);
+  assert.equal(def.record.pricing.sliding_scale, true);
+  assert.equal(def.record.pricing.sliding_note, undefined);
+  const auto = validateAlchemist({ ...form, pricing_from: '', pricing_sessions: 'Trial | 30 min | $80 | First\nLong | 60 min | $150 | More' }, real, ctx);
+  assert.equal(auto.record.pricing.from, 80);
+  const { DEFAULT_SLIDING_NOTE } = await import('../lib/pricing-rows.mjs');
+  assert.match(DEFAULT_SLIDING_NOTE, /money should never stand between someone and care/);
+  assert.match(readFileSync(new URL('../app/alchemists/[slug]/page.jsx', import.meta.url), 'utf8'), /DEFAULT_SLIDING_NOTE/);
+});

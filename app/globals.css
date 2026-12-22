@@ -409,3 +409,8 @@ fieldset { border: 0; }
 .carousel__slide { flex: 0 0 auto; max-width: 100%; }
 .carousel__slide img { width: auto; max-width: 100%; height: min(24rem, 62vh); aspect-ratio: auto; object-fit: contain; }
 @media (max-width: 600px) { .carousel__slide img { height: min(20rem, 55vh); } }
+/* Row editors in the profile form (sessions, travel) */
+.rows-editor { display: grid; gap: 0.9rem; }
+.row-card { border: 1px solid var(--border); border-radius: var(--radius-md, 14px); padding: 1rem; display: grid; gap: 0.8rem; background: var(--surface); }
+.row-card .field { display: grid; gap: 0.3rem; }
+.chip-choice { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0.4rem 0.9rem; font-size: 0.92rem; }
