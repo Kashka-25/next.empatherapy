@@ -93,3 +93,18 @@ test('during the build, unreadable storage gives empty reads instead of stopping
   assert.equal(warnings.length, 1, 'warned once');
   await assert.rejects(() => s.put('alchemists', {}), 'writes still fail loudly');
 });
+
+test('settings pasted with spaces, line breaks or quotes still work', async () => {
+  const { envValue } = await import('../lib/env-value.mjs');
+  assert.equal(envValue({ A: '  https://x.supabase.co \n' }, 'A'), 'https://x.supabase.co');
+  assert.equal(envValue({ A: '"sb_secret_abc"' }, 'A'), 'sb_secret_abc');
+  assert.equal(envValue({ A: '`https://x.supabase.co`' }, 'A'), 'https://x.supabase.co');
+  assert.equal(envValue({ A: "'a'b'" }, 'A'), "a'b");
+  assert.equal(envValue({}, 'A'), '');
+  const { storeKind } = await import('../lib/store/index.mjs');
+  assert.equal(storeKind({ EMPATHERAPY_STORE: ' supabase ', SUPABASE_URL: ' https://x.supabase.co\n', SUPABASE_SERVICE_ROLE_KEY: `"${KEY}"` }), 'supabase');
+  const { createFirstOwner } = await import('../lib/first-owner.mjs');
+  const store = createMemoryDriver();
+  const r = await createFirstOwner(store, { key: KEY, name: 'Cassidy', email: 'o@example.test', password: 'a long password here', confirm: 'a long password here' }, { ...env, SUPABASE_SERVICE_ROLE_KEY: ` ${KEY}\n` });
+  assert.equal(r.ok, true, 'a key saved with a stray space still matches');
+});
