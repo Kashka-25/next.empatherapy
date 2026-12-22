@@ -404,3 +404,8 @@ fieldset { border: 0; }
 /* Belief boxes: every box fills its row, so no border colour shows under the shorter ones (Cassidy, 22 Dec 2026) */
 .beliefs > * { background: var(--surface); display: flex; flex-direction: column; gap: 0.5rem; }
 .beliefs > * > .belief { flex: 1; }
+/* Profile photos (Cassidy, 22 Dec 2026): a smaller portrait, and the carousel shows each photo whole, uncropped */
+.profile-hero__portrait { width: min(220px, 60vw); justify-self: center; }
+.carousel__slide { flex: 0 0 auto; max-width: 100%; }
+.carousel__slide img { width: auto; max-width: 100%; height: min(24rem, 62vh); aspect-ratio: auto; object-fit: contain; }
+@media (max-width: 600px) { .carousel__slide img { height: min(20rem, 55vh); } }
