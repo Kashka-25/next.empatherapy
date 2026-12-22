@@ -1,0 +1,35 @@
+/* The opening film: full screen, the film covering the screen, live wordmark and tagline at the film's own places. */
+.op {
+  --ar: 1.7778; --wc: 0.23; --wf: 0.38; --tc: 0.865;
+  --W: max(100vw, calc(100vh * var(--ar))); --H: calc(var(--W) / var(--ar));
+  position: fixed; inset: 0; z-index: 1000; overflow: hidden; background: #FBF7EE;
+  opacity: 1; transition: opacity 0.9s ease;
+}
+.op--square { --ar: 1; --wc: 0.18; --wf: 0.56; --tc: 0.85; }
+.op--nojs, .op--gone { display: none; }
+.op--leaving { opacity: 0; pointer-events: none; }
+.op__video {
+  position: absolute; left: 50%; top: 50%; width: var(--W); height: var(--H);
+  transform: translate(-50%, -50%); object-fit: cover; background: #FBF7EE;
+}
+.op__word {
+  position: absolute; left: 50%; top: calc(50% + (var(--wc) - 0.5) * var(--H));
+  width: min(calc(var(--W) * var(--wf)), 88vw); height: auto; transform: translate(-50%, -50%);
+  opacity: 0; transition: opacity 0.8s ease;
+}
+.op__tag {
+  position: absolute; left: 50%; top: min(calc(50% + (var(--tc) - 0.5) * var(--H)), calc(100% - 4.5rem));
+  transform: translate(-50%, -50%); width: min(90vw, 40rem); margin: 0; text-align: center;
+  font-family: var(--font-display); font-style: italic; font-weight: 400;
+  font-size: clamp(1.15rem, calc(var(--W) * 0.024), 2.1rem); color: #4A2E0A;
+  opacity: 0; transition: opacity 0.8s ease;
+}
+.op--word .op__word, .op--tag .op__tag { opacity: 1; }
+.op__skip {
+  position: absolute; right: 1.25rem; bottom: 1.25rem; padding: 0.55rem 1.2rem; border-radius: 999px;
+  background: rgba(251, 247, 238, 0.88); border: 1px solid rgba(107, 67, 16, 0.3); color: #4A2E0A;
+  font: 700 0.95rem/1.2 var(--font-body); cursor: pointer;
+}
+.op__skip:hover { background: #FBF7EE; }
+.op__skip:focus-visible { outline: 3px solid #C8901E; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .op { display: none; } }

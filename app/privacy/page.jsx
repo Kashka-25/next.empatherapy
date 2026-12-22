@@ -33,7 +33,7 @@ export default function PrivacyPage() {
             <div className="stack">
               <h2>If you are a Seeker</h2>
               <p>When you explore, browse Alchemists or use the discovery tool, what you type stays in your own browser. It is not sent to us, not saved, and not used to build a profile of you. We do not use advertising or analytics trackers, and the site sets no cookies for visitors.</p>
-              <p>The Golden Pause at the top of the homepage is just a moment to breathe: one breath with a golden light, then a short film. You can skip it at any time. It plays silently unless you turn the sound on, comes from our own site, and records and remembers nothing about you or your breathing, which is why it begins again on your next visit. If your device asks for reduced motion or to save data, you see a still picture instead, and you can still open the breathing space yourself.</p>
+              <p>When you first arrive on our homepage, a short silent honey film plays, then fades into the page; Skip leaves it at once, and it does not play if your device asks for reduced motion or to save data. The Golden Pause is just a moment to breathe: a golden light that grows and settles with one breath, then our teacup. You see it after you send a booking request, or when you open Take a breath, and you can skip it at any time. It comes from our own site and records and remembers nothing about you or your breathing. If your device asks for reduced motion, you see the teacup without any movement.</p>
               <p><strong>Your shortlist.</strong> If you choose &ldquo;Save to my shortlist&rdquo; on an Alchemist&rsquo;s page, the site keeps a short list of those profile addresses in your own browser&rsquo;s storage on your device (up to twelve). It is never sent to us, there is no account, and nothing in it identifies you. Clear the site&rsquo;s data in your browser, or choose &ldquo;Clear my shortlist&rdquo;, and it is gone. It is only created when you press that button.</p>
               <p>One thing to know: the site&rsquo;s fonts are loaded from Google Fonts, so your browser contacts Google to fetch them, as it does on many websites. We plan to host the fonts ourselves.</p>
             </div>
@@ -65,7 +65,7 @@ export default function PrivacyPage() {
 
             <div className="stack">
               <h2>Photos</h2>
-              <p>If you become an Alchemist, we publish photos of you only with your agreement, and you can ask us to remove or replace any of them at any time. A profile can show up to five. We remove hidden details such as location and camera information from every photo before it is stored, so only the picture itself is kept.</p>
+              <p>If you become an Alchemist, we publish photos of you only with your agreement, and you can ask us to remove or replace any of them at any time. A profile can show up to ten. We remove hidden details such as location and camera information from every photo before it is stored, so only the picture itself is kept.</p>
             </div>
 
             <div className="stack">

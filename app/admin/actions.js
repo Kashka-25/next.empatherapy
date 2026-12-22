@@ -20,6 +20,8 @@ import { inspectImage, IMAGE_MESSAGES, MAX_BYTES } from '@/lib/images/inspect.mj
 import { MAX_PHOTOS, addPhoto, updatePhoto, makePrimary, movePhoto, removePhoto, approvePhoto, canHavePhotos, photosOf, cleanAlt, cleanCaption, altError, cleanFocus } from '@/lib/photos.mjs';
 import { SESSION_COOKIE, PENDING_COOKIE, pendingSecret, createSession, readSession } from '@/lib/session.mjs';
 import { verifyPassword } from '@/lib/password.mjs';
+import { sessionSecret } from '@/lib/session-secret.mjs';
+import { createFirstOwner, setupPossible } from '@/lib/first-owner.mjs';
 import { createSharedLimiter, clientKey } from '@/lib/ratelimit.mjs';
 import { getStore } from '@/lib/store/index.mjs';
 import { reviewApplication, removeApplication } from '@/lib/applications.mjs';
@@ -64,7 +66,7 @@ export async function login(formData) {
     const acct = store ? await authenticate(store, email, password, { touch: false }) : null;
     if (!acct) redirect('/admin/login?e=bad');
     if (acct.two_step) { // right password, but a code is still needed: half signed in, in a separate short-lived cookie
-      cookies().set(PENDING_COOKIE, await createSession(pendingSecret(process.env.ADMIN_SESSION_SECRET), 300, Date.now(), { sub: acct.id, role: 'pending' }), { ...cookieOptions, maxAge: 300 });
+      cookies().set(PENDING_COOKIE, await createSession(pendingSecret(await sessionSecret()), 300, Date.now(), { sub: acct.id, role: 'pending' }), { ...cookieOptions, maxAge: 300 });
       redirect('/admin/login/code');
     }
     await touchLogin(store, acct.id);
@@ -78,7 +80,7 @@ export async function login(formData) {
   await loginByAddress.reset(address);
   if (email) await loginByEmail.reset(email);
   await audit(actor, 'sign_in', actor.id, 'Signed in');
-  cookies().set(SESSION_COOKIE, await createSession(process.env.ADMIN_SESSION_SECRET, 8 * 3600, Date.now(), who), { ...cookieOptions, maxAge: 8 * 3600 });
+  cookies().set(SESSION_COOKIE, await createSession(await sessionSecret(), 8 * 3600, Date.now(), who), { ...cookieOptions, maxAge: 8 * 3600 });
   redirect('/admin');
 }
 
@@ -436,7 +438,7 @@ const clearPending = () => cookies().set(PENDING_COOKIE, '', { ...cookieOptions,
 export async function secondStepAction(formData) {
   if (!adminConfigured()) redirect('/admin/login?e=config');
   const store = getStore();
-  const who = await readSession(cookies().get(PENDING_COOKIE)?.value, pendingSecret(process.env.ADMIN_SESSION_SECRET || ''));
+  const who = await readSession(cookies().get(PENDING_COOKIE)?.value, pendingSecret(await sessionSecret()));
   if (!store || !who) redirect('/admin/login?e=expired');
   const address = clientKey(headers());
   if (!(await secondStepByAddress.check(address)).ok || !(await secondStepByAccount.check(who.sub)).ok) { clearPending(); redirect('/admin/login?e=wait'); }
@@ -449,7 +451,7 @@ export async function secondStepAction(formData) {
   await loginByAddress.reset(address);
   await loginByEmail.reset(acct.email);
   clearPending();
-  cookies().set(SESSION_COOKIE, await createSession(process.env.ADMIN_SESSION_SECRET, 8 * 3600, Date.now(), { sub: acct.id, role: acct.role }), { ...cookieOptions, maxAge: 8 * 3600 });
+  cookies().set(SESSION_COOKIE, await createSession(await sessionSecret(), 8 * 3600, Date.now(), { sub: acct.id, role: acct.role }), { ...cookieOptions, maxAge: 8 * 3600 });
   await audit({ id: acct.id, name: acct.name, role: acct.role }, 'sign_in', acct.id, result.via === 'recovery' ? `Signed in with a recovery code (${result.remaining} left)` : 'Signed in with two-step');
   redirect('/admin');
 }
@@ -877,4 +879,21 @@ export async function voidSpendAction(formData) {
   if (r.ok) await audit(me, 'credit_changed', id, 'Voided a credit spend; the credits went back to the referrer');
   revalidatePath('/admin/referrals');
   redirect('/admin/referrals?saved=1');
+}
+
+/* ---------- the first owner account ---------- */
+const setupByAddress = createSharedLimiter({ name: 'first-owner-address', max: 5, windowMs: WINDOW, getStore });
+
+export async function firstOwnerAction(formData) {
+  const store = getStore();
+  if (!store || !setupPossible()) redirect('/admin/login');
+  if (!(await setupByAddress.check(clientKey(headers()))).ok) redirect('/admin/setup?e=wait');
+  const r = await createFirstOwner(store, {
+    key: text(formData, 'key'), name: text(formData, 'name'), email: text(formData, 'email'),
+    password: text(formData, 'password'), confirm: text(formData, 'confirm'),
+  });
+  if (r.closed) redirect('/admin/login');
+  if (!r.ok) redirect(`/admin/setup?e=${encodeURIComponent(Object.keys(r.errors)[0])}`);
+  await audit({ id: r.account.id, name: r.account.name, role: 'owner' }, 'account_created', r.account.id, `Created the first owner account for ${r.account.name}`);
+  redirect('/admin/login?e=created');
 }

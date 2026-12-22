@@ -34,53 +34,64 @@ export const alchemists = [
     offering_name: 'The Homecoming Sessions',
     title: 'Founding Alchemist',
     tagline: 'A journey back to yourself.',
+    // Cassidy's own words (21 Dec 2026) for her qualifications, approach and philosophy. Her personal experience is left out on purpose.
     short_bio:
-      'Holistic guidance that treats emotions as messengers. Conversation first, then the practices that fit: somatic awareness, visualisation, ritual and time in nature.',
-    pull_quote: 'Difficult emotions are not enemies to eliminate. They can show us what we need.',
+      'A compassionate, trained ear that is not clinical. I work with meditation, the imagination, dreams and shadow work, and offer practical tools when you ask for them.',
+    pull_quote: 'I navigate the depths of the ocean to bring treasure back for those seeking, so they don’t have to do the long swim.',
     personal_story: [
-      'Empatherapy began with my own practice, and The Homecoming Sessions are where it started. I work with people who feel deeply: empaths, overthinkers, seekers, and those ready to stop running from themselves.',
-      'My work rests on one belief. Emotions are messengers carrying the intelligence of a deeper self, not problems to be fixed. When we make a safe, accepting space, a lot of what seemed like chaos starts to make sense.',
+      'Empatherapy began with my own practice. I work with people who feel deeply: empaths, overthinkers, seekers, and anyone ready to stop running from themselves.',
+      'I have navigated, and still navigate, the depths of the ocean to bring treasure back for those seeking, so they don’t have to do the long swim. I want you to know that you are never alone, and to leave with tools that help you feel more capable in this world, as your most authentic self.',
     ],
     what_brought_me:
-      'I came to this work through a belief that people are not broken and do not need fixing. They need to be seen, understood and supported in finding their own way.',
+      'I believe love is the strongest medicine. Sometimes all we need is love from a compassionate, trained ear that isn’t clinical and doesn’t make us wait.',
     philosophy:
-      'I approach emotions as messengers and guides. Difficult emotions are not enemies to eliminate. They can offer a way to uncover needs, understand experiences and build a deeper relationship with ourselves. We begin with conversation in a safe, accepting space. From there I draw on relevant practices to help you explore what is happening.',
+      'I believe we are all extensions of each other in some essence, and that the world can be seen through the lens of “what is this reflecting about me?” Emotions are messengers, not enemies. We begin with conversation in a safe, accepting space. I am very open minded, and I offer practical tools when you invite them. Because love is the strongest medicine, my quick-access offerings are by donation: you honour my time by giving what you feel it was worth.',
     modalities: [
+      { slug: 'holistic-counselling', basis: 'formal' },
+      { slug: 'internal-family-systems', basis: 'formal' },
+      { slug: 'meditation-mindfulness', basis: 'experience' },
       { slug: 'reiki-energy-work', basis: 'formal' },
-      { slug: 'meditation-mindfulness', basis: 'confirm' },
-      { slug: 'holistic-counselling', basis: 'confirm' },
-      { slug: 'somatic-practices', basis: 'confirm' },
-      { slug: 'internal-family-systems', basis: 'study' },
-      { slug: 'nature-based-practice', basis: 'confirm' },
-      { slug: 'expressive-arts', basis: 'confirm' },
-      { slug: 'psychedelic-integration', basis: 'interest' },
+      { slug: 'psychedelic-integration', basis: 'formal' },
+      // Cassidy confirmed these as current practices (21 Dec 2026).
+      { slug: 'somatic-practices', basis: 'experience' },
+      { slug: 'nature-based-practice', basis: 'experience' },
+      { slug: 'expressive-arts', basis: 'experience' },
     ],
     practices_drawn_on: [
-      'Reflective conversation', 'Visualisation', 'Emotional exploration', 'Values guidance', 'Shadow work',
-      'Ritual', 'Aromatherapy and intention-based practices', 'Complementary therapies',
+      'Meditation', 'Imagination and visualisation', 'Dream interpretation', 'Shadow work', 'Yoga',
+      // Cassidy, 22 Dec 2026: "one of abilities of understanding is for alternate states and psychedelic integration and preparation assistance".
+      'Understanding alternate states of consciousness',
+      'Reflective conversation', 'Ritual', 'Practical tools, when you ask for them',
     ],
-    interests: ['emotional awareness', 'self-compassion', 'empaths and highly sensitive people', 'shadow work', 'psychedelic integration (as an interest)'],
-    approach_tags: ['gentle', 'conversational', 'intuitive', 'empowering'],
+    interests: ['emotional awareness', 'self-compassion', 'empaths and highly sensitive people', 'shadow work', 'dreams', 'authenticity'],
+    approach_tags: ['gentle', 'conversational', 'open-minded', 'intuitive', 'empowering'],
     qualifications: [
+      { title: 'Holistic counselling and complementary therapies (dual qualification)', basis: 'formal' },
+      { title: 'Psychedelic-assisted therapy certificate', basis: 'formal' },
+      { title: 'Shadow work certificate', basis: 'formal' },
+      { title: 'Mental Health First Aid certificate', basis: 'formal' },
+      { title: '500-hour yoga teacher training (multi-style)', basis: 'formal' },
       { title: 'Reiki Level 2', basis: 'formal' },
-      { title: 'AHHCA Registered', basis: 'formal', confirm: true, note: 'Carried over from the existing profile.' },
-      { title: 'CPAT-Therapist Certified', basis: 'formal', confirm: true, note: 'Carried over from the existing profile.' },
+      { title: 'AHHCA Registered', basis: 'formal' },
     ],
     training: [],
     experience: [
       { title: 'Holistic guidance and emotional exploration with individuals', basis: 'experience', confirm: true },
     ],
     outcomes: [
-      'Greater compassion for yourself',
-      'A better understanding of your inner world',
-      'More emotional awareness',
+      'Knowing that you are not alone',
+      'A better understanding of your inner world, and of what it may be reflecting',
+      'More emotional awareness and compassion for yourself',
       'Practical tools you can use on your own',
-      'A sense of empowerment and a deeper relationship with yourself',
+      'Feeling more capable in the world as your most authentic self',
     ],
     suits: [
       'People who feel deeply and want to understand their emotions rather than push them away',
       'Empaths, overthinkers and the quietly overwhelmed',
-      'Anyone curious about reflective, body-aware and ritual practices',
+      'Anyone who wants help making sense of a dream',
+      'People preparing for, or making sense of, a psychedelic experience in a legal setting',
+      'Anyone wanting to understand an alternate state they have been through',
+      'Anyone curious about meditation, imagination and shadow work',
       'People who prefer a conversation first and structure second',
     ],
     session_steps: [
@@ -90,22 +101,51 @@ export const alchemists = [
       { title: 'You take something with you', text: 'Reflective exercises, journaling prompts and integration guidance for between sessions, plus one follow-up check-in.' },
     ],
     delivery_formats: ['online', 'in-person'],
-    location: { label: 'Sydney, NSW', region: 'sydney', note: 'Online sessions anywhere. Selected in-person and nature-based sessions in Sydney.' },
+    location: { label: 'Travelling', region: 'travelling', note: 'Online sessions anywhere. In person, including nature-based sessions, wherever I am travelling.' },
+    // Cassidy (21 Dec 2026): leaves Goa on 27 January 2027, then Melbourne.
+    travel: [
+      { place: 'Goa, India', from: '2026-12', to: '2027-01-27', note: 'In person while I am here' },
+      { place: 'Melbourne, Australia', from: '2027-01', note: 'In person from late January' },
+    ],
     pricing: {
       currency: 'AUD',
-      from: 110,
+      from: 0,
       sessions: [
-        { title: 'Trial session', duration: '30 min', price: '$110', description: 'A gentle introduction to working together.', confirm: true },
-        { title: 'One-to-one session', duration: '60 min', price: '$220', description: 'Open conversation with reflective and body-aware practices, plus a follow-up check-in.', confirm: true },
+        // Cassidy, 21 Dec 2026: "lowest price will donation based for those wanting a quick friend for relief"; "sometimes all we need is love from a compassionate and trained ear that isn't clinical nor having to wait". 15 minutes (her word).
+        { title: 'IntoTheLighthouse', duration: '15 min', price: 'By donation', description: 'Sometimes all we need is love from a compassionate, trained ear: not clinical, and without a wait. Pay what you feel the time was worth. Not crisis care.' },
+        // Cassidy, 22 Dec 2026: "money shouldn't stop someone from receiving love and release". The old $110 / $220 were
+        // never confirmed, so no fixed figure is shown: these are on her sliding scale.
+        { title: 'Trial session', duration: '30 min', price: 'Sliding scale', description: 'A gentle introduction to working together.' },
+        { title: 'One-to-one session', duration: '60 min', price: 'Sliding scale', description: 'Open conversation with reflective and body-aware practices, plus a follow-up check-in.' },
       ],
-      note: 'Prices carried over from the existing site and still to be confirmed for the new platform.',
+      note: '',
+      // Cassidy, 21 Dec 2026: "prices to be available as a sliding scale so that those in say india ... can also now afford it."
+      // Lowest: a short by-donation conversation (her words above). Whether to show other currencies is still hers to set.
+      sliding_scale: true,
+      // Cassidy, 22 Dec 2026: "It is important for me to get the message across that money shouldn't stop someone from
+      // receiving love and release. A sliding scale/donation based is encouraged for quicker more spontaneous sessions."
+      sliding_note: 'Money should never stop someone from receiving love and release. For quicker, more spontaneous sessions, a sliding scale or a donation is encouraged. My time is valuable, and I believe this work was never about the money, in the spirit of yoga\'s original philosophy. Pay what you feel the time was worth, and it is received as a gift. People everywhere, including where living costs are lower such as India, can reach out.',
     },
     booking_url: null,
     enquiry_email: 'hello@empatherapy.co',
+    // Cassidy, 22 Dec 2026: "Reach out to me on whatsapp or via email", and her number for it.
+    whatsapp: '+61 425210973',
+    // Cassidy's own photos (22 Dec 2026), in the order she sent them; the first is her profile picture. Static files in
+    // public/alchemists/cassidy (re-saved for the web, with no camera or location data).
+    photos: [
+      { id: 'cassidy-forest', src: '/alchemists/cassidy/forest.webp', w: 1050, h: 1400, alt: 'Cassidy smiling widely in a beanie and colourful scarf, under tree ferns on a rainy day in the forest.' },
+      { id: 'cassidy-tea', src: '/alchemists/cassidy/tea.webp', w: 1050, h: 1400, alt: 'Cassidy by a window looking out to tall gum trees, smiling and holding a mug of herbal tea.' },
+      { id: 'cassidy-guitar', src: '/alchemists/cassidy/guitar.webp', w: 787, h: 1400, alt: 'Cassidy laughing with a guitar, in a woven hoodie, with cloudy mountains behind.' },
+      { id: 'cassidy-mountains', src: '/alchemists/cassidy/mountains.webp', w: 1050, h: 1400, alt: 'Cassidy grinning with a pencil and notebook, sitting before a green mountain valley and a snowy peak.' },
+      { id: 'cassidy-dance', src: '/alchemists/cassidy/dance.webp', w: 1080, h: 1080, alt: 'Cassidy mid-laugh, eyes closed, in a loose white shirt and patterned scarf before a colourful mural.' },
+      { id: 'cassidy-nature', src: '/alchemists/cassidy/nature.webp', w: 696, h: 928, alt: 'Cassidy smiling in a green jumper and checked overalls beside still water in a tall forest.' },
+      { id: 'cassidy-lake', src: '/alchemists/cassidy/lake.webp', w: 1400, h: 933, alt: 'Cassidy leaping playfully on a rocky point above a wide blue lake and a green headland.' },
+      { id: 'cassidy-joy', src: '/alchemists/cassidy/joy.webp', w: 1114, h: 1400, alt: 'Cassidy laughing barefoot with arms crossed, in a white top and brown trousers, in a clothing shop.' },
+    ],
     website: null,
     social_links: [],
     safety_information:
-      'These sessions offer reflective support and exploration. They are not psychotherapy, medical treatment or crisis care. If you are in crisis, please contact emergency or crisis services. Psychedelic integration is a developing interest and not an offering: I do not provide, recommend or facilitate any substance, and personal experience is not clinical training.',
+      'These sessions offer reflective support and exploration. They are not psychotherapy, medical treatment or crisis care. If you are in crisis, please contact emergency or crisis services where you are. Psychedelic preparation and integration support means talking through your intentions, fears and questions before an experience in a legal setting (such as an approved clinical or retreat setting abroad), and helping you make sense of it afterwards. I do not provide, supply or recommend any substance, and I do not guide anyone through taking one.',
     verification_status: 'founder',
     publication_status: 'published',
     featured_status: true, featured_rank: 3,

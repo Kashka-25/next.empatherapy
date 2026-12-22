@@ -4,6 +4,7 @@ import PostCard from '@/components/knowledge/PostCard';
 import { loadPublicPosts } from '@/lib/posts-store.mjs';
 import { publicContent } from '@/lib/content-store.mjs';
 import { POST_KINDS, KIND_LABEL, LICENSE } from '@/lib/posts.mjs';
+import { CRISIS_SHORT } from '@/lib/crisis.mjs';
 
 export const revalidate = 60;
 export const metadata = {
@@ -31,7 +32,7 @@ export default async function KnowledgePage({ searchParams }) {
 
       <section className="section">
         <div className="container stack" style={{ gap: '2rem' }}>
-          <p className="demo-note" role="note">Everything here is educational, not medical advice. Each piece says what kind of writing it is, so you can tell a personal story from a research summary. Please speak with a doctor about health concerns. Empatherapy is not crisis care: in an emergency call 000, or Lifeline on 13 11 14.</p>
+          <p className="demo-note" role="note">Everything here is educational, not medical advice. Each piece says what kind of writing it is, so you can tell a personal story from a research summary. Please speak with a doctor about health concerns. {CRISIS_SHORT}</p>
 
           {posts.length ? (
             <>

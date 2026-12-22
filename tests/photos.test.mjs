@@ -194,11 +194,14 @@ test('photo storage: the Supabase driver speaks the storage API and keeps its ke
 
 /* ---------- the list of photos on a profile ---------- */
 const P = (id, extra = {}) => ({ id, alt: `photo ${id}`, ...extra });
-test('profile photos: up to five, first is the profile picture, reorder, replace, remove', () => {
+test('profile photos: up to ten, first is the profile picture, reorder, replace, remove', () => {
   let photos = [];
   for (const id of ['a', 'b', 'c', 'd', 'e']) { const r = addPhoto(photos, P(id)); assert.equal(r.ok, true); photos = r.photos; }
-  assert.equal(MAX_PHOTOS, 5);
-  assert.equal(addPhoto(photos, P('f')).reason, 'full');
+  assert.equal(MAX_PHOTOS, 10);
+  let ten = photos;
+  for (const id of ['f', 'g', 'h', 'i', 'j']) ten = addPhoto(ten, P(id)).photos;
+  assert.equal(ten.length, 10);
+  assert.equal(addPhoto(ten, P('k')).reason, 'full');
   assert.deepEqual(photos.map((p) => p.id), ['a', 'b', 'c', 'd', 'e']);
   assert.deepEqual(makePrimary(photos, 'd').photos.map((p) => p.id), ['d', 'a', 'b', 'c', 'e']);
   assert.deepEqual(movePhoto(photos, 'b', 'left').photos.map((p) => p.id), ['b', 'a', 'c', 'd', 'e']);

@@ -105,7 +105,9 @@ test('contact fields and prices are checked, and text is sanitised', () => {
 });
 
 test('"(confirm)" markers survive editing so unconfirmed items stay flagged', () => {
-  const c = alchemists.find((a) => a.slug === 'cassidy-dugan');
+  const real = alchemists.find((a) => a.slug === 'cassidy-dugan');
+  const c = { ...real, qualifications: [...real.qualifications, { title: 'A certificate still to check', basis: 'formal', confirm: true }],
+    pricing: { ...real.pricing, sessions: [...real.pricing.sessions, { title: 'A session still to price', duration: '45 min', price: '$1', description: 'Synthetic.', confirm: true }] } };
   const r = validateAlchemist(alchemistToForm(c), c, ctx);
   assert.ok(r.record.qualifications.some((q) => q.confirm));
   assert.ok(r.record.pricing.sessions.some((s) => s.confirm));

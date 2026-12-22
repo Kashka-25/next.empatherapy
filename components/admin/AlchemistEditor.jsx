@@ -1,6 +1,7 @@
 'use client';
 import { useFormState } from 'react-dom';
 import { Text, Area, Select, Checks, Check, Section } from './fields';
+import { SessionRows, SlidingScale, TravelRows } from './RowEditors';
 
 export default function AlchemistEditor({ action, initial, id, locked, modalityOptions, portal = false }) {
   const [result, formAction] = useFormState(action, { errors: {}, values: null, attempt: 0 });
@@ -57,9 +58,11 @@ export default function AlchemistEditor({ action, initial, id, locked, modalityO
           <Text id="location_region" label="Region (for search)" value={v.location_region} error={e.location_region} maxLength={60} hint="A single word or two, such as sydney. Leave blank to use the location." />
         </div>
         <Text id="location_note" label="Location note (optional)" value={v.location_note} error={e.location_note} maxLength={240} />
-        <Text id="pricing_from" label="Sessions from (AUD)" value={v.pricing_from} error={e.pricing_from} type="number" maxLength={6} />
-        <Area id="pricing_sessions" label="Sessions and prices" value={v.pricing_sessions} error={e.pricing_sessions} rows={4} hint={<>One per line as <code>Title | duration | price | description</code>. Add <code>(confirm)</code> at the end if a price still needs checking.</>} />
+        <TravelRows value={v.travel} error={e.travel} portal={portal} />
+        <Text id="pricing_from" label="Sessions from (AUD, optional)" value={v.pricing_from} error={e.pricing_from} type="number" maxLength={6} hint="Leave empty and it is worked out from your sessions (a donation session means from a donation)." />
+        <SessionRows value={v.pricing_sessions} error={e.pricing_sessions} portal={portal} />
         <Text id="pricing_note" label="Price note (optional)" value={v.pricing_note} error={e.pricing_note} maxLength={240} />
+        <SlidingScale on={v.pricing_sliding} note={v.pricing_sliding_note} error={e.pricing_sliding_note} />
       </Section>
 
       <Section title="Safety and contact">

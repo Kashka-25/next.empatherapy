@@ -3,13 +3,14 @@ import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import { PENDING_COOKIE, pendingSecret, readSession } from '@/lib/session.mjs';
 import { isAdmin } from '@/lib/admin-auth.mjs';
+import { sessionSecret } from '@/lib/session-secret.mjs';
 import { secondStepAction } from '../../actions';
 
 export const metadata = { title: 'Enter your code' };
 
 export default async function CodePage({ searchParams }) {
   if (await isAdmin()) redirect('/admin');
-  const secret = process.env.ADMIN_SESSION_SECRET;
+  const secret = await sessionSecret();
   const who = secret ? await readSession(cookies().get(PENDING_COOKIE)?.value, pendingSecret(secret)) : null;
   if (!who) redirect('/admin/login?e=expired');
 

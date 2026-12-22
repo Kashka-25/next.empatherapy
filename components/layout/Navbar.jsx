@@ -5,12 +5,11 @@ import { usePathname } from 'next/navigation';
 import Button from '@/components/ui/Button';
 import { TeaMark } from '@/components/art/Botanicals';
 
+// Kept short on purpose (Cassidy, 21 Dec 2026): the philosophy first, booking second.
 const links = [
-  { href: '/', label: 'Home' },
-  { href: '/alchemists', label: 'Discover Alchemists' },
-  { href: '/modalities', label: 'Explore Modalities' },
-  { href: '/knowledge', label: 'Knowledge' },
+  { href: '/#why', label: 'Why Empatherapy' },
   { href: '/lighthouse', label: 'IntoTheLighthouse' },
+  { href: '/alchemists', label: 'Practitioners' },
   { href: '/about', label: 'About' },
 ];
 
@@ -20,7 +19,7 @@ export default function Navbar() {
 
   useEffect(() => { setOpen(false); }, [pathname]);
 
-  const isCurrent = (href) => (href === '/' ? pathname === '/' : pathname.startsWith(href));
+  const isCurrent = (href) => (href.startsWith('/#') ? false : pathname.startsWith(href));
 
   return (
     <header className="site-nav">
@@ -46,7 +45,7 @@ export default function Navbar() {
               {l.label}
             </Link>
           ))}
-          <Button href="/become-an-alchemist" variant="outline" size="sm">Become an Alchemist</Button>
+          <Button href="/book" size="sm">Book a session</Button>
         </div>
       </nav>
     </header>

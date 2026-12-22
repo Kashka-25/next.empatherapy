@@ -43,9 +43,18 @@ test('example Alchemists are labelled as demo and are never marked verified', ()
 
 test('the founding profile keeps training, study, interest and unconfirmed items distinct', () => {
   const f = alchemists.find((a) => a.slug === 'cassidy-dugan');
-  assert.equal(f.modalities.find((m) => m.slug === 'psychedelic-integration').basis, 'interest');
-  assert.match(f.safety_information, /not clinical training/);
-  assert.match(f.safety_information, /do not provide, recommend or facilitate/);
+  // Cassidy, 21 Dec 2026: she holds a psychedelic-assisted therapy certificate, so integration is a formal offering.
+  // It is integration support only: the safety text must say she never provides or guides the use of any substance.
+  assert.equal(f.modalities.find((m) => m.slug === 'psychedelic-integration').basis, 'formal');
+  assert.ok(f.qualifications.some((q) => /psychedelic-assisted therapy certificate/i.test(q.title) && q.basis === 'formal'));
+  // 22 Dec 2026: preparation added, only for experiences in a legal setting, and still never supplying or guiding.
+  assert.match(f.safety_information, /before an experience in a legal setting/);
+  assert.match(f.safety_information, /make sense of it afterwards/);
+  assert.match(f.safety_information, /I do not provide, supply or recommend any substance, and I do not guide anyone through taking one/);
+  assert.equal(f.photos[0].src, '/alchemists/cassidy/forest.webp', 'her main picture');
+  assert.ok(f.photos.every((p) => p.alt.length > 20), 'every photo described');
+  assert.ok(!f.interests.some((i) => /psychedelic/i.test(i)), 'her personal experience is not presented on the profile');
+  assert.equal(f.modalities.find((m) => m.slug === 'somatic-practices').basis, 'experience', 'confirmed by Cassidy as a current practice');
 });
 
 test('weekly features: one to three active, and never empty', () => {

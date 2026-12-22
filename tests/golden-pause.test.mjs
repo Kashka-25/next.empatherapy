@@ -175,10 +175,18 @@ test('the player loads in Node for its timing, and starts in the browser only wh
   assert.match(src, /hasAttribute\('data-gp-manual'\)/, "the preview's self-start leaves the site's stage alone");
 });
 
-test('the homepage hero shows the film, with a way past it, and the privacy notice mentions it', () => {
+test('the film is not in the homepage hero; one breath, with no backdrop, comes after booking and on request', () => {
+  // Cassidy, 21 Dec 2026: calmer homepage, and the backdrop "looks separate from the website".
   const page = read('app/page.jsx');
-  assert.match(page, /<GoldenPause skipTo="hero-copy" \/>/);
-  assert.match(page, /id="hero-copy"/);
+  assert.doesNotMatch(page, /<GoldenPause/);
+  assert.match(page, /<BreathMoment quiet waitForOpening/, 'the hero square breathes once, after the opening film, and ends on the teacup');
+  assert.match(read('components/golden-pause/BreathMoment.jsx'), /teacup\.svg/);
+  assert.match(read('components/alchemists/EnquiryForm.jsx'), /<BreathMoment /);
+  assert.match(read('app/pause/page.jsx'), /<BreathMoment /);
+  const moment = read('components/golden-pause/BreathMoment.jsx');
+  assert.doesNotMatch(moment, /breathe-(wide|square)\.jpg|backdrop\.png|\.mp4/, 'no backdrop and no film behind the breath');
+  assert.match(moment, /Skip/);
+  assert.match(moment, /prefers-reduced-motion/);
   const component = read('components/golden-pause/GoldenPause.jsx');
   assert.match(component, /data-gp-manual=""/);
   assert.match(component, /data-gp-media="\/golden-pause\/"/);
@@ -188,4 +196,108 @@ test('the homepage hero shows the film, with a way past it, and the privacy noti
   assert.match(component, /<BreathingSpace /);
   assert.match(component, /intro: true/, 'the page opens on the breath');
   assert.match(read('film/golden-pause/preview/player.js'), /opts\.intro/);
+});
+
+test('the breath says Inhale and Exhale, and Breathe with us repeats it until stopped, scrolled away or left', () => {
+  const m = read('components/golden-pause/BreathMoment.jsx');
+  assert.match(m, /word: 'Inhale'/);
+  assert.match(m, /word: 'Exhale'/);
+  assert.match(m, />Breathe with us</);
+  assert.match(m, />Stop</);
+  assert.match(m, /IntersectionObserver/, 'stops when scrolled out of view');
+  assert.match(m, /visibilitychange/, 'stops when the visitor switches away');
+  assert.match(m, /pagehide/, 'stops when the visitor leaves the page');
+  assert.match(read('components/art/Botanicals.jsx'), /teacup\.svg/, 'the header mark is the blue teacup');
+});
+
+// The honey film as the site's opening (Cassidy, 21 Dec 2026), run by lib/opening.mjs.
+function fakeEnv({ reduced = false, saveData = false, hash = '', w = 1440, h = 900, play = 'ok' } = {}) {
+  const classes = (init) => {
+    const set = new Set(init);
+    return { add: (...c) => c.forEach((x) => set.add(x)), remove: (...c) => c.forEach((x) => set.delete(x)),
+      toggle: (c, on) => (on ? set.add(c) : set.delete(c)), contains: (c) => set.has(c), set };
+  };
+  const listeners = {};
+  const on = (bag) => (type, fn) => { (bag[type] ??= []).push(fn); };
+  const videoL = {}; const skipL = {}; const docL = {};
+  const timers = [];
+  const video = { addEventListener: on(videoL), currentTime: 0, src: '', poster: '', muted: false, paused: true,
+    play() { if (play === 'refuse') return Promise.reject(new Error('no')); this.paused = false; return Promise.resolve(); },
+    pause() { this.paused = true; }, removeAttribute(a) { if (a === 'src') this.src = ''; }, load() {} };
+  const skip = { addEventListener: on(skipL) };
+  const root = { classList: classes(['op', 'op--nojs']), querySelector: (q) => (q === 'video' ? video : q === '[data-op="skip"]' ? skip : null) };
+  const events = [];
+  const win = { innerWidth: w, innerHeight: h, location: { hash }, navigator: { connection: saveData ? { saveData: true } : undefined },
+    matchMedia: (q) => ({ matches: reduced && /reduce/.test(q) }), setTimeout: (fn, ms) => timers.push({ fn, ms }),
+    Event: class { constructor(t) { this.type = t; } }, dispatchEvent: (e) => events.push(e.type) };
+  const doc = { body: { style: { overflow: '' } }, addEventListener: on(docL), removeEventListener: () => {} };
+  return { root, video, skipL, videoL, docL, win, doc, timers, events };
+}
+
+test('the opening film plays full screen on arrival, silent, and Skip fades straight into the page', async () => {
+  const { runOpening, OPENING_SCRIPT } = await import('../lib/opening.mjs');
+  const e = fakeEnv();
+  runOpening(e.root, e.win, e.doc);
+  assert.equal(e.win.__empOpening, 'playing');
+  assert.ok(!e.root.classList.contains('op--nojs'), 'shown');
+  assert.ok(e.root.classList.contains('op--wide'));
+  assert.equal(e.video.src, '/golden-pause/film-wide.mp4');
+  assert.equal(e.video.muted, true, 'silent');
+  assert.equal(e.doc.body.style.overflow, 'hidden');
+  e.skipL.click[0]();
+  assert.ok(e.root.classList.contains('op--leaving'));
+  assert.equal(e.win.__empOpening, 'done');
+  assert.deepEqual(e.events, ['emp-opening-done'], 'the hero breath is told to start');
+  assert.equal(e.doc.body.style.overflow, '', 'the page scrolls again');
+  // runs once per page load
+  const again = fakeEnv(); again.win.__empOpening = 'done';
+  runOpening(again.root, again.win, again.doc);
+  assert.ok(again.root.classList.contains('op--nojs'));
+  assert.match(OPENING_SCRIPT, /document\.currentScript/);
+});
+
+test('phones get the square film; Escape and the film ending also leave; a refused start never holds the page', async () => {
+  const { runOpening } = await import('../lib/opening.mjs');
+  const phone = fakeEnv({ w: 390, h: 844 });
+  runOpening(phone.root, phone.win, phone.doc);
+  assert.equal(phone.video.src, '/golden-pause/film-square.mp4');
+  phone.docL.keydown[0]({ key: 'Escape' });
+  assert.equal(phone.win.__empOpening, 'done');
+
+  const ends = fakeEnv();
+  runOpening(ends.root, ends.win, ends.doc);
+  ends.videoL.ended[0]();
+  assert.ok(ends.root.classList.contains('op--tag'), 'the tagline shows at the end');
+  ends.timers.find((t) => t.ms === 1200).fn();
+  assert.ok(ends.root.classList.contains('op--leaving'));
+
+  const refused = fakeEnv({ play: 'refuse' });
+  runOpening(refused.root, refused.win, refused.doc);
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(refused.win.__empOpening, 'done');
+
+  const stalled = fakeEnv();
+  runOpening(stalled.root, stalled.win, stalled.doc);
+  stalled.timers.find((t) => t.ms === 5000).fn();
+  assert.equal(stalled.win.__empOpening, 'done', 'a film that never starts lets the page through');
+});
+
+test('no opening film for reduced motion, Save-Data, or a link to part of the page; and not without JavaScript', async () => {
+  const { runOpening } = await import('../lib/opening.mjs');
+  for (const opts of [{ reduced: true }, { saveData: true }, { hash: '#why' }]) {
+    const e = fakeEnv(opts);
+    runOpening(e.root, e.win, e.doc);
+    assert.ok(e.root.classList.contains('op--nojs'), JSON.stringify(opts));
+    assert.equal(e.video.src, '');
+    assert.equal(e.win.__empOpening, 'done');
+  }
+  const comp = read('components/golden-pause/OpeningFilm.jsx');
+  assert.match(comp, /className="op op--nojs"/, 'hidden unless the script shows it');
+  assert.match(comp, />Skip</);
+  assert.match(comp, /muted/);
+  assert.match(comp, /playsInline/);
+  assert.match(read('styles/opening.css'), /\.op--nojs, \.op--gone \{ display: none; \}/);
+  assert.match(read('app/page.jsx'), /<OpeningFilm \/>/);
+  assert.match(read('components/golden-pause/BreathMoment.jsx'), /emp-opening-done/);
+  assert.match(read('app/privacy/page.jsx'), /short silent honey film/);
 });

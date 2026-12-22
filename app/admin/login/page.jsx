@@ -1,6 +1,9 @@
 import { redirect, notFound } from 'next/navigation';
 import { adminConfigured, isAdmin } from '@/lib/admin-auth.mjs';
-import { storeEnabled } from '@/lib/store/index.mjs';
+import Link from 'next/link';
+import { storeEnabled, getStore } from '@/lib/store/index.mjs';
+import { activeOwnerCount } from '@/lib/accounts.mjs';
+import { setupPossible } from '@/lib/first-owner.mjs';
 import { login } from '../actions';
 
 export const metadata = { title: 'Sign in' };
@@ -19,6 +22,7 @@ export default async function LoginPage({ searchParams }) {
   const error = MESSAGES[searchParams?.e];
   const created = searchParams?.e === 'created';
   const accounts = storeEnabled();
+  const firstTime = setupPossible() && (await activeOwnerCount(getStore())) === 0;
 
   return (
     <div className="admin-card admin-card--narrow">
@@ -44,6 +48,7 @@ export default async function LoginPage({ searchParams }) {
             <input id="password" name="password" type="password" autoComplete="current-password" required maxLength={200} autoFocus={!accounts} />
           </div>
           <button type="submit" className="btn btn--honey">Sign in</button>
+          {firstTime ? <p>First time here? <Link href="/admin/setup">Set up the first account</Link>.</p> : null}
         </form>
       )}
     </div>

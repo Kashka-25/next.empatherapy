@@ -93,6 +93,7 @@ a.card:hover, .card--lift:hover { transform: translateY(-4px); box-shadow: var(-
 .site-nav__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; max-width: 1240px; margin: 0 auto; padding-inline: var(--gutter); }
 .wordmark { font-family: var(--font-display); font-size: 1.55rem; font-weight: 500; color: var(--botanical-deep); display: inline-flex; align-items: center; gap: 0.55rem; letter-spacing: -0.01em; }
 .wordmark svg { width: 36px; height: 36px; flex: none; }
+.wordmark img.teamark { width: 40px; height: auto; flex: none; }
 .nav-links { display: flex; align-items: center; gap: 1.7rem; }
 .nav-links a.nav-link { font-size: 0.95rem; font-weight: 600; color: var(--ink); padding: 0.3rem 0; border-bottom: 2px solid transparent; }
 .nav-links a.nav-link:hover { border-color: var(--honey); }
@@ -386,3 +387,30 @@ fieldset { border: 0; }
 .post-author { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1.1rem; align-items: center; padding: 1.2rem; background: var(--parchment); border-radius: var(--radius-lg); }
 .post-author__avatar { width: 4.5rem; height: 4.5rem; border-radius: 50%; overflow: hidden; }
 .post-author__avatar svg, .post-author__avatar img { width: 100%; height: 100%; display: block; }
+/* "Find a crisis line in your country" (lib/helplines.mjs) */
+.helplines { background: #fff; color: var(--ink); border-radius: var(--radius-lg); padding: 0.2rem 1.2rem; border: 1px solid var(--border); }
+.helplines summary { cursor: pointer; font-weight: 700; padding: 0.9rem 0; color: var(--ink); }
+.helplines__body { display: grid; gap: 0.9rem; padding-bottom: 1.1rem; }
+.helplines__controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 0.6rem; }
+.helplines input, .helplines select { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid var(--border); border-radius: 10px; font: inherit; background: #fff; color: var(--ink); }
+.helplines__result h4 { margin: 0 0 0.3rem; font-size: 1.1rem; }
+.helplines__result ul { margin: 0.4rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; }
+.helplines a, .helplines p, .helplines li, .helplines strong, .helplines h4 { color: var(--ink) !important; }
+.helplines__note { font-size: 0.88rem; }
+.lh-people { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.lh-person { display: grid; gap: 0.5rem; }
+.lh-person .row { gap: 0.6rem; flex-wrap: wrap; }
+.belief__small { font-size: 0.92rem; font-style: italic; opacity: 0.85; }
+/* Belief boxes: every box fills its row, so no border colour shows under the shorter ones (Cassidy, 22 Dec 2026) */
+.beliefs > * { background: var(--surface); display: flex; flex-direction: column; gap: 0.5rem; }
+.beliefs > * > .belief { flex: 1; }
+/* Profile photos (Cassidy, 22 Dec 2026): a smaller portrait, and the carousel shows each photo whole, uncropped */
+.profile-hero__portrait { width: min(220px, 60vw); justify-self: center; }
+.carousel__slide { flex: 0 0 auto; max-width: 100%; }
+.carousel__slide img { width: auto; max-width: 100%; height: min(24rem, 62vh); aspect-ratio: auto; object-fit: contain; }
+@media (max-width: 600px) { .carousel__slide img { height: min(20rem, 55vh); } }
+/* Row editors in the profile form (sessions, travel) */
+.rows-editor { display: grid; gap: 0.9rem; }
+.row-card { border: 1px solid var(--border); border-radius: var(--radius-md, 14px); padding: 1rem; display: grid; gap: 0.8rem; background: var(--surface); }
+.row-card .field { display: grid; gap: 0.3rem; }
+.chip-choice { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0.4rem 0.9rem; font-size: 0.92rem; }

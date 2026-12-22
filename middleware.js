@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { SESSION_COOKIE, verifySession } from '@/lib/session.mjs';
+import { sessionSecret } from '@/lib/session-secret.mjs';
 
 /**
  * Guards the admin area. Anyone without a valid signed session is sent to the sign-in page.
@@ -7,8 +8,8 @@ import { SESSION_COOKIE, verifySession } from '@/lib/session.mjs';
  */
 export async function middleware(request) {
   const { pathname } = request.nextUrl;
-  const open = pathname === '/admin/login' || pathname === '/admin/login/code';
-  const secret = process.env.ADMIN_SESSION_SECRET;
+  const open = pathname === '/admin/login' || pathname === '/admin/login/code' || pathname === '/admin/setup';
+  const secret = await sessionSecret();
   const ok = !open && secret ? await verifySession(request.cookies.get(SESSION_COOKIE)?.value, secret) : open;
 
   const res = ok ? NextResponse.next() : NextResponse.redirect(new URL('/admin/login', request.url));

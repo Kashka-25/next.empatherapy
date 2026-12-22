@@ -1,19 +1,24 @@
+import { enquiriesByEmail } from '@/lib/enquiry-route.mjs';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import AlchemistPortrait from '@/components/alchemists/AlchemistPortrait';
 import PhotoCarousel from '@/components/alchemists/PhotoCarousel';
 import EnquiryForm from '@/components/alchemists/EnquiryForm';
+import { DEFAULT_SLIDING_NOTE } from '@/lib/pricing-rows.mjs';
+import ContactLinks from '@/components/alchemists/ContactLinks';
 import ShortlistButton from '@/components/alchemists/ShortlistButton';
 import { publicPhotos } from '@/lib/photos.mjs';
 import Eyebrow from '@/components/ui/Eyebrow';
 import DevNote from '@/components/ui/DevNote';
-import { bySlug, modalitiesOf, BASIS_LABEL, placeAndFormat } from '@/lib/content.mjs';
+import { bySlug, modalitiesOf, BASIS_LABEL, placeAndFormat, priceFrom, lowestPrice } from '@/lib/content.mjs';
+import { currentTravel, sayWhen } from '@/lib/travel.mjs';
 import { publicContent } from '@/lib/content-store.mjs';
 import { getStore } from '@/lib/store/index.mjs';
 import { hasPortal } from '@/lib/accounts.mjs';
 import { loadPublicPosts } from '@/lib/posts-store.mjs';
 import { postsBy } from '@/lib/posts.mjs';
 import PostCard from '@/components/knowledge/PostCard';
+import { CRISIS_SHORT } from '@/lib/crisis.mjs';
 
 export const revalidate = 60;
 
@@ -37,7 +42,9 @@ export default async function AlchemistPage({ params }) {
   const mods = modalitiesOf(a, modalities);
   const offered = mods.filter((m) => m.basis !== 'confirm');
   const drawn = mods.filter((m) => m.basis === 'confirm');
-  const needsConfirm = [...a.qualifications, ...a.experience, ...a.pricing.sessions].filter((x) => x.confirm).length;
+  const travel = currentTravel(a);
+  const here = travel.find((s) => s.now);
+  const needsConfirm = [...a.qualifications, ...a.experience, ...a.pricing.sessions, ...travel].filter((x) => x.confirm).length;
   const founder = !a.demo;
   const photos = publicPhotos(a);
   const writing = postsBy(await loadPublicPosts(), a.id).slice(0, 3);
@@ -175,6 +182,23 @@ export default async function AlchemistPage({ params }) {
             </ol>
           </section>
 
+          {travel.length ? (
+            <section className="profile-section" aria-labelledby="travel-h">
+              <Eyebrow>On the road</Eyebrow>
+              <h2 id="travel-h">Where I&rsquo;ll be</h2>
+              <p>{a.delivery_formats.includes('online') ? `Online sessions wherever you are. In person when ${first} is nearby:` : `In person when ${first} is nearby:`}</p>
+              <div className="price-list">
+                {travel.map((s) => (
+                  <div className="price-row" key={`${s.place}-${s.from}`}>
+                    <div><strong>{s.place}</strong>{s.note ? <small>{s.note}</small> : null}</div>
+                    <span style={{ textAlign: 'right' }}>{sayWhen(s)}</span>
+                  </div>
+                ))}
+              </div>
+              <p style={{ fontSize: '0.9rem', color: 'var(--muted)', marginTop: '0.8rem' }}>Plans can change. Say where you are when you reach out and {first} will tell you what is possible.</p>
+            </section>
+          ) : null}
+
           <section className="profile-section" aria-labelledby="price-h">
             <Eyebrow>Sessions and pricing</Eyebrow>
             <h2 id="price-h">Ways to work together</h2>
@@ -186,14 +210,19 @@ export default async function AlchemistPage({ params }) {
                 </div>
               ))}
             </div>
-            <p style={{ fontSize: '0.9rem', color: 'var(--muted)', marginTop: '0.8rem' }}>{a.demo ? 'Example prices in AUD.' : 'Prices in AUD.'}</p>
+            {a.pricing.sliding_scale ? (
+              <div className="demo-note" style={{ marginTop: '1rem' }}>
+                <p><strong>Sliding scale.</strong> {a.pricing.sliding_note || DEFAULT_SLIDING_NOTE} If cost is in the way, say so when you reach out. {first} will work out a fair price with you, and nobody has to explain why.</p>
+              </div>
+            ) : null}
+            {a.pricing.sessions.some((s) => /\d/.test(s.price)) ? <p style={{ fontSize: '0.9rem', color: 'var(--muted)', marginTop: '0.8rem' }}>{a.demo ? 'Example prices in AUD.' : 'Prices in AUD.'}</p> : null}
           </section>
 
           <section className="profile-section" aria-labelledby="safe-h">
             <div className="note-card note-card--safety">
               <h2 id="safe-h" style={{ fontSize: '1.35rem' }}>Good to know before you begin</h2>
               <p>{a.safety_information}</p>
-              <p style={{ fontSize: '0.92rem' }}>If you are in danger or need urgent help in Australia, call 000, or Lifeline on 13 11 14.</p>
+              <p style={{ fontSize: '0.92rem' }}>{CRISIS_SHORT}</p>
             </div>
           </section>
 
@@ -208,12 +237,15 @@ export default async function AlchemistPage({ params }) {
         <aside className="profile-aside" aria-label="Details and enquiries">
           <div className="aside-card">
             <dl>
-              <div><dt>Where</dt><dd>{a.location.label}</dd><p style={{ fontSize: '0.9rem', color: 'var(--muted)', fontWeight: 400 }}>{a.location.note}</p></div>
+              <div><dt>Where</dt><dd>{here ? `Now in ${here.place}` : a.location.label}</dd><p style={{ fontSize: '0.9rem', color: 'var(--muted)', fontWeight: 400 }}>{here ? (travel.length > 1 ? `Then ${travel.filter((s) => !s.now).map((s) => s.place).join(', then ')}. ` : '') : ''}{a.location.note}</p></div>
               <div><dt>Format</dt><dd>{a.delivery_formats.map((f) => (f === 'online' ? 'Online' : 'In person')).join(' and ')}</dd></div>
-              <div><dt>Sessions</dt><dd>from ${a.pricing.from} {a.pricing.currency}</dd></div>
+              <div><dt>Sessions</dt><dd>{priceFrom(a)}</dd></div>
             </dl>
             {canEnquire ? (
-              <EnquiryForm alchemistId={a.id} firstName={first} fallbackEmail={a.enquiry_email} />
+              <>
+                <EnquiryForm emailOnly={enquiriesByEmail()} alchemistId={a.id} firstName={first} fallbackEmail={a.enquiry_email} formats={a.delivery_formats} sessions={a.pricing.sessions} />
+                <ContactLinks firstName={first} email={a.enquiry_email} whatsapp={a.whatsapp} style={{ marginTop: '0.8rem' }} />
+              </>
             ) : (
               <>
                 <button type="button" className="btn btn--soft btn--lg" disabled>{a.demo ? 'Enquiries open at launch' : 'Enquiries not open yet'}</button>

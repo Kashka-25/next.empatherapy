@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { requirePortal } from '@/lib/admin-auth.mjs';
 import { getStore } from '@/lib/store/index.mjs';
-import { ENQUIRY_STATUSES, ENQUIRY_LABEL } from '@/lib/enquiries.mjs';
+import { ENQUIRY_STATUSES, ENQUIRY_LABEL, MEET_OPTIONS } from '@/lib/enquiries.mjs';
 import { SUPPORT_MESSAGE } from '@/lib/matching/vocabulary.mjs';
 import { portalUpdateEnquiryAction } from '../../../actions';
 
@@ -28,6 +28,9 @@ export default async function PortalEnquiry({ params, searchParams }) {
         <section className="admin-card stack" aria-label="Enquiry">
           <dl className="admin-dl">
             <div><dt>Message</dt><dd style={{ whiteSpace: 'pre-wrap' }}>{e.message}</dd></div>
+            {e.session ? <div><dt>Session they would like</dt><dd>{e.session}</dd></div> : null}
+            {e.where ? <div><dt>Where they are</dt><dd>{e.where}</dd></div> : null}
+            {e.meet ? <div><dt>How they would like to meet</dt><dd>{MEET_OPTIONS[e.meet] ?? e.meet}</dd></div> : null}
             <div><dt>Their email</dt><dd><a href={`mailto:${e.email}`} className="link-arrow">{e.email}</a></dd></div>
             <div><dt>Received</dt><dd>{new Date(e.created_at).toLocaleString('en-AU')}</dd></div>
           </dl>
