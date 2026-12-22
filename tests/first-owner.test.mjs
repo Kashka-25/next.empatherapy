@@ -108,3 +108,13 @@ test('settings pasted with spaces, line breaks or quotes still work', async () =
   const r = await createFirstOwner(store, { key: KEY, name: 'Cassidy', email: 'o@example.test', password: 'a long password here', confirm: 'a long password here' }, { ...env, SUPABASE_SERVICE_ROLE_KEY: ` ${KEY}\n` });
   assert.equal(r.ok, true, 'a key saved with a stray space still matches');
 });
+
+test('the key check describes a key without revealing it', async () => {
+  const { keyShape } = await import('../lib/key-shape.mjs');
+  const s = keyShape('sb_secret_abc\u2022\u2022\u2022');
+  assert.equal(s.format, 'new secret key (sb_secret_)');
+  assert.deepEqual(s.stray, { position: 14, character: 'U+2022 (bullet dot)' });
+  assert.ok(!JSON.stringify(s).includes('abc'));
+  assert.equal(keyShape('eyJhbGc.x.y').stray, null);
+  assert.match(keyShape('sb_publishable_x').format, /wrong kind/);
+});

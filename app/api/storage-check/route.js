@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getStore, storeKind } from '@/lib/store/index.mjs';
+import { keyShape } from '@/lib/key-shape.mjs';
+import { envValue } from '@/lib/env-value.mjs';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,6 +26,7 @@ export async function GET() {
     else if (/ByteString|header/i.test(message)) hint = 'The key has a character that is not part of it (often a curly quote or a hidden character): paste SUPABASE_SERVICE_ROLE_KEY again.';
     else if (code === 'ENOTFOUND' || code === 'EAI_AGAIN') hint = 'That database address does not exist: check SUPABASE_URL is exactly https://<project>.supabase.co.';
     else hint = 'The database could not be reached: check SUPABASE_URL.';
-    return NextResponse.json({ storage: 'error', kind, status, code, hint }, { status: 503, headers });
+    const key = keyShape(envValue(process.env, 'SUPABASE_SERVICE_ROLE_KEY')); // shape only, never the key
+    return NextResponse.json({ storage: 'error', kind, status, code, hint, key }, { status: 503, headers });
   }
 }
