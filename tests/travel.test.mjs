@@ -212,3 +212,22 @@ test('Cassidy\'s prices: money never stops anyone, no unconfirmed figures, and W
   assert.equal(whatsappLink('12'), null);
   for (const p of ['app/book/page.jsx', 'app/alchemists/[slug]/page.jsx']) assert.match(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'), /<ContactLinks /, p);
 });
+
+test('crisis lines by country: searchable, every line has a number, and anywhere else goes to Find A Helpline', async () => {
+  const { HELPLINES, findCountries, telOf, ELSEWHERE } = await import('../lib/helplines.mjs');
+  assert.ok(HELPLINES.length >= 25);
+  for (const h of HELPLINES) { assert.ok(h.emergency); assert.ok(h.lines.length); for (const l of h.lines) assert.match(l.number, /\d/); }
+  assert.equal(findCountries('ind')[0].country, 'India');
+  assert.equal(findCountries('Portugal')[0].lines[0].name, 'SOS Voz Amiga');
+  assert.equal(telOf('13 11 14'), 'tel:131114');
+  assert.equal(telOf('+254 722 178 177'), 'tel:+254722178177');
+  assert.equal(ELSEWHERE.url, 'https://findahelpline.com');
+  const lh = readFileSync(new URL('../app/lighthouse/page.jsx', import.meta.url), 'utf8');
+  assert.match(lh, /<HelplineFinder \/>/);
+  assert.match(lh, /email or WhatsApp/);
+  assert.match(lh, /screening call with/);
+  const about = readFileSync(new URL('../app/about/page.jsx', import.meta.url), 'utf8');
+  assert.match(about, /You are a flower going through the seasons/);
+  assert.match(about, /Love and connection over money/);
+  assert.match(about, /the Alchemist’s gold/);
+});
