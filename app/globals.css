@@ -387,3 +387,17 @@ fieldset { border: 0; }
 .post-author { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1.1rem; align-items: center; padding: 1.2rem; background: var(--parchment); border-radius: var(--radius-lg); }
 .post-author__avatar { width: 4.5rem; height: 4.5rem; border-radius: 50%; overflow: hidden; }
 .post-author__avatar svg, .post-author__avatar img { width: 100%; height: 100%; display: block; }
+/* "Find a crisis line in your country" (lib/helplines.mjs) */
+.helplines { background: #fff; color: var(--ink); border-radius: var(--radius-lg); padding: 0.2rem 1.2rem; border: 1px solid var(--border); }
+.helplines summary { cursor: pointer; font-weight: 700; padding: 0.9rem 0; color: var(--ink); }
+.helplines__body { display: grid; gap: 0.9rem; padding-bottom: 1.1rem; }
+.helplines__controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 0.6rem; }
+.helplines input, .helplines select { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid var(--border); border-radius: 10px; font: inherit; background: #fff; color: var(--ink); }
+.helplines__result h4 { margin: 0 0 0.3rem; font-size: 1.1rem; }
+.helplines__result ul { margin: 0.4rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; }
+.helplines a, .helplines p, .helplines li, .helplines strong, .helplines h4 { color: var(--ink) !important; }
+.helplines__note { font-size: 0.88rem; }
+.lh-people { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.lh-person { display: grid; gap: 0.5rem; }
+.lh-person .row { gap: 0.6rem; flex-wrap: wrap; }
+.belief__small { font-size: 0.92rem; font-style: italic; opacity: 0.85; }

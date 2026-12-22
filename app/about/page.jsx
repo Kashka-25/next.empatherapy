@@ -10,13 +10,16 @@ export const metadata = {
 };
 
 const beliefs = [
-  ['You are not broken', 'You don’t need to be fixed to deserve support.'],
+  // Cassidy, 22 Dec 2026: the first box "sweet as a poem", the bracket part written smaller.
+  ['You are not broken,', null, '(You are a flower going through the seasons)'],
   ['Emotions are messengers', 'Difficult experiences can offer awareness, understanding and growth.'],
   ['You are your own greatest healer', 'Practitioners support you in rediscovering your own agency and capabilities.'],
   ['There are many pathways', 'No single modality, practitioner or philosophy is right for everyone.'],
   ['Every experience deserves space', 'You should feel safe expressing yourself without judgement.'],
-  ['Pain can become meaningful', 'Challenges can become the raw material for understanding and transformation.'],
+  ['Pain can become meaningful', 'Challenges can become the raw material for understanding and transformation. It can be the Alchemist’s gold.'],
   ['Human connection matters', 'Sometimes what someone needs most is simply another person who cares.'],
+  // Cassidy, 22 Dec 2026: "love and connection over money - but please respect your alchemists for their energy is valuable."
+  ['Love and connection over money', 'Money should never stand between someone and care. And please respect your Alchemists: their energy is valuable.'],
 ];
 
 export default function AboutPage() {
@@ -48,7 +51,7 @@ export default function AboutPage() {
             <h2>What we believe</h2>
           </div>
           <div className="beliefs">
-            {beliefs.map(([t, p]) => <FadeIn key={t} className="belief"><h3>{t}</h3><p>{p}</p></FadeIn>)}
+            {beliefs.map(([t, p, small]) => <FadeIn key={t} className="belief"><h3>{t}</h3>{p ? <p>{p}</p> : null}{small ? <p className="belief__small">{small}</p> : null}</FadeIn>)}
           </div>
           <blockquote className="pull" style={{ margin: '3rem auto 0' }}>Every aspect of you is committed to showing up for you with all the power they have.</blockquote>
         </div>
