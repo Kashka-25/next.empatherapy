@@ -421,3 +421,10 @@ fieldset { border: 0; }
 .row-card { border: 1px solid var(--border); border-radius: var(--radius-md, 14px); padding: 1rem; display: grid; gap: 0.8rem; background: var(--surface); }
 .row-card .field { display: grid; gap: 0.3rem; }
 .chip-choice { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 0.4rem 0.9rem; font-size: 0.92rem; }
+
+/* Delete an Alchemist: a button that opens to a confirm tick */
+.admin-delete > summary { list-style: none; cursor: pointer; }
+.admin-delete > summary::-webkit-details-marker { display: none; }
+.admin-delete__open, .admin-delete__go { border-color: #9B3B22; color: #9B3B22; }
+.admin-delete__panel { margin-top: 0.6rem; padding: 0.8rem; gap: 0.6rem; max-width: 22rem; font-size: 0.9rem; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); }
+.admin-delete__go { justify-self: start; }

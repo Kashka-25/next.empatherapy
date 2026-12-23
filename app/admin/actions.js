@@ -27,6 +27,7 @@ import { getStore } from '@/lib/store/index.mjs';
 import { reviewApplication, removeApplication } from '@/lib/applications.mjs';
 import { validateFeature, loadFeatures, seedFeatures } from '@/lib/features.mjs';
 import { loadContent } from '@/lib/content-store.mjs';
+import { FOUNDER_ID, deleteAlchemist } from '@/lib/delete-alchemist.mjs';
 import { validateAlchemist, validateModality, modalityDeleteBlocker } from '@/lib/admin-content.mjs';
 
 const WINDOW = 15 * 60 * 1000;
@@ -274,6 +275,21 @@ export async function resetAlchemistAction(formData) {
   await audit(me, 'alchemist_removed', id, `Reset or deleted profile ${stored?.name ?? id}`);
   refreshAll();
   redirect('/admin/alchemists?reset=1');
+}
+
+/** Deletes an Alchemist for good: the profile, its photos, writing, referral and credit records, and its login. */
+export async function deleteAlchemistAction(formData) {
+  const me = await requireAdmin('content');
+  const store = needStore();
+  const id = text(formData, 'id');
+  const back = text(formData, 'from') === 'profile' ? `/admin/alchemists/${encodeURIComponent(id)}` : '/admin/alchemists';
+  if (formData.get('confirm') !== 'on') redirect(`${back}?e=confirm`);
+  if (id === FOUNDER_ID) redirect(`${back}?e=founder`);
+  const r = await deleteAlchemist(store, id, { blobs: getBlobStore() });
+  if (!r.ok) redirect('/admin/alchemists?e=missing');
+  await audit(me, 'alchemist_removed', id, `Deleted the profile ${r.name}${r.logins ? ` and its login` : ''}`);
+  refreshAll();
+  redirect(`/admin/alchemists?deleted=${encodeURIComponent(r.name)}`);
 }
 
 export async function saveModalityAction(_prev, formData) {
