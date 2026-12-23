@@ -45,9 +45,9 @@ export default function Navbar() {
               {l.label}
             </Link>
           ))}
-          {/* Cassidy, 23 Dec 2026: a way in for Alchemists from the main site. */}
-          <Link href="/admin/login" className="nav-link nav-link--quiet">Alchemist sign in</Link>
           <Button href="/alchemists" size="sm">Meet our Alchemists</Button>
+          {/* Cassidy, 23 Dec 2026: a way in for Alchemists from the main site, in the right-hand corner. */}
+          <Link href="/admin/login" className="nav-link nav-link--quiet">Alchemist sign in</Link>
         </div>
       </nav>
     </header>
