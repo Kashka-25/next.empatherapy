@@ -38,7 +38,7 @@ export default async function AdminLayout({ children }) {
               {can(me.role, 'content') ? <Link href="/admin/alchemists">Alchemists</Link> : null}
               {can(me.role, 'enquiries') ? <Link href="/admin/enquiries">Enquiries</Link> : null}
               {can(me.role, 'applications') ? <Link href="/admin/applications">Applications</Link> : null}
-              {can(me.role, 'accounts') ? <Link href="/admin/accounts">Accounts</Link> : null}
+              {can(me.role, 'accounts') ? <Link href="/admin/accounts">Admin</Link> : null}
               <details className="admin-more">
                 <summary>More</summary>
                 <div className="admin-more__menu">
