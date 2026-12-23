@@ -6,7 +6,7 @@ import CropPicker from './CropPicker.jsx';
 /**
  * Photos for one Alchemist: upload, describe, choose the profile picture, reorder, remove.
  * Used by the team (mode "team": uploads go live, and photos an Alchemist added can be approved) and by an Alchemist
- * for their own profile (mode "portal": uploads wait for review before anyone else sees them).
+ * for their own profile (mode "portal": since 22 Dec 2026 their uploads go live straight away, like the team's).
  * Server-rendered forms, so it works without any browser script. Framing a new photo before upload is an enhancement
  * (CropPicker); without script the file is sent as it is.
  */
@@ -20,9 +20,9 @@ export default function PhotoManager({ alchemist, enabled, error, saved, mode = 
     <section id="photos" className="admin-card stack" style={{ gap: '1.2rem' }} aria-labelledby="photos-h">
       <div>
         <h2 id="photos-h" style={{ fontSize: '1.4rem' }}>Photos</h2>
-        <p style={{ color: 'var(--muted)' }}>Up to {MAX_PHOTOS}. The first is the profile picture; together they make the &ldquo;Meet {first}&rdquo; carousel, so a mix of portrait and everyday moments helps people sense who {portal ? 'you are' : 'they are'}.{portal ? ' New photos are checked by the Empatherapy team before they appear on your public profile.' : ''}</p>
+        <p style={{ color: 'var(--muted)' }}>Up to {MAX_PHOTOS}. The first is the profile picture; together they make the &ldquo;Meet {first}&rdquo; carousel, so a mix of portrait and everyday moments helps people sense who {portal ? 'you are' : 'they are'}.</p>
       </div>
-      {saved ? <p className="admin-flash" role="status">{portal ? 'Saved. A new photo appears publicly once the team has looked at it.' : 'Photos saved. The public site updates within moments.'}</p> : null}
+      {saved ? <p className="admin-flash" role="status">{portal ? 'Saved. Your public profile updates within a minute.' : 'Photos saved. The public site updates within a minute.'}</p> : null}
       {error ? <p className="error" role="alert">{error}</p> : null}
 
       {!enabled ? (

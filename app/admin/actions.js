@@ -9,7 +9,7 @@ import { draftFromApplication } from '@/lib/application-to-profile.mjs';
 import { can } from '@/lib/accounts.mjs';
 import { recordAudit, describeSave, PHOTO_INTENT } from '@/lib/audit.mjs';
 import { updateEnquiry, setRatePercent, ENQUIRY_LABEL } from '@/lib/enquiries.mjs';
-import { propose, approve, reject } from '@/lib/proposals.mjs';
+import { propose, approve, reject, saveOwnChanges, FIELD_LABEL } from '@/lib/proposals.mjs';
 import { syncCredit, voidEntry, setCreditValue } from '@/lib/credits.mjs';
 import { setTick, MANUAL_ITEMS } from '@/lib/launch.mjs';
 import { setOffer, requestSpend, respondToSpend, voidSpend, removeProfileSpending } from '@/lib/credit-spend.mjs';
@@ -310,7 +310,7 @@ export async function resetModalityAction(formData) {
 }
 
 /* ---------- Alchemist photos ---------- */
-// The team manages any profile's photos. An Alchemist manages only their own, and what they upload waits for review.
+// The team manages any profile's photos. An Alchemist manages only their own; since 22 Dec 2026 their uploads go live too.
 const photoNav = (base) => ({
   done: (q) => redirect(`${base}?${q}#photos`),
   fail: (msg) => redirect(`${base}?photo_error=${encodeURIComponent(msg)}#photos`),
@@ -394,7 +394,7 @@ export async function photoAction(formData) {
 // The posted profile id is ignored: an Alchemist can only ever touch the profile their login belongs to.
 export async function portalUploadPhotoAction(formData) {
   const me = await requirePortal();
-  return uploadPhotoCore({ me, id: me.profile_id, formData, approved: false, nav: photoNav('/admin/portal/photos') });
+  return uploadPhotoCore({ me, id: me.profile_id, formData, approved: true, nav: photoNav('/admin/portal/photos') });
 }
 
 export async function portalPhotoAction(formData) {
@@ -543,7 +543,23 @@ async function ownProfile(store, me) {
   return { content, profile };
 }
 
-/** Used with useFormState. Never changes the public profile: it stores a proposal for the team to approve. */
+/** Used with useFormState. An Alchemist's own changes go live on saving (checked by every publishing rule). */
+export async function saveOwnProfileAction(_prev, formData) {
+  const me = await requirePortal();
+  const store = needStore();
+  const { content, profile } = await ownProfile(store, me);
+  const raw = formValues(formData);
+  const r = saveOwnChanges(profile, raw, { alchemists: content.alchemists, modalities: content.modalities });
+  if (!r.ok) return { errors: r.errors, values: raw, attempt: Date.now() };
+  if (r.same) redirect('/admin/portal/profile?same=1');
+  await store.put('alchemists', r.record);
+  const names = r.changed.map((k) => FIELD_LABEL[k] ?? k);
+  await audit(me, 'alchemist_saved', profile.id, `${me.name} updated their own profile${names.length ? `: ${names.slice(0, 8).join(', ')}${names.length > 8 ? ', and more' : ''}` : ''}`);
+  refreshAll();
+  redirect('/admin/portal/profile?saved=1');
+}
+
+/** Kept for changes sent before own edits went live. Never changes the public profile. */
 export async function proposeProfileChangesAction(_prev, formData) {
   const me = await requirePortal();
   const store = needStore();

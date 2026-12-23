@@ -194,7 +194,7 @@ a.card:hover, .card--lift:hover { transform: translateY(-4px); box-shadow: var(-
 .field label, .field legend { font-weight: 700; font-size: 0.95rem; color: var(--ink); }
 .field .hint { font-size: 0.88rem; color: var(--muted); }
 .field .error { font-size: 0.9rem; color: #9B3B22; font-weight: 600; }
-input[type="text"], input[type="email"], input[type="url"], input[type="number"], input[type="search"], textarea, select {
+input[type="text"], input[type="email"], input[type="url"], input[type="number"], input[type="search"], input[type="password"], textarea, select {
   width: 100%; font: inherit; font-size: 1rem; padding: 0.8rem 1rem; color: var(--ink); background: var(--surface);
   border: 1.5px solid var(--border); border-radius: 12px; transition: border-color .2s, box-shadow .2s;
 }
@@ -327,6 +327,13 @@ fieldset { border: 0; }
 .admin-bar__inner { max-width: 1180px; margin: 0 auto; padding: 0.8rem var(--gutter); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 1.5rem; }
 .admin-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.3rem; font-weight: 600; font-size: 0.95rem; }
 .admin-nav a:hover { color: var(--amber-text); }
+.admin-more { position: relative; }
+.admin-more > summary { cursor: pointer; list-style: none; }
+.admin-more > summary::-webkit-details-marker { display: none; }
+.admin-more > summary::after { content: ' ▾'; font-size: 0.8em; }
+.admin-more__menu { position: absolute; right: 0; top: calc(100% + 0.5rem); z-index: 20; display: grid; gap: 0.15rem; min-width: 14rem; padding: 0.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-lift); }
+.admin-more__menu a { padding: 0.45rem 0.7rem; border-radius: 0.6rem; font-weight: 600; }
+.admin-more__menu a:hover { background: var(--cream, rgba(0,0,0,0.04)); }
 .admin-wrap { max-width: 1180px; margin: 0 auto; padding: 2.2rem var(--gutter) 4rem; }
 .admin-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow-soft); display: grid; gap: 0.5rem; align-content: start; }
 .admin-card--narrow { max-width: 30rem; margin: 3rem auto; padding: 2rem; gap: 1.2rem; }
