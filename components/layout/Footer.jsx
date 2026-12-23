@@ -27,6 +27,7 @@ export default function Footer() {
               <li><Link href="/lighthouse">IntoTheLighthouse</Link></li>
               <li><Link href="/pause">Take a breath</Link></li>
               <li><Link href="/become-an-alchemist">Become an Alchemist</Link></li>
+              <li><Link href="/admin/login">Alchemist sign in</Link></li>
               <li><a href="mailto:hello@empatherapy.co">hello@empatherapy.co</a></li>
             </ul>
           </div>

@@ -436,3 +436,6 @@ fieldset { border: 0; }
 
 /* The handwritten quote above the homepage heading */
 .hero-quote { font-size: clamp(1.45rem, 2.6vw, 1.9rem); max-width: 30ch; margin-bottom: 1rem; text-wrap: balance; }
+
+/* Alchemist sign in: present in the header, quieter than the main links */
+.nav-links a.nav-link--quiet { font-weight: 500; color: var(--muted); font-size: 0.9rem; }
