@@ -8,6 +8,8 @@ import AlchemistEditor from '@/components/admin/AlchemistEditor';
 import PhotoManager from '@/components/admin/PhotoManager';
 import { getBlobStore } from '@/lib/images/blobs.mjs';
 import { describeChanges } from '@/lib/proposals.mjs';
+import { FOUNDER_ID } from '@/lib/delete-alchemist.mjs';
+import DeleteAlchemistForm from '@/components/admin/DeleteAlchemistForm';
 import { saveAlchemistAction, resetAlchemistAction, uploadPhotoAction, photoAction, approvePendingAction, rejectPendingAction } from '../../actions';
 
 export const metadata = { title: 'Edit Alchemist' };
@@ -38,6 +40,7 @@ export default async function EditAlchemistPage({ params, searchParams }) {
         {a && a.publication_status === 'published' ? <Link href={`/alchemists/${a.slug}`} target="_blank" className="btn btn--soft btn--sm">View public page</Link> : null}
       </div>
       {searchParams?.saved ? <p className="admin-flash" role="status">Saved. The public site updates within moments.</p> : null}
+      {searchParams?.e === 'confirm' ? <p className="error" role="alert">Tick the box to confirm, then press Delete for good.</p> : null}
       {searchParams?.pending_error ? <p className="error" role="alert">These changes cannot be approved yet: {searchParams.pending_error}</p> : null}
       {a?.pending ? (
         <section className="admin-card stack" aria-labelledby="pending-h">
@@ -91,7 +94,14 @@ export default async function EditAlchemistPage({ params, searchParams }) {
 
       {a ? <PhotoManager alchemist={a} enabled={Boolean(getBlobStore())} error={searchParams?.photo_error} saved={Boolean(searchParams?.photo_saved)} uploadAction={uploadPhotoAction} changeAction={photoAction} /> : null}
 
-      {a && (content.edited.alchemists.has(a.id)) ? (
+      {a && a.id !== FOUNDER_ID ? (
+        <section className="admin-card stack">
+          <h2 style={{ fontSize: '1.15rem' }}>Delete this profile</h2>
+          <DeleteAlchemistForm alchemist={a} from="profile" />
+        </section>
+      ) : null}
+
+      {a && seedBacked && content.edited.alchemists.has(a.id) ? (
         <form action={resetAlchemistAction} className="admin-card stack">
           <input type="hidden" name="id" value={a.id} />
           <h2 style={{ fontSize: '1.15rem' }}>{seedBacked ? 'Reset to the original' : 'Delete this profile'}</h2>
