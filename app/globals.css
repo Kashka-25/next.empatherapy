@@ -433,3 +433,6 @@ fieldset { border: 0; }
 .admin-loading { padding: 2rem 0; color: var(--muted); font-weight: 600; animation: admin-loading-fade 1.2s ease-in-out infinite alternate; }
 @keyframes admin-loading-fade { from { opacity: 0.45; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .admin-loading { animation: none; } }
+
+/* The handwritten quote above the homepage heading */
+.hero-quote { font-size: clamp(1.45rem, 2.6vw, 1.9rem); max-width: 30ch; margin-bottom: 1rem; text-wrap: balance; }

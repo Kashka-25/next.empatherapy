@@ -4,7 +4,7 @@ import { listAccounts, activeOwnerCount, ROLES, ROLE_LABEL, ROLE_HELP } from '@/
 import { loadContent } from '@/lib/content-store.mjs';
 import { createAccountAction, updateAccountAction } from '../actions';
 
-export const metadata = { title: 'Accounts' };
+export const metadata = { title: 'Admin' };
 
 export default async function AccountsPage({ searchParams }) {
   const me = await requireAdmin('accounts');
@@ -19,7 +19,7 @@ export default async function AccountsPage({ searchParams }) {
   return (
     <div className="stack" style={{ gap: '2rem' }}>
       <div className="stack">
-        <h1 style={{ fontSize: '2.2rem' }}>Accounts</h1>
+        <h1 style={{ fontSize: '2.2rem' }}>Admin</h1>
         <p className="lede">Everyone who helps run Empatherapy has their own sign-in and a role that limits what they can reach.</p>
       </div>
       {searchParams?.saved ? <p className="admin-flash" role="status">Saved.</p> : null}

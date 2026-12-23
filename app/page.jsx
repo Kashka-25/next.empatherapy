@@ -44,6 +44,8 @@ export default async function HomePage() {
       <section className="warm-hero" aria-labelledby="hero-title">
         <div className="container calm-hero__grid">
           <div className="calm-hero__copy">
+            {/* Cassidy, 23 Dec 2026: a little quote in the handwritten font on the opening page. */}
+            <p className="hand hero-quote">You, my love, are exactly where you need to be, exactly as you need to be.</p>
             <h1 id="hero-title">Discover new pathways to yourself.</h1>
             <p className="lede">Gentle, human support from practitioners who listen without judging. Not clinical, and never rushed. Online anywhere, and in person where our practitioners are.</p>
             <div className="row">
