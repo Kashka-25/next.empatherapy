@@ -49,7 +49,7 @@ export default async function HomePage() {
             <h1 id="hero-title">Discover new pathways to yourself.</h1>
             <p className="lede">Gentle, human support from practitioners who listen without judging. Not clinical, and never rushed. Online anywhere, and in person where our practitioners are.</p>
             <div className="row">
-              <Button href="/book" size="lg">Book a session</Button>
+              <Button href="/alchemists" size="lg">Meet our Alchemists</Button>
               <Button href="/lighthouse" variant="outline" size="lg">IntoTheLighthouse</Button>
             </div>
           </div>

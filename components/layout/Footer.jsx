@@ -14,7 +14,7 @@ export default function Footer() {
             <h4>Explore</h4>
             <ul>
               <li><Link href="/book">Book a session</Link></li>
-              <li><Link href="/alchemists">Practitioners</Link></li>
+              <li><Link href="/alchemists">Meet our Alchemists</Link></li>
               <li><Link href="/discover">Begin your discovery</Link></li>
               <li><Link href="/modalities">Explore Modalities</Link></li>
               <li><Link href="/knowledge">Knowledge feed</Link></li>
