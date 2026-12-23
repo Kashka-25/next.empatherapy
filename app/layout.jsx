@@ -1,5 +1,6 @@
 import './globals.css';
 import SiteChrome from '@/components/layout/SiteChrome';
+import UpdateWatcher from '@/components/layout/UpdateWatcher';
 import { indexingOn, siteUrl } from '@/lib/site.mjs';
 
 export const metadata = {
@@ -20,6 +21,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body>
         <SiteChrome>{children}</SiteChrome>
+        <UpdateWatcher />
       </body>
     </html>
   );

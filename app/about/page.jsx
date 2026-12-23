@@ -10,8 +10,8 @@ export const metadata = {
 };
 
 const beliefs = [
-  // Cassidy, 22 Dec 2026: the first box "sweet as a poem", the bracket part written smaller.
-  ['You are not broken,', null, '(You are a flower going through the seasons)'],
+  // Cassidy, 22 Dec 2026: the first box "sweet as a poem", the second line written smaller. 23 Dec 2026: no brackets.
+  ['You are not broken,', null, 'You are a flower going through the seasons'],
   ['Emotions are messengers', 'Difficult experiences can offer awareness, understanding and growth.'],
   ['You are your own greatest healer', 'Practitioners support you in rediscovering your own agency and capabilities.'],
   ['There are many pathways', 'No single modality, practitioner or philosophy is right for everyone.'],

@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Which build this is, baked into the browser code so open tabs can tell when a newer one is live. See lib/app-version.mjs.
+  env: { NEXT_PUBLIC_APP_VERSION: process.env.VERCEL_GIT_COMMIT_SHA || 'local' },
   // Photo uploads from the admin are up to 5 MB. Admin pages need a sign-in, so this is not open to the public.
   experimental: { serverActions: { bodySizeLimit: '6mb' } },
   // The old "guides/therapists" site became the Alchemists directory.

@@ -6,10 +6,10 @@ import Button from '@/components/ui/Button';
 import { TeaMark } from '@/components/art/Botanicals';
 
 // Kept short on purpose (Cassidy, 21 Dec 2026): the philosophy first, booking second.
+// The main button leads to the Alchemist directory (Cassidy, 23 Dec 2026: "Book a session should be meet our alchemists").
 const links = [
   { href: '/#why', label: 'Why Empatherapy' },
   { href: '/lighthouse', label: 'IntoTheLighthouse' },
-  { href: '/alchemists', label: 'Practitioners' },
   { href: '/about', label: 'About' },
 ];
 
@@ -45,7 +45,7 @@ export default function Navbar() {
               {l.label}
             </Link>
           ))}
-          <Button href="/book" size="sm">Book a session</Button>
+          <Button href="/alchemists" size="sm">Meet our Alchemists</Button>
         </div>
       </nav>
     </header>
