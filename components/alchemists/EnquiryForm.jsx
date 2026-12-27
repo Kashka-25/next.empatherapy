@@ -1,5 +1,6 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { CHOOSE_SESSION } from '@/components/alchemists/WaysToWork';
 import '@/styles/calm.css';
 import BreathMoment from '@/components/golden-pause/BreathMoment';
 import { validateEnquiry, enquiryMailto, enquiryText, MEET_OPTIONS } from '@/lib/enquiries.mjs';
@@ -30,6 +31,31 @@ export default function EnquiryForm({ alchemistId, firstName, fallbackEmail, for
   const [ref, setRef] = useState(null); // null | { state: 'checking' | 'yes' | 'no' | 'limited', percent, referrer }
   const [copied, setCopied] = useState(false);
   const direct = emailOnly && Boolean(fallbackEmail);
+  const headingRef = useRef(null);
+  const [focusHeading, setFocusHeading] = useState(false);
+
+  // A Way to Work Together on the same page was pressed: open the form with that way chosen, then bring it into view.
+  useEffect(() => {
+    const onChoose = (e) => {
+      const title = e.detail;
+      if (!sessions.some((s) => s.title === title)) return;
+      setDone(null);
+      setOpen(true);
+      setV((s) => ({ ...s, session: title }));
+      setFocusHeading(true);
+    };
+    window.addEventListener(CHOOSE_SESSION, onChoose);
+    return () => window.removeEventListener(CHOOSE_SESSION, onChoose);
+  }, [sessions]);
+  useEffect(() => {
+    if (!focusHeading || !open) return;
+    const h = headingRef.current;
+    if (h) {
+      h.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      h.focus({ preventScroll: true });
+    }
+    setFocusHeading(false);
+  }, [focusHeading, open]);
   const set = (k) => (e) => setV((s) => ({ ...s, [k]: e.target.value }));
   const hardTime = detectCrisis(v.message);
   const err = (k) => (errors[k] ? <span className="error" id={`enq-${k}-err`} role="alert">{errors[k]}</span> : null);
@@ -141,7 +167,7 @@ export default function EnquiryForm({ alchemistId, firstName, fallbackEmail, for
 
   return (
     <form onSubmit={submit} noValidate className="stack" style={{ gap: '1rem' }} aria-label={`Message ${firstName}`}>
-      <h3 style={{ fontSize: '1.2rem' }}>{heading ?? `Book a session with ${firstName}`}</h3>
+      <h3 ref={headingRef} tabIndex={-1} className="enquiry-heading" style={{ fontSize: '1.2rem' }}>{v.session ? `${v.session} with ${firstName}` : heading ?? `Book a session with ${firstName}`}</h3>
       {problem ? <p className="error" role="alert">{problem}</p> : null}
       {sessions.length ? (
         <fieldset className="field">
