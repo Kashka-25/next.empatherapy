@@ -8,10 +8,10 @@ import { SUPPORT_MESSAGE } from '@/lib/matching/vocabulary.mjs';
 const blank = { website_url: '', name: '', text: '', shown_as: 'first', past_client: false, consent: false };
 
 /**
- * A past client writes a review through the Alchemist's private link. The name is for the Alchemist only; the
+ * Someone who has worked with an Alchemist writes a review. The name is for the Alchemist only; the
  * reviewer chooses what shows. It is sent only after both boxes are ticked, and waits to be read before it shows.
  */
-export default function ReviewForm({ alchemistId, firstName, token, profileHref }) {
+export default function ReviewForm({ alchemistId, firstName, profileHref }) {
   const [v, setV] = useState(blank);
   const [errors, setErrors] = useState({});
   const [busy, setBusy] = useState(false);
@@ -30,11 +30,11 @@ export default function ReviewForm({ alchemistId, firstName, token, profileHref 
     if (!r.valid) { document.getElementById(`rev-${Object.keys(r.errors)[0]}`)?.focus(); return; }
     setBusy(true);
     try {
-      const res = await fetch('/api/reviews', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...r.data, past_client: true, consent: true, alchemist_id: alchemistId, k: token, website_url: v.website_url }) });
+      const res = await fetch('/api/reviews', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...r.data, past_client: true, consent: true, alchemist_id: alchemistId, website_url: v.website_url }) });
       if (res.status === 201) { const body = await res.json().catch(() => ({})); setDone({ support: Boolean(body.support) || hardTime }); }
       else if (res.status === 400) { const body = await res.json().catch(() => ({})); setErrors(body.errors || {}); setProblem('Some answers need another look.'); }
       else if (res.status === 429) setProblem('A few reviews have been sent from here already. Please try again later.');
-      else if (res.status === 404) setProblem(`This review link is no longer open. Please ask ${firstName} for a fresh one.`);
+      else if (res.status === 404) setProblem(`${firstName}'s profile is not taking reviews right now.`);
       else if (res.status === 503) setProblem('Reviews are not open on the site yet, so nothing was sent.');
       else setProblem('Something went wrong on our side. Please try again in a moment.');
     } catch {

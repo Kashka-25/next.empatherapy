@@ -20,7 +20,7 @@ import { loadPublicPosts } from '@/lib/posts-store.mjs';
 import { postsBy } from '@/lib/posts.mjs';
 import PostCard from '@/components/knowledge/PostCard';
 import { CRISIS_SHORT } from '@/lib/crisis.mjs';
-import { publicReviews, getReviewSettings } from '@/lib/reviews.mjs';
+import { publicReviews, canBeReviewed } from '@/lib/reviews.mjs';
 
 export const revalidate = 60;
 
@@ -53,7 +53,7 @@ export default async function AlchemistPage({ params }) {
   const writing = postsBy(await loadPublicPosts(), a.id).slice(0, 3);
   const first = a.name.split(' ')[0];
   const store = getStore();
-  const reviewsOn = !a.demo && store ? (await getReviewSettings(store, a.id)).on : false;
+  const reviewsOn = !a.demo;
   const reviews = reviewsOn ? await publicReviews(store, a.id) : [];
   const canEnquire = !a.demo && (Boolean(a.enquiry_email) || (store ? await hasPortal(store, a.id) : false));
 
@@ -240,10 +240,11 @@ export default async function AlchemistPage({ params }) {
                 </div>
               ) : (
                 <div className="empty" style={{ justifyItems: 'start', textAlign: 'left' }}>
-                  <p>No reviews yet.</p>
+                  <p>No reviews yet. If you have worked with {first}, you could be the first.</p>
                 </div>
               )}
-              <p className="review-policy">Reviews come from people {first} has worked with, invited through a private link. Each one is read before it shows, and is held back only if it does not seem genuine, shares someone&rsquo;s private details, is unkind, or claims health results. Nobody edits the words, and reviews are shown whether they are glowing or not. They describe one person&rsquo;s experience, not a promise of results.</p>
+              {store && canBeReviewed(a) ? <Link href={`/alchemists/${a.slug}/review`} className="btn btn--soft" style={{ justifySelf: 'start', marginBottom: '0.8rem' }}>Write a review for {first}</Link> : null}
+              <p className="review-policy">Reviews come from people who say they have worked with {first}. Each one is read before it shows, and is held back only if it does not seem genuine, shares someone&rsquo;s private details, is unkind, or claims health results. Nobody edits the words, and reviews are shown whether they are glowing or not. They describe one person&rsquo;s experience, not a promise of results.</p>
             </section>
           ) : null}
         </div>

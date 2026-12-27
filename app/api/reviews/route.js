@@ -14,8 +14,8 @@ const MAX_BYTES = 6_000;
 const json = (body, status, headers) => NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
 
 /**
- * Receives a review written through an Alchemist's private review link.
- * Checks: storage on, same origin, rate limit, size, spam trap, the link's key, validation and both ticks.
+ * Receives a review for an Alchemist. Anyone can write one for any real, public profile.
+ * Checks: storage on, same origin, rate limit, size, spam trap, validation and both ticks.
  * The review waits until it is read: nothing shows on the profile from here. Never echoes the review back.
  */
 export async function POST(request) {

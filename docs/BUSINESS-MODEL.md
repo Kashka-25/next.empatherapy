@@ -70,7 +70,7 @@ The simplest way for all three to win is for the credit to be paid for out of an
 - **Privacy professional:** whether Empatherapy counts as a health service provider under the Privacy Act, since enquiries can contain health details.
 
 ## A flag on reviews
-The profile page says moderated reviews will appear after launch. Under AHPRA's advertising rules, testimonials about clinical matters are not allowed in advertising a regulated health service, and a platform that runs reviews is responsible for them. **Do not build reviews until this has been checked for registered practitioners.** (27 Dec 2026: reviews built at Cassidy's ask, off per Alchemist until switched on, so registered practitioners can leave them off. The launch checklist's AHPRA item still stands.)
+The profile page says moderated reviews will appear after launch. Under AHPRA's advertising rules, testimonials about clinical matters are not allowed in advertising a regulated health service, and a platform that runs reviews is responsible for them. **Do not build reviews until this has been checked for registered practitioners.** (27 Dec 2026: reviews built at Cassidy's ask, open on every profile. Check this before a registered practitioner joins. The launch checklist's AHPRA item still stands.)
 
 ## What is built to support the decision
 - Enquiries from Seekers, with the founder notified and the Alchemist emailed (see `docs/ADMIN.md`).

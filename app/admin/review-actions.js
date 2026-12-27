@@ -6,7 +6,7 @@ import { can } from '@/lib/accounts.mjs';
 import { recordAudit } from '@/lib/audit.mjs';
 import { getStore } from '@/lib/store/index.mjs';
 import { loadContent } from '@/lib/content-store.mjs';
-import { setReviewsOn, renewReviewLink, moderateReview, REVIEWS, HIDE_REASONS } from '@/lib/reviews.mjs';
+import { moderateReview, REVIEWS, HIDE_REASONS } from '@/lib/reviews.mjs';
 
 /**
  * Reviews in the admin. The same actions serve the team (/admin/reviews, editors and owners) and an Alchemist's own
@@ -32,38 +32,10 @@ async function audit(me, action, target, summary) {
   catch (e) { console.error('Activity log could not be written:', e.message); }
 }
 
-async function profileName(store, id) {
-  return (await loadContent(store)).alchemists.find((a) => a.id === id)?.name ?? null;
-}
-
 function done(back, q, slug) {
   revalidatePath('/admin', 'layout');
   if (slug) revalidatePath(`/alchemists/${slug}`);
   redirect(`${back}?${q}`);
-}
-
-export async function setReviewsOnAction(formData) {
-  const store = needStore();
-  const id = text(formData, 'alchemist_id');
-  const { me, back } = await who(id);
-  const { alchemists } = await loadContent(store);
-  const a = alchemists.find((x) => x.id === id);
-  if (!a) redirect(`${back}?error=${encodeURIComponent('That profile no longer exists.')}`);
-  const on = text(formData, 'on') === 'yes';
-  await setReviewsOn(store, id, on);
-  await audit(me, 'review_settings_changed', id, `Turned reviews ${on ? 'on' : 'off'} for ${a.name}`);
-  done(back, 'saved=1', a.slug);
-}
-
-export async function renewReviewLinkAction(formData) {
-  const store = needStore();
-  const id = text(formData, 'alchemist_id');
-  const { me, back } = await who(id);
-  const name = await profileName(store, id);
-  if (!name) redirect(`${back}?error=${encodeURIComponent('That profile no longer exists.')}`);
-  await renewReviewLink(store, id);
-  await audit(me, 'review_settings_changed', id, `Made a new review link for ${name} (the old one stopped working)`);
-  done(back, 'renewed=1');
 }
 
 export async function moderateReviewAction(formData) {
