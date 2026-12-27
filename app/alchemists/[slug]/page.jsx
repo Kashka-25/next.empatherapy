@@ -6,6 +6,7 @@ import PhotoCarousel from '@/components/alchemists/PhotoCarousel';
 import EnquiryForm from '@/components/alchemists/EnquiryForm';
 import { DEFAULT_SLIDING_NOTE } from '@/lib/pricing-rows.mjs';
 import ContactLinks from '@/components/alchemists/ContactLinks';
+import WaysToWork from '@/components/alchemists/WaysToWork';
 import ShortlistButton from '@/components/alchemists/ShortlistButton';
 import { publicPhotos } from '@/lib/photos.mjs';
 import Eyebrow from '@/components/ui/Eyebrow';
@@ -203,14 +204,8 @@ export default async function AlchemistPage({ params }) {
           <section className="profile-section" aria-labelledby="price-h">
             <Eyebrow>Sessions and pricing</Eyebrow>
             <h2 id="price-h">Ways to work together</h2>
-            <div className="price-list">
-              {a.pricing.sessions.map((s) => (
-                <div className="price-row" key={s.title}>
-                  <div><strong>{s.title}</strong><small>{s.duration} · {s.description}</small></div>
-                  <span className="price">{s.price}</span>
-                </div>
-              ))}
-            </div>
+            {canEnquire && a.pricing.sessions.length ? <p style={{ marginTop: '-0.4rem' }}>Choose a way below and the booking form opens with it filled in.</p> : null}
+            <WaysToWork sessions={a.pricing.sessions} linked={canEnquire} />
             {a.pricing.sliding_scale ? (
               <div className="demo-note" style={{ marginTop: '1rem' }}>
                 <p><strong>Sliding scale.</strong> {a.pricing.sliding_note || DEFAULT_SLIDING_NOTE} If cost is in the way, say so when you reach out. {first} will work out a fair price with you, and nobody has to explain why.</p>
@@ -236,7 +231,7 @@ export default async function AlchemistPage({ params }) {
         </div>
 
         <aside className="profile-aside" aria-label="Details and enquiries">
-          <div className="aside-card">
+          <div className="aside-card" id="reach-out">
             <dl>
               <div><dt>Where</dt><dd>{here ? `Now in ${here.place}` : a.location.label}</dd><p style={{ fontSize: '0.9rem', color: 'var(--muted)', fontWeight: 400 }}>{here ? (travel.length > 1 ? `Then ${travel.filter((s) => !s.now).map((s) => s.place).join(', then ')}. ` : '') : ''}{a.location.note}</p></div>
               <div><dt>Format</dt><dd>{a.delivery_formats.map((f) => (f === 'online' ? 'Online' : 'In person')).join(' and ')}</dd></div>
