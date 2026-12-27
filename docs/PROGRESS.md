@@ -46,6 +46,7 @@ Tagline: **Discover new pathways to yourself.** Feeling: a cup of lemon and hone
 | 7r. Delete an Alchemist (23 Dec 2026) | Done: each Alchemist in the admin list and on their edit page has a Delete button that opens to a confirm tick. It removes the profile for good with its photos, writing, referral and credit records and any login for it; enquiries are kept. Built-in profiles (the fictional examples) leave a small marker in storage so they never come back. The founder profile cannot be deleted. |
 | 7s. Faster page changes (23 Dec 2026) | Done: the site's server runs in Singapore (vercel.json regions sin1), next to the Supabase database and closer to Goa, instead of Vercel's default in the United States, so each admin page no longer waits on several trips across the Pacific. Admin pages show "Loading…" straight away while they load. |
 | 7t. Open tabs pick up updates (23 Dec 2026) | Done: new visits always load the latest build (no service worker, pages revalidate). For a tab left open on a laptop or phone, a small watcher asks /api/version every ten minutes and when the tab comes back into view; once a newer build is live it reloads at the next change of page, or on return to the tab, never while someone has typed into a form. |
+| 7u. Reviews (27 Dec 2026) | Done: every real Alchemist's profile shows its reviews and a "Write a review" button, open to anyone (Cassidy: "the ability to leave a review for an alchemist should be universal and to see their reviews should be universal too"). Each Alchemist also has a review link to send past clients, with a ready message, Copy and Open in WhatsApp (`/admin/portal/reviews`, the team at `/admin/reviews`). The form (`/alchemists/[slug]/review`) asks for the words, a private name and how the name shows (first name, initials or none), with two ticks (past client, agree to show). Each review waits until someone chooses Show; hiding needs a listed reason; words are never edited; health-result and hard-time words are flagged. Words only, no stars. Spam: rate limit, spam trap, at most 50 waiting per Alchemist. Hidden reviews deleted after 90 days. Stored in the existing records table (collection `reviews`): no database change. AHPRA: check before a registered practitioner joins. `lib/reviews.mjs`, `lib/review-rules.mjs`. |
 | 6d. Alchemist photos | Done: up to 10 photos per profile (5 until 22 Dec 2026) with a "Meet them" carousel, profile picture, alt text and consent tick, metadata stripped, private storage |
 
 ## What works today
@@ -92,7 +93,7 @@ All of it lives in `data/*.mjs`. Replace it with real, verified content before a
 ## Not built yet (and why)
 - **A live database.** The Supabase driver and schema exist and are tested against a fake of the Supabase API, but no Supabase project has been created or connected yet (that needs Cassidy). See `docs/ADMIN.md`, "Going live".
 - Re-cropping an uploaded photo itself (the focal point, below, only chooses which part of it shows in the portrait frame).
-- **Enquiries, bookings, reviews, favourites, Seeker accounts.**
+- **Enquiries, bookings, favourites, Seeker accounts.**
 - **Images.** No photographs yet.
 
 ## How to run and test

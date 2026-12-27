@@ -58,6 +58,13 @@ export default function PrivacyPage() {
               <p><strong>If you are struggling.</strong> Empatherapy is not crisis care. In an emergency, call your local emergency number: 000 in Australia, 112 in the European Union, 999 in the UK, 911 in the United States and Canada. In Australia you can also call Lifeline on 13 11 14. Elsewhere, <a href="https://findahelpline.com" rel="noopener noreferrer">findahelpline.com</a> lists free helplines by country.</p>
             </div>
 
+            <div className="stack" id="reviews">
+              <h2>If you write a review</h2>
+              <p><strong>What we collect.</strong> Your review, your name, how you chose to be named on the site (first name, initials or no name), and the time you agreed. No email address, and nothing about your device or where you are.</p>
+              <p><strong>Who sees it.</strong> Your name is seen only by the Alchemist you reviewed and Empatherapy&rsquo;s small team, so they know the review is from someone they worked with. It is never shown on the site. Once the review has been read and shown, visitors see your words and the name you chose.</p>
+              <p><strong>How long we keep it.</strong> A review that shows stays until you ask us to take it down, or the Alchemist leaves Empatherapy. A review that is not shown is deleted {RETENTION_DAYS.hidden_reviews} days after it was set aside. To have yours changed or taken down, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+            </div>
+
             <div className="stack">
               <h2>If you write for the knowledge feed</h2>
               <p>Writing for the feed is entirely your choice. A post is published with your name and profile, and the team reads it first. Posts are shared under a Creative Commons Attribution licence, so anyone may copy and adapt them with credit to you. You can ask us to take a post down at any time. Copies others have already made under the licence are theirs to keep.</p>
@@ -70,7 +77,7 @@ export default function PrivacyPage() {
 
             <div className="stack">
               <h2>Why we may use your information</h2>
-              <p>For three reasons only. Because you asked us to do something, such as sending an enquiry or applying. Because you agreed, such as saving a shortlist or letting us publish your photos or writing. And to keep the site safe and working, such as spam protection. Where we rely on your agreement, you can take it back at any time.</p>
+              <p>For three reasons only. Because you asked us to do something, such as sending an enquiry or applying. Because you agreed, such as saving a shortlist, sharing a review or letting us publish your photos or writing. And to keep the site safe and working, such as spam protection. Where we rely on your agreement, you can take it back at any time.</p>
             </div>
 
             <div className="stack" id="where-it-goes">

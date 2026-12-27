@@ -20,6 +20,7 @@ import { loadPublicPosts } from '@/lib/posts-store.mjs';
 import { postsBy } from '@/lib/posts.mjs';
 import PostCard from '@/components/knowledge/PostCard';
 import { CRISIS_SHORT } from '@/lib/crisis.mjs';
+import { publicReviews, canBeReviewed } from '@/lib/reviews.mjs';
 
 export const revalidate = 60;
 
@@ -52,6 +53,8 @@ export default async function AlchemistPage({ params }) {
   const writing = postsBy(await loadPublicPosts(), a.id).slice(0, 3);
   const first = a.name.split(' ')[0];
   const store = getStore();
+  const reviewsOn = !a.demo;
+  const reviews = reviewsOn ? await publicReviews(store, a.id) : [];
   const canEnquire = !a.demo && (Boolean(a.enquiry_email) || (store ? await hasPortal(store, a.id) : false));
 
   return (
@@ -222,12 +225,28 @@ export default async function AlchemistPage({ params }) {
             </div>
           </section>
 
-          <section className="profile-section" aria-labelledby="rev-h">
-            <h2 id="rev-h">Reviews</h2>
-            <div className="empty" style={{ justifyItems: 'start', textAlign: 'left' }}>
-              <p>No reviews yet. Reviews from people who have worked with an Alchemist will appear here, and they will be moderated.</p>
-            </div>
-          </section>
+          {reviewsOn ? (
+            <section className="profile-section" aria-labelledby="rev-h">
+              <Eyebrow>In their words</Eyebrow>
+              <h2 id="rev-h">Reviews</h2>
+              {reviews.length ? (
+                <div className="review-list">
+                  {reviews.map((r) => (
+                    <figure className="review" key={r.id}>
+                      <blockquote>{r.text}</blockquote>
+                      <figcaption>{r.display} · <time dateTime={r.at}>{new Date(r.at).toLocaleDateString('en-AU', { month: 'long', year: 'numeric' })}</time></figcaption>
+                    </figure>
+                  ))}
+                </div>
+              ) : (
+                <div className="empty" style={{ justifyItems: 'start', textAlign: 'left' }}>
+                  <p>No reviews yet. If you have worked with {first}, you could be the first.</p>
+                </div>
+              )}
+              {store && canBeReviewed(a) ? <Link href={`/alchemists/${a.slug}/review`} className="btn btn--soft" style={{ justifySelf: 'start', marginBottom: '0.8rem' }}>Write a review for {first}</Link> : null}
+              <p className="review-policy">Reviews come from people who say they have worked with {first}. Each one is read before it shows, and is held back only if it does not seem genuine, shares someone&rsquo;s private details, is unkind, or claims health results. Nobody edits the words, and reviews are shown whether they are glowing or not. They describe one person&rsquo;s experience, not a promise of results.</p>
+            </section>
+          ) : null}
         </div>
 
         <aside className="profile-aside" aria-label="Details and enquiries">

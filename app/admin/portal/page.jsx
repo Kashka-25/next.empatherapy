@@ -6,6 +6,7 @@ import { listEnquiries } from '@/lib/enquiries.mjs';
 import { MAX_PHOTOS } from '@/lib/photos.mjs';
 import { loadPosts } from '@/lib/posts-store.mjs';
 import { ELIGIBLE_STATUSES } from '@/lib/matching/index.mjs';
+import { listReviews } from '@/lib/reviews.mjs';
 
 export const metadata = { title: 'Your space' };
 
@@ -19,6 +20,8 @@ export default async function PortalHome({ searchParams }) {
   const myPosts = (await loadPosts(store)).filter((p) => p.profile_id === me.profile_id);
   const live = myPosts.filter((p) => p.status === 'published').length;
   const inReview = myPosts.filter((p) => p.status === 'submitted').length;
+  const myReviews = await listReviews(store, { alchemistId: me.profile_id });
+  const reviewsWaiting = myReviews.filter((r) => r.status === 'waiting').length;
 
   return (
     <div className="stack" style={{ gap: '2rem' }}>
@@ -33,6 +36,7 @@ export default async function PortalHome({ searchParams }) {
         <Link href="/admin/portal/profile" className="admin-card admin-card--link"><span className="eyebrow">Your profile</span><strong className="admin-stat">Edit</strong><span>{isPublic ? 'live on the site: story, sessions, prices, travel' : 'not public yet: the team publishes it'}</span></Link>
         <Link href="/admin/portal/photos" className="admin-card admin-card--link"><span className="eyebrow">Photos</span><strong className="admin-stat">{profile.photos?.length ?? 0} of {MAX_PHOTOS}</strong><span>your profile picture and carousel</span></Link>
         <Link href="/admin/portal/enquiries" className="admin-card admin-card--link"><span className="eyebrow">Enquiries</span><strong className="admin-stat">{store ? fresh : '–'}</strong><span>{store ? `new, ${enquiries.length} in total` : 'storage is off'}</span></Link>
+        <Link href="/admin/portal/reviews" className="admin-card admin-card--link"><span className="eyebrow">Reviews</span><strong className="admin-stat">{store ? reviewsWaiting : '–'}</strong><span>{store ? `waiting to be read: invite past clients` : 'storage is off'}</span></Link>
       </div>
 
       <p style={{ color: 'var(--muted)' }}>

@@ -9,6 +9,7 @@ import { can, ROLE_LABEL } from '@/lib/accounts.mjs';
 import { waitingPhotos } from '@/lib/photos.mjs';
 import { loadPosts } from '@/lib/posts-store.mjs';
 import { listAudit } from '@/lib/audit.mjs';
+import { listReviews } from '@/lib/reviews.mjs';
 
 export default async function AdminHome({ searchParams }) {
   const me = await requireAdmin();
@@ -25,6 +26,8 @@ export default async function AdminHome({ searchParams }) {
   const enquiries = store && seeEnquiries ? await listEnquiries(store) : [];
   const newEnquiries = enquiries.filter((e) => e.status === 'new').length;
   const waiting = apps.filter((a) => a.status === 'new').length;
+  const reviews = store && seeContent ? await listReviews(store) : [];
+  const reviewsWaiting = reviews.filter((r) => r.status === 'waiting').length;
   const real = alchemists.filter((a) => !a.demo);
   const founder = real.find((a) => a.verification_status === 'founder');
   // What Alchemists changed themselves lately (their saves go live straight away), so the team can glance at it.
@@ -58,6 +61,11 @@ export default async function AdminHome({ searchParams }) {
           <span className="eyebrow">Applications</span>
           <strong className="admin-stat">{store ? waiting : '–'}</strong>
           <span>{store ? `waiting for a first look, ${apps.length} in total` : 'storage is off'}</span>
+        </Link> : null}
+        {seeContent ? <Link href="/admin/reviews" className="admin-card admin-card--link">
+          <span className="eyebrow">Reviews</span>
+          <strong className="admin-stat">{store ? reviewsWaiting : '–'}</strong>
+          <span>{store ? `waiting to be read, ${reviews.filter((r) => r.status === 'shown').length} showing` : 'storage is off'}: invite past clients</span>
         </Link> : null}
         {seeContent && (profileChanges || photoReviews || postReviews) ? <Link href={postReviews && !profileChanges && !photoReviews ? '/admin/posts' : '/admin/alchemists'} className="admin-card admin-card--link">
           <span className="eyebrow">Waiting for you</span>
