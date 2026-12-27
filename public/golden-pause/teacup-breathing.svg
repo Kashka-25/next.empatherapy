@@ -12,6 +12,11 @@
     <linearGradient id="dripFill" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#F2B23C"/><stop offset="1" stop-color="#E8941F"/>
     </linearGradient>
+    <!-- the steam thins out as it rises, so the breath never ends on a hard edge at the top -->
+    <linearGradient id="steamFadeGrad" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="90">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <mask id="steamFade" maskUnits="userSpaceOnUse" x="290" y="30" width="930" height="890"><rect x="290" y="30" width="930" height="890" fill="url(#steamFadeGrad)"/></mask>
     <clipPath id="teaClip"><ellipse cx="740" cy="447" rx="246" ry="57"/></clipPath>
   </defs>
 
@@ -31,17 +36,19 @@
     @keyframes tea-breathe { 0%, 100% { transform: translateY(0) scale(1, 1); } 35%, 48% { transform: translateY(-4px) scale(1.014, 1.09); } }
     @keyframes lemon-breathe { 0%, 100% { transform: translateY(0); } 35%, 48% { transform: translateY(-4px); } }
     @keyframes swirl-breathe { 0%, 100% { opacity: .75; } 35%, 48% { opacity: 1; } }
-    @keyframes steam-breathe { 0%, 100% { transform: translateY(0) scaleY(1); opacity: .7; } 35%, 48% { transform: translateY(-18px) scaleY(1.06); opacity: 1; } }
+    @keyframes steam-breathe { 0%, 100% { transform: translateY(0) scaleY(1); opacity: .7; } 35%, 48% { transform: translateY(-12px) scaleY(1.05); opacity: 1; } }
     @keyframes wisp-a { 0%, 100% { transform: translateX(0) rotate(0); } 35%, 48% { transform: translateX(-5px) rotate(-1.6deg); } }
     @keyframes wisp-b { 0%, 100% { transform: translateX(0) rotate(0); } 35%, 48% { transform: translateX(-3px) rotate(1.4deg); } }
     @keyframes wisp-c { 0%, 100% { transform: translateX(0) rotate(0); } 35%, 48% { transform: translateX(5px) rotate(1.8deg); } }
     @media (prefers-reduced-motion: reduce) { #tea, #lemon, #steam, #steam path, #tea .swirl { animation: none; } }
   </style>
 
+  <g mask="url(#steamFade)">
   <g id="steam" fill="#5FA8A3" stroke="#5FA8A3" stroke-width="2" stroke-linejoin="round">
     <path class="w1" d="M754 374 C 682 300, 692 250, 738 196 C 782 146, 792 102, 733 47 L 739 43 C 808 100, 800 154, 753 205 C 710 254, 700 300, 771 370 C 768 378, 758 378, 754 374 Z"/>
     <path class="w2" d="M655 275 C 610 230, 620 176, 698 139 L 703 146 C 638 184, 628 230, 668 268 C 666 276, 659 278, 655 275 Z"/>
     <path class="w3" d="M772 324 C 752 278, 794 246, 833 220 C 863 197, 861 176, 846 161 L 853 155 C 877 174, 878 205, 843 231 C 806 257, 770 282, 787 321 C 784 329, 776 329, 772 324 Z"/>
+  </g>
   </g>
 
   <g id="back">
