@@ -1,5 +1,6 @@
 import ApplicationForm from '@/components/apply/ApplicationForm';
 import Eyebrow from '@/components/ui/Eyebrow';
+import { storeEnabled } from '@/lib/store/index.mjs';
 
 export const metadata = {
   title: 'Become an Alchemist',
@@ -29,7 +30,8 @@ export default function BecomeAnAlchemistPage() {
                 <li>We may ask about your training, insurance or registration where it matters for what you offer.</li>
                 <li>You approve your profile before it goes live.</li>
               </ul>
-              <p style={{ fontSize: '0.9rem', color: 'var(--muted)' }}>Applications are not open yet. The form shows how it will work, and nothing you enter is sent or saved.</p>
+              {/* Only while there is nowhere to keep applications. With storage on, the form really sends. */}
+              {storeEnabled() ? null : <p style={{ fontSize: '0.9rem', color: 'var(--muted)' }}>Applications are not open yet. The form shows how it will work, and nothing you enter is sent or saved.</p>}
             </div>
           </aside>
         </div>

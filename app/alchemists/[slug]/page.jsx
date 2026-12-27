@@ -230,7 +230,7 @@ export default async function AlchemistPage({ params }) {
           <section className="profile-section" aria-labelledby="rev-h">
             <h2 id="rev-h">Reviews</h2>
             <div className="empty" style={{ justifyItems: 'start', textAlign: 'left' }}>
-              <p>No reviews yet. Reviews from people who have worked with an Alchemist will appear here once Empatherapy opens, and they will be moderated.</p>
+              <p>No reviews yet. Reviews from people who have worked with an Alchemist will appear here, and they will be moderated.</p>
             </div>
           </section>
         </div>
