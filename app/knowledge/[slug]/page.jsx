@@ -60,7 +60,7 @@ export default async function PostPage({ params }) {
           ) : null}
 
           <aside className="post-author" aria-label="About the author">
-            <div className="post-author__avatar"><AlchemistPortrait alchemist={a} label={false} /></div>
+            <div className="post-author__avatar"><AlchemistPortrait alchemist={a} label={false} sizes="72px" /></div>
             <div className="stack" style={{ gap: '0.3rem' }}>
               <span className="eyebrow">Written by</span>
               <strong><Link href={`/alchemists/${a.slug}`} className="link-arrow">{a.name}</Link></strong>

@@ -1,6 +1,7 @@
 'use client';
 import { useRef, useState } from 'react';
-import { photoSrc, focusStyle } from '@/lib/photos.mjs';
+import Image from 'next/image';
+import { photoSrc, focusStyle, carouselSizes, PHOTO_QUALITY } from '@/lib/photos.mjs';
 
 /**
  * "Meet them": their photos in a swipeable row. Works by scrolling and by the buttons, with no autoplay.
@@ -31,7 +32,8 @@ export default function PhotoCarousel({ name, photos }) {
         {photos.map((p, i) => (
           <li key={p.id} className="carousel__slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${photos.length}`}>
             <figure>
-              <img src={photoSrc(p)} alt={p.alt} width={p.w} height={p.h} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" style={focusStyle(p)} />
+              {/* Phone-sized copies from the image optimiser, and each loads only as it nears the screen. */}
+              <Image src={photoSrc(p)} alt={p.alt} width={p.w} height={p.h} sizes={carouselSizes(p)} quality={PHOTO_QUALITY} style={focusStyle(p)} />
               {p.caption ? <figcaption>{p.caption}</figcaption> : null}
             </figure>
           </li>
