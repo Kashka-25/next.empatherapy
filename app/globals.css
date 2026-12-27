@@ -446,3 +446,10 @@ fieldset { border: 0; }
 
 /* Alchemist sign in: present in the header, quieter than the main links */
 .nav-links a.nav-link--quiet { font-weight: 500; color: var(--muted); font-size: 0.9rem; }
+
+/* Reviews on a profile: words only, no stars. */
+.review-list { display: grid; gap: 1rem; margin-bottom: 1rem; }
+.review { margin: 0; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--honey); border-radius: var(--radius); padding: 1.1rem 1.3rem; display: grid; gap: 0.6rem; }
+.review blockquote { margin: 0; white-space: pre-line; font-size: 1.05rem; line-height: 1.6; }
+.review figcaption { color: var(--muted); font-size: 0.92rem; }
+.review-policy { color: var(--muted); font-size: 0.88rem; max-width: 42rem; }

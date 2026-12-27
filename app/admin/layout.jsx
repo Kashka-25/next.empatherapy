@@ -21,6 +21,7 @@ export default async function AdminLayout({ children }) {
                 <Link href="/admin/portal/profile">Your profile</Link>
                 <Link href="/admin/portal/photos">Photos</Link>
                 <Link href="/admin/portal/enquiries">Enquiries</Link>
+                <Link href="/admin/portal/reviews">Reviews</Link>
                 <details className="admin-more">
                   <summary>More</summary>
                   <div className="admin-more__menu">
@@ -43,6 +44,7 @@ export default async function AdminLayout({ children }) {
                 <summary>More</summary>
                 <div className="admin-more__menu">
                   {can(me.role, 'content') ? <Link href="/admin/modalities">Practices (modalities)</Link> : null}
+                  {can(me.role, 'content') ? <Link href="/admin/reviews">Reviews</Link> : null}
                   {can(me.role, 'content') ? <Link href="/admin/posts">Writing</Link> : null}
                   {can(me.role, 'content') ? <Link href="/admin/features">Weekly features</Link> : null}
                   {can(me.role, 'enquiries') ? <Link href="/admin/referrals">Referrals</Link> : null}

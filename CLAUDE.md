@@ -13,6 +13,7 @@ Tagline: *Discover new pathways to yourself.* Founder: Cassidy Dugan (GitHub Kas
 - **Read first:** `docs/PROGRESS.md` (what exists, decisions, open questions) and `docs/ARCHITECTURE.md`.
 
 ## Decisions (Cassidy)
+- 27 Dec 2026: reviews ("let's get reviews up and running so i can ask for some past clients to leave me reviews"). Built off per Alchemist, private invite link, read before showing, never edited, words only. See docs/PROGRESS.md 7u.
 - 21 Dec 2026: simplify the site. The homepage leads with the philosophy and why Empatherapy is worth choosing, then booking a session (`/book`), then IntoTheLighthouse. Fictional example Alchemists are hidden by default (only `EMPATHERAPY_EXAMPLES=on` shows them). IntoTheLighthouse is now the 15-minute, by-donation session ("pay what you feel the time was worth"), offered by Cassidy first; other practitioners may join the movement later. Still never crisis care. Prices follow a sliding scale.
 - 8 Nov 2026: this repo leads Empatherapy. The live static site (Kashka-25/empatherapy, empatherapy.co) stays as is until this is ready. Not for the public eye yet. Creative Universe shows a clearly labelled "vision in progress".
 - 13 Nov 2026: enquiry retention confirmed at six months after last touched. Business model direction: commission long term, or monthly/quarterly/yearly subscriptions framed as a break-even for Alchemists. Start free (founding Alchemists pay nothing) while setting up. Not built; no charging yet.
