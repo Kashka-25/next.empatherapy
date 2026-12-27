@@ -57,7 +57,7 @@ export default async function AlchemistPage({ params }) {
     <>
       <section className="profile-hero">
         <div className="container profile-hero__grid">
-          <div className="profile-hero__portrait"><AlchemistPortrait alchemist={a} /></div>
+          <div className="profile-hero__portrait"><AlchemistPortrait alchemist={a} sizes="220px" priority /></div>
           <div className="profile-hero__copy">
             <div className="row">
               {a.demo ? <span className="tag tag--demo">Example profile</span> : <span className="tag tag--honey">Founding Alchemist</span>}

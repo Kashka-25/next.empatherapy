@@ -249,3 +249,10 @@ test('profile photos: only images on public profiles count as public', () => {
   assert.equal(isPublicPhoto(pub, 'draft-only'), false);
   assert.equal(isPublicPhoto([], 'one'), false);
 });
+
+test('carousel photos ask for a copy sized to how wide they are drawn', async () => {
+  const { carouselSizes } = await import('../lib/photos.mjs');
+  assert.equal(carouselSizes({ w: 1050, h: 1400 }), '(max-width: 600px) 240px, 288px'); // a tall photo is narrow on a phone
+  assert.equal(carouselSizes({ w: 1400, h: 933 }), '(max-width: 600px) 100vw, 576px'); // a wide one fills the phone
+  assert.match(carouselSizes({}), /^\(max-width: 600px\) \d+px, \d+px$/); // no size known: a portrait shape
+});
