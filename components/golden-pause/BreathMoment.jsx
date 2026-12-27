@@ -7,7 +7,7 @@ import '@/styles/calm.css';
  * rests, and settles as you breathe out ("Exhale"), right on the page's own colour; then it gives way to the blue
  * teacup. Under the cup, "Breathe with us" plays the breath again and again until Stop is pressed, the breath is
  * scrolled out of view, or the visitor leaves the page or switches away. Reduced motion shows the cup and no loop.
- * The cup's steam breathes with the tea (Cassidy, 27 Dec 2026: teacup-breathing.svg, at the same slow pace as the
+ * The cup's steam waves and the tea swells as one breath (Cassidy, 27 Dec 2026: teacup-breathing.svg, at the same pace as the
  * breath); reduced motion gets the still cup.
  * Purely visual: nothing is stored or measured.
  */
