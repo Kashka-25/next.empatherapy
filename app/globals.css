@@ -416,6 +416,24 @@ fieldset { border: 0; }
 .lh-people { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
 .lh-person { display: grid; gap: 0.5rem; }
 .lh-person .row { gap: 0.6rem; flex-wrap: wrap; }
+/* IntoTheLighthouse "Four simple steps" (Cassidy, 29 Dec 2026): read as four clear steps on every device.
+   Desktop: one row of four, joined by a lantern line. Tablet: two by two. Phone: a numbered path down the page. */
+.lh-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.6rem; grid-template-columns: repeat(4, minmax(0, 1fr)); counter-reset: none; }
+.lh-step { position: relative; gap: 0.9rem; }
+.lh-step__num { width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; background: var(--lantern); color: var(--night); font-family: var(--font-display); font-size: 1.25rem; line-height: 1; box-shadow: 0 0 0 6px rgba(246, 217, 139, .14); }
+.lh-step__body { display: grid; gap: 0.5rem; }
+.lh-step__body h3 { font-size: 1.25rem; }
+.lh-step__body p { margin: 0; }
+.lh-step:not(:last-child)::after { content: ""; position: absolute; top: calc(1.7rem + 1.3rem - 1px); left: 100%; width: 1.6rem; height: 2px; background: rgba(246, 217, 139, .45); }
+@media (max-width: 960px) {
+  .lh-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lh-step:nth-child(even)::after { display: none; }
+}
+@media (max-width: 600px) {
+  .lh-steps { grid-template-columns: 1fr; gap: 1rem; }
+  .lh-step { grid-template-columns: 2.6rem 1fr; gap: 1rem; padding: 1.3rem 1.3rem 1.4rem; align-items: start; }
+  .lh-step:nth-child(even)::after, .lh-step:not(:last-child)::after { display: block; top: 100%; left: calc(1.3rem + 1.3rem - 1px); width: 2px; height: 1rem; }
+}
 .belief__small { font-size: 0.92rem; font-style: italic; opacity: 0.85; }
 /* Belief boxes: every box fills its row, so no border colour shows under the shorter ones (Cassidy, 22 Dec 2026) */
 .beliefs > * { background: var(--surface); display: flex; flex-direction: column; gap: 0.5rem; }

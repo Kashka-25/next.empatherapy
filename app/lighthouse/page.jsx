@@ -57,9 +57,17 @@ export default async function LighthousePage() {
       <section className="lh-section">
         <div className="container">
           <div className="section-head"><Eyebrow>How it works</Eyebrow><h2>Four simple steps</h2></div>
-          <div className="grid-cards">
-            {steps.map((s, i) => <div className="lh-card" key={s.t}><h3>{i + 1}. {s.t}</h3><p>{s.p}</p></div>)}
-          </div>
+          <ol className="lh-steps" role="list">
+            {steps.map((s, i) => (
+              <li className="lh-card lh-step" key={s.t}>
+                <span className="lh-step__num" aria-hidden="true">{i + 1}</span>
+                <div className="lh-step__body">
+                  <h3><span className="sr-only">Step {i + 1}: </span>{s.t}</h3>
+                  <p>{s.p}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
