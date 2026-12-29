@@ -26,11 +26,49 @@ export const metadata = { title: { absolute: 'Empatherapy | Discover new pathway
  */
 
 const beliefs = [
-  { t: 'You are not broken', p: 'You do not need to be fixed to deserve support.' },
-  { t: 'Emotions are messengers', p: 'Difficult experiences can open the door to awareness and growth.' },
-  { t: 'You are your own greatest healer', p: 'Practitioners help you rediscover your own capabilities.' },
-  { t: 'There are many pathways', p: 'No single practice or person is right for everyone.' },
+  { t: 'You are not broken', p: 'You do not need to be fixed to deserve support.', icon: 'bloom' },
+  { t: 'Emotions are messengers', p: 'Difficult experiences can open the door to awareness and growth.', icon: 'feather' },
+  { t: 'You are your own greatest healer', p: 'Practitioners help you rediscover your own capabilities.', icon: 'heart' },
+  { t: 'There are many pathways', p: 'No single practice or person is right for everyone.', icon: 'paths' },
 ];
+
+/** Small line drawings for the four belief cards (Cassidy, 29 Dec 2026: more stylish, on brand, to break up the page). */
+function BeliefIcon({ name }) {
+  const shapes = {
+    bloom: (
+      <>
+        <path d="M12 21v-9" />
+        <path d="M12 18.5c-2.8 0-4.6-1.6-5.2-3.9 2.8 0 4.6 1.5 5.2 3.9ZM12 16.5c2.4 0 4-1.4 4.5-3.4-2.4 0-4 1.3-4.5 3.4Z" />
+        <path d="M7.5 4.5c0 4 1.9 7 4.5 7s4.5-3 4.5-7L14.2 6.4 12 3 9.8 6.4Z" />
+      </>
+    ),
+    feather: (
+      <>
+        <path d="M19.5 4.5C12 4.5 7.5 9.5 7.5 16.5" />
+        <path d="M7.5 16.5c6.5 0 12-4.5 12-12" />
+        <path d="M10.5 12.5h4.6M12.6 9h3.6" />
+        <path d="M7.5 16.5 5 20" />
+      </>
+    ),
+    heart: (
+      <>
+        <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />
+        <path d="M8.2 10.2a1.9 1.9 0 0 1 1.9-1.9" />
+      </>
+    ),
+    paths: (
+      <>
+        <path d="M12 21v-6M12 15c0-4-5-5.5-5-10M12 15c0-4 5-5.5 5-10M12 15V5" />
+        <circle cx="7" cy="4" r="1.1" /><circle cx="12" cy="4" r="1.1" /><circle cx="17" cy="4" r="1.1" />
+      </>
+    ),
+  };
+  return (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {shapes[name]}
+    </svg>
+  );
+}
 
 /** How many Alchemist photos the Book a session row shows (Cassidy, 29 Dec 2026: her, with space for two more). */
 const BOOK_ROW = 3;
@@ -90,8 +128,16 @@ export default async function HomePage() {
             <h2>We don&rsquo;t believe people need to be fixed</h2>
             <p>We believe they deserve to be seen, understood and supported to find their own way forward.</p>
           </div>
-          <div className="beliefs">
-            {beliefs.map((b, i) => <FadeIn key={b.t} delay={i + 1}><div className="belief"><h3>{b.t}</h3><p>{b.p}</p></div></FadeIn>)}
+          <div className="belief-cards">
+            {beliefs.map((b, i) => (
+              <FadeIn key={b.t} delay={i + 1} className="belief-cards__item">
+                <div className={`belief-card belief-card--${i + 1}`}>
+                  <span className="belief-card__icon"><BeliefIcon name={b.icon} /></span>
+                  <h3>{b.t}</h3>
+                  <p>{b.p}</p>
+                </div>
+              </FadeIn>
+            ))}
           </div>
           <p style={{ marginTop: '2rem', textAlign: 'center', marginInline: 'auto' }}><Link href="/about" className="link-arrow">Read our philosophy</Link></p>
         </div>
