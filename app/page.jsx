@@ -50,7 +50,7 @@ function BeliefIcon({ name }) {
     heart: (
       <>
         <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />
-        <path d="M12 15.5v-4M12 13c-1.6 0-2.6-.9-2.9-2.2 1.6 0 2.6.9 2.9 2.2Z" />
+        <path d="M8.2 10.2a1.9 1.9 0 0 1 1.9-1.9" />
       </>
     ),
     paths: (
@@ -61,7 +61,7 @@ function BeliefIcon({ name }) {
     ),
   };
   return (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {shapes[name]}
     </svg>
   );
