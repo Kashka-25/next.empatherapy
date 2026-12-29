@@ -56,7 +56,6 @@ function PracticeTags({ practices: { shown, more }, name }) {
 export default async function HomePage() {
   const { alchemists, modalities } = await publicContent();
   const founder = alchemists.find((a) => !a.demo && a.verification_status === 'founder') ?? alchemists.find((a) => !a.demo);
-  const first = founder?.name.split(' ')[0];
   const real = alchemists.filter((a) => !a.demo);
   const bookable = (founder ? [founder, ...real.filter((a) => a !== founder)] : real).slice(0, BOOK_ROW);
 
@@ -102,8 +101,9 @@ export default async function HomePage() {
           <div className="container">
             <div className="section-head section-head--center">
               <Eyebrow>Book a session</Eyebrow>
-              <h2>{bookable.length === 1 ? `Book a session with ${first}` : 'Choose who you would like to see'}</h2>
-              <p>Tap a photo to see the ways to work together and book a session.</p>
+              {/* Cassidy, 29 Dec 2026: this is a directory for booking with any Alchemist, never one person's name in the heading. */}
+              <h2>Find the Alchemist for you</h2>
+              <p>Each Alchemist offers their own ways to work together. Tap a photo to see theirs and book a session.</p>
             </div>
             <ul className="alchemist-icons" data-count={bookable.length}>
               {bookable.map((a) => (
