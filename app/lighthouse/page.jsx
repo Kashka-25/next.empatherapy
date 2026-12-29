@@ -44,6 +44,7 @@ export default async function LighthousePage() {
           <div className="hero__copy">
             <Eyebrow>IntoTheLighthouse</Eyebrow>
             <h1>Sometimes all we need is someone who cares.</h1>
+            <p className="lh-beacon">IntoTheLighthouse is the beacon of safe ground when someone is facing a turbulent sea.</p>
             <p className="lede" style={{ color: 'rgba(233,239,234,.85)' }}>Fifteen minutes with a compassionate, trained ear. Not clinical, without a long wait, and by donation.</p>
             <div className="row">
               <Button href="/book?session=IntoTheLighthouse" variant="lantern" size="lg">Book IntoTheLighthouse</Button>

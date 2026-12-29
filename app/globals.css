@@ -166,6 +166,8 @@ a.card:hover, .card--lift:hover { transform: translateY(-4px); box-shadow: var(-
 .band-night .eyebrow { color: var(--lantern); }
 .band-night .btn--outline { border-color: var(--lantern); color: var(--lantern); }
 .band-night .btn--outline:hover { background: var(--lantern); color: var(--night); }
+/* IntoTheLighthouse beacon line (Cassidy, 29 Dec 2026), on the homepage band and /lighthouse */
+.band-night p.lh-beacon, .theme-lighthouse p.lh-beacon { font-family: var(--font-display); font-style: italic; font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.45; color: var(--lantern); margin: 0; max-width: 34rem; }
 .lighthouse-split { display: grid; grid-template-columns: 1.2fr .8fr; gap: 3rem; align-items: center; }
 .lighthouse-split__art { display: grid; place-items: center; }
 @media (max-width: 800px) { .lighthouse-split { grid-template-columns: 1fr; } .lighthouse-split__art { order: -1; } }
