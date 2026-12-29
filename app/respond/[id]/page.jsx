@@ -36,6 +36,7 @@ export default async function RespondPage({ params, searchParams }) {
     body = (
       <>
         <h1>{q.done ? 'Thank you, it is sent' : 'You have already answered'}</h1>
+        {q.done ? <p>A copy is on its way to your email.</p> : null}
         <p className="lede">{accepted ? `You accepted. We let ${first} know you would be glad to work with them and will be in touch, so please write to them by email to find a time.` : `You declined. We let ${first} know you are unavailable for this request, and pointed them to the other Alchemists.`}</p>
         {enquiry.response.message ? <><p><strong>Your message to {first}:</strong></p><p style={{ whiteSpace: 'pre-wrap' }}>{enquiry.response.message}</p></> : null}
         {q.e === 'already' ? <p className="demo-note" role="status">{PROBLEM.already}</p> : null}
