@@ -1,0 +1,32 @@
+/* The modality look-up on /modalities (components/modalities/ModalityLookup.jsx). */
+.lookup { display: grid; gap: 1rem; }
+.lookup__form { display: grid; gap: 0.6rem; padding: 1.4rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); }
+.lookup__form .filter-label { margin-bottom: 0; }
+.lookup__picks { display: grid; gap: 0.5rem; margin-top: 0.4rem; }
+.lookup__picks-label { font-size: 0.88rem; color: var(--muted); }
+.lookup__count { color: var(--muted); font-size: 0.95rem; min-height: 1.2em; margin: 0; }
+.lookup__more { color: var(--muted); font-size: 0.92rem; text-align: center; }
+.lookup__results { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+.lookup-result { display: grid; gap: 1.2rem; padding: 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); }
+.lookup-result__head { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; }
+.lookup-result__head > div { display: grid; gap: 0.45rem; }
+.lookup-result__head h3 { margin: 0; }
+.lookup-result__head p { color: var(--muted); font-size: 0.98rem; margin: 0; }
+.lookup-result__head .link-arrow { justify-self: start; }
+.lookup-result__people { display: grid; gap: 0.7rem; padding-top: 1.1rem; border-top: 1px solid var(--border); }
+.lookup-result__none { color: var(--muted); margin: 0; }
+.lookup-result__none a { color: var(--amber-text); font-weight: 700; }
+.lookup-people { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); }
+.lookup-person { display: flex; align-items: center; gap: 0.85rem; padding: 0.55rem 0.9rem 0.55rem 0.55rem; border: 1px solid var(--border); border-radius: var(--radius-pill); background: var(--parchment); transition: border-color .2s, transform .2s; color: var(--ink); text-decoration: none; }
+.lookup-person:hover, .lookup-person:focus-visible { border-color: var(--honey); transform: translateY(-1px); }
+.lookup-person__face { flex: none; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; display: block; border: 2px solid var(--lemon); background: var(--lemon-soft); }
+.lookup-person__face img, .lookup-person__face svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lookup-person__text { display: grid; gap: 0.15rem; min-width: 0; }
+.lookup-person__text strong { font-size: 1rem; }
+.lookup-person__text span { font-size: 0.86rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+.lookup-person__text .tag { justify-self: start; }
+@media (max-width: 600px) {
+  .lookup__form, .lookup-result { padding: 1.1rem; }
+  .lookup-result__head { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .lookup-person { transition: none; } }
