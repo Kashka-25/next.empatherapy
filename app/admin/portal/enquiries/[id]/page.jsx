@@ -5,6 +5,7 @@ import { getStore } from '@/lib/store/index.mjs';
 import { ENQUIRY_STATUSES, ENQUIRY_LABEL, MEET_OPTIONS } from '@/lib/enquiries.mjs';
 import { SUPPORT_MESSAGE } from '@/lib/matching/vocabulary.mjs';
 import { portalUpdateEnquiryAction } from '../../../actions';
+import EnquiryResponse from '@/components/admin/EnquiryResponse';
 
 export const metadata = { title: 'Enquiry' };
 
@@ -22,6 +23,7 @@ export default async function PortalEnquiry({ params, searchParams }) {
       {searchParams?.saved ? <p className="admin-flash" role="status">Saved.</p> : null}
       {searchParams?.error ? <p className="error" role="alert">{searchParams.error}</p> : null}
       {e.referral ? <p className="demo-note" role="status"><strong>Came with {e.referral.referrer_name}&rsquo;s referral code.</strong> As you agreed, please take {e.referral.percent}% off their first session.</p> : null}
+      <EnquiryResponse enquiry={e} own />
       {e.support_flag ? <p className="demo-note" role="status"><strong>Their message may come from someone having a hard time.</strong> Please be gentle. {SUPPORT_MESSAGE}</p> : null}
 
       <div className="admin-two">

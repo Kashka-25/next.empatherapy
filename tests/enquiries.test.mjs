@@ -41,7 +41,7 @@ test('submitting stores only what was asked, with consent time, and starts as ne
   const r = await submitEnquiry(store, live, { ...good, website_url: 'x', extra: 'ignored', ip: '1.2.3.4' }, now);
   assert.equal(r.ok, true);
   const rec = await store.get('enquiries', r.id);
-  assert.deepEqual(Object.keys(rec).sort(), ['alchemist_id', 'alchemist_name', 'consent_at', 'created_at', 'email', 'id', 'message', 'name', 'note', 'notified', 'status', 'support_flag', 'updated_at']);
+  assert.deepEqual(Object.keys(rec).sort(), ['alchemist_id', 'alchemist_name', 'consent_at', 'created_at', 'email', 'id', 'message', 'name', 'note', 'notified', 'respond_token', 'status', 'support_flag', 'updated_at']);
   assert.equal(rec.status, 'new'); assert.equal(rec.consent_at, now.toISOString()); assert.equal(rec.alchemist_id, 'alch-sam');
   assert.ok(!JSON.stringify(rec).includes('1.2.3.4'), 'no address is kept');
   assert.equal((await submitEnquiry(store, live, { ...good, consent: false })).reason, 'invalid');
