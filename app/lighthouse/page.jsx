@@ -2,6 +2,7 @@ import Button from '@/components/ui/Button';
 import Eyebrow from '@/components/ui/Eyebrow';
 import { Lighthouse } from '@/components/art/Botanicals';
 import HelplineFinder from '@/components/lighthouse/HelplineFinder';
+import AlchemistPortrait from '@/components/alchemists/AlchemistPortrait';
 import { publicContent } from '@/lib/content-store.mjs';
 import { currentTravel } from '@/lib/travel.mjs';
 import { whatsappLink } from '@/lib/contact.mjs';
@@ -82,6 +83,10 @@ export default async function LighthousePage() {
                 const wa = whatsappLink(a.whatsapp);
                 return (
                   <div className="lh-card lh-person" key={a.id}>
+                    {/* Cassidy, 29 Dec 2026: the same round profile photo as in Book a session on the homepage. */}
+                    <a href={`/alchemists/${a.slug}`} className="lh-person__photo" tabIndex={-1} aria-hidden="true">
+                      <AlchemistPortrait alchemist={a} label={false} sizes="(max-width: 600px) 9rem, 11rem" />
+                    </a>
                     <h3>{a.name}</h3>
                     <p style={{ fontSize: '0.95rem', opacity: 0.85 }}>{here ? `Now in ${here.place}. ` : ''}Online anywhere{a.delivery_formats.includes('in-person') ? ', and in person where they are' : ''}.</p>
                     {a.short_bio ? <p>{a.short_bio}</p> : null}
