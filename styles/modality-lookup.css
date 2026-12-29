@@ -30,3 +30,15 @@
   .lookup-result__head { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .lookup-person { transition: none; } }
+
+/* Suggest a modality */
+.suggest { display: grid; gap: 0.9rem; padding: 1.4rem; background: var(--lemon-soft); border: 1.5px dashed var(--honey); border-radius: var(--radius-lg); }
+.suggest h3 { margin: 0; }
+.suggest p { margin: 0; }
+.suggest__hint { color: var(--muted); font-size: 0.95rem; }
+.suggest__optional { font-weight: 400; color: var(--muted); }
+.suggest--closed { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; }
+.suggest--done { justify-items: start; }
+.suggest__trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.suggest .row { gap: 0.6rem; }
+@media (max-width: 600px) { .suggest { padding: 1.1rem; } }

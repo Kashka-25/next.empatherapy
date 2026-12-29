@@ -65,6 +65,11 @@ export default function PrivacyPage() {
               <p><strong>How long we keep it.</strong> A review that shows stays until you ask us to take it down, or the Alchemist leaves Empatherapy. A review that is not shown is deleted {RETENTION_DAYS.hidden_reviews} days after it was set aside. To have yours changed or taken down, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
             </div>
 
+            <div className="stack" id="suggestions">
+              <h2>If you suggest a practice</h2>
+              <p>When you suggest a practice for the modality library, we keep only the practice&rsquo;s name and any note you add. We do not ask for your name or email, and we keep nothing about your device or where you are, so please leave personal details out of the note. Only Empatherapy&rsquo;s small team reads suggestions. Each is deleted once we have looked at it, and at the latest 12 months after it was sent.</p>
+            </div>
+
             <div className="stack">
               <h2>If you write for the knowledge feed</h2>
               <p>Writing for the feed is entirely your choice. A post is published with your name and profile, and the team reads it first. Posts are shared under a Creative Commons Attribution licence, so anyone may copy and adapt them with credit to you. You can ask us to take a post down at any time. Copies others have already made under the licence are theirs to keep.</p>

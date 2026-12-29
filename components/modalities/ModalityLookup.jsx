@@ -6,6 +6,7 @@ import AlchemistAvatar from '@/components/alchemists/AlchemistAvatar';
 import { Icon } from '@/components/art/Botanicals';
 import { searchModalities } from '@/lib/modality-search.mjs';
 import { PHOTO_QUALITY } from '@/lib/photos.mjs';
+import SuggestModality from './SuggestModality';
 import '@/styles/modality-lookup.css';
 
 const MAX_SHOWN = 6;
@@ -75,7 +76,7 @@ export default function ModalityLookup({ entries }) {
       {typed && !results.length ? (
         <div className="empty">
           <h3>Nothing by that name yet</h3>
-          <p>Try another word, or a feeling you&rsquo;d like support with, like stress or grief.</p>
+          <p>Try another word, or a feeling you&rsquo;d like support with, like stress or grief. If we&rsquo;re missing a practice, you can suggest it below.</p>
           <button type="button" className="btn btn--soft btn--sm" onClick={() => setQ('')}>Clear</button>
         </div>
       ) : null}
@@ -105,6 +106,8 @@ export default function ModalityLookup({ entries }) {
         </ul>
       ) : null}
       {results.length > MAX_SHOWN ? <p className="lookup__more">Showing {MAX_SHOWN} of {results.length}. Type a little more to narrow it down.</p> : null}
+
+      <SuggestModality key={typed && !results.length ? 'open' : 'closed'} initialName={typed && !results.length ? q.trim() : ''} open={typed && !results.length} />
     </div>
   );
 }
