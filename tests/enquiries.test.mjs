@@ -157,7 +157,7 @@ test('who is told what: the Alchemist gets the message, the founder only a heads
   const a = alchemistEmail(enq, live, env);
   assert.equal(a.to, 'sam@alchemist.test'); assert.equal(a.replyTo, 'alex@seeker.test');
   assert.ok(a.text.includes(good.message) && a.text.includes('Alex Seeker') && a.text.includes('alex@seeker.test'));
-  assert.ok(a.text.includes('Empatherapy\'s team can also see'));
+  assert.ok(a.text.includes('If this does not feel like a good fit please respond to Empatherapy where we inform the client that the chosen alchemist is unavailable for this request.'));
   const f = founderEmail(enq, live, env);
   assert.equal(f.to, 'founder@empatherapy.test');
   assert.ok(f.text.includes('Sam Example') && f.text.includes('https://empatherapy.co/admin/enquiries/enq-1'));
