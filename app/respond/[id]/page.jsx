@@ -1,6 +1,7 @@
 import Eyebrow from '@/components/ui/Eyebrow';
 import { getStore } from '@/lib/store/index.mjs';
-import { tokenMatches, MAX_PERSONAL_MESSAGE } from '@/lib/enquiry-response.mjs';
+import { tokenMatches, MAX_PERSONAL_MESSAGE, declineNote } from '@/lib/enquiry-response.mjs';
+import RespondFields from '@/components/RespondFields';
 import { respondToEnquiryAction } from '../actions';
 
 export const dynamic = 'force-dynamic';
@@ -44,21 +45,12 @@ export default async function RespondPage({ params, searchParams }) {
     body = (
       <>
         <h1>Your answer to {first}</h1>
-        <p className="lede">{first} reached out to you through Empatherapy{enquiry.session ? ` about "${enquiry.session}"` : ''}. Choose your answer and press Send. We tell {first} and let the Empatherapy team know.</p>
+        <p className="lede">{first} reached out to you through Empatherapy{enquiry.session ? ` about "${enquiry.session}"` : ''}. Choose your answer and press Send. To decline, a kind note is ready below for you to send as it is or change. We tell {first} and let the Empatherapy team know.</p>
         {q.e && PROBLEM[q.e] ? <p className="error" role="alert">{PROBLEM[q.e]}</p> : null}
         <form action={respondToEnquiryAction} className="stack admin-card" style={{ gap: '1.2rem' }}>
           <input type="hidden" name="id" value={enquiry.id} />
           <input type="hidden" name="t" value={q.t} />
-          <fieldset className="field">
-            <legend>Your answer</legend>
-            <label className="check"><input type="radio" name="choice" value="accept" defaultChecked={chosen === 'accept'} required /><span><strong>Accept.</strong> {first} hears you would be glad to work with them and will be in touch by email. Their reply reaches you.</span></label>
-            <label className="check"><input type="radio" name="choice" value="decline" defaultChecked={chosen === 'decline'} required /><span><strong>Decline.</strong> {first} hears you are unavailable for this request, with a link to the other Alchemists.</span></label>
-          </fieldset>
-          <div className="field">
-            <label htmlFor="message">A personal message to {first} (optional)</label>
-            <span className="hint">Sent with your answer, in your own words. For example a kind note, or a time you are free.</span>
-            <textarea id="message" name="message" maxLength={MAX_PERSONAL_MESSAGE} rows={5} />
-          </div>
+          <RespondFields first={first} initialChoice={chosen} declineText={declineNote(first)} maxLength={MAX_PERSONAL_MESSAGE} />
           <div><button type="submit" className="btn btn--honey btn--lg">Send my answer</button></div>
           <p className="small" style={{ color: 'var(--muted)' }}>You can answer once. To say more later, reply to the enquiry email.</p>
         </form>

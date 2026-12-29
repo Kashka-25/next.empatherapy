@@ -69,3 +69,10 @@ test('the Alchemist email reads as sentences, with Accept and Decline buttons, a
   assert.ok(mail.html.includes(`href="${respondLink(enquiry, 'accept', env).replace(/&/g, '&amp;')}"`) && mail.html.includes('>Decline</a>'));
   assert.ok(mail.html.includes('If this does not feel like a good fit please respond to Empatherapy'));
 });
+
+test('declining comes with a kind note ready to send, which the email mentions', async () => {
+  const { declineNote } = await import('../lib/enquiry-response.mjs');
+  const { enquiry } = await fresh();
+  assert.match(declineNote('Alex'), /^Dear Alex, thank you so much for reaching out/);
+  assert.match(alchemistEmail(enquiry, live, env).text, /If you wish to decline, simply tap Decline: a kind note to Alex is already written for you/);
+});
