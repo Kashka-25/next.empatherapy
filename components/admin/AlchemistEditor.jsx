@@ -72,6 +72,17 @@ export default function AlchemistEditor({ action, initial, id, locked, modalityO
       <Section title="Practices, training and experience" intro="Each practice says what kind of experience stands behind it, so different kinds are never presented as the same.">
         <Area id="modalities" label="Practices" value={v.modalities} error={e.modalities} rows={6}
           hint={<>One per line as <code>slug: basis</code>. Basis is <strong>formal</strong> (a qualification or formal training), <strong>study</strong>, <strong>experience</strong>, <strong>interest</strong> (not an offering) or <strong>confirm</strong> (not yet confirmed, shown as &quot;a practice I draw on&quot;). Practices that need professional training only match people marked <strong>formal</strong>. Slugs: {modalityOptions.map((m) => m.slug).join(', ')}.</>} />
+        {/* Cassidy, 29 Dec 2026: the Alchemist chooses up to three main practices to show beside their photo. */}
+        <fieldset className="field">
+          <legend>Main practices (up to 3)</legend>
+          <span className="hint">Shown beside {portal ? 'your' : 'their'} photo in Book a session on the homepage, in this order. Choose from the practices listed above. Leave them empty and the first three practices are shown.</span>
+          <div className="filters__row" style={{ marginTop: '0.4rem' }}>
+            {[1, 2, 3].map((n) => (
+              <Select key={n} id={`main_modality_${n}`} label={['First', 'Second', 'Third'][n - 1]} value={v[`main_modality_${n}`]} error={e[`main_modality_${n}`]}
+                options={[['', 'Not chosen'], ...[...modalityOptions].sort((x, y) => x.name.localeCompare(y.name)).map((m) => [m.slug, m.name])]} />
+            ))}
+          </div>
+        </fieldset>
         <div className="filters__row">
           <Text id="approach_tags" label="Approach" value={v.approach_tags} error={e.approach_tags} hint="Comma separated, for example gentle, body-led, slow" maxLength={300} />
           <Text id="interests" label="Interests" value={v.interests} error={e.interests} hint="Comma separated" maxLength={300} />
