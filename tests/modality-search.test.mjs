@@ -27,7 +27,7 @@ test('each result lists only published Alchemists who offer it, with public deta
       const full = alchemists.find((x) => x.id === a.id);
       assert.equal(full.publication_status, 'published');
       assert.ok(full.modalities.some((m) => m.slug === e.slug && m.basis !== 'interest'));
-      assert.deepEqual(Object.keys(a).sort(), ['demo', 'id', 'initials', 'motif', 'name', 'palette', 'photo', 'slug', 'title']);
+      assert.deepEqual(Object.keys(a).sort(), ['demo', 'id', 'initials', 'motif', 'name', 'online', 'palette', 'photo', 'places', 'slug', 'title']);
     }
   }
 });

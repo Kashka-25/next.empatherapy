@@ -9,11 +9,6 @@ export const metadata = {
   description: 'Meet the practitioners of Empatherapy: their stories, philosophies, training and what a session with them is like.',
 };
 
-const locations = [
-  { value: 'sydney', label: 'Sydney' }, { value: 'melbourne', label: 'Melbourne' }, { value: 'brisbane', label: 'Brisbane' },
-  { value: 'perth', label: 'Perth' }, { value: 'blue mountains', label: 'Blue Mountains' },
-];
-
 export default async function AlchemistsPage() {
   const { alchemists, modalities } = await publicContent();
   const hasExamples = alchemists.some((a) => a.demo);
@@ -39,7 +34,7 @@ export default async function AlchemistsPage() {
       </section>
       <section className="section" style={{ paddingTop: '2.5rem' }}>
         <div className="container">
-          <Directory alchemists={alchemists} modalities={modalities} locations={locations} showFilters={just > 2} />
+          <Directory alchemists={alchemists} modalities={modalities} showFilters={just > 2} />
         </div>
       </section>
     </>

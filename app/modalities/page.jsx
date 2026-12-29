@@ -5,6 +5,7 @@ import ModalityLookup from '@/components/modalities/ModalityLookup';
 import { lookupEntries } from '@/lib/modality-search.mjs';
 import { publicContent } from '@/lib/content-store.mjs';
 import { currentFeatures } from '@/lib/features.mjs';
+import { placeOptions, showPlaceFilter } from '@/lib/places.mjs';
 
 export const revalidate = 3600; // refresh hourly so the weekly feature rolls over without a redeploy
 
@@ -36,7 +37,7 @@ export default async function ModalitiesPage() {
             <Eyebrow>Find a practice</Eyebrow>
             <h2 id="lookup-heading">Look up a modality and meet who offers it</h2>
           </div>
-          <ModalityLookup entries={lookupEntries(modalities, alchemists)} />
+          <ModalityLookup entries={lookupEntries(modalities, alchemists)} places={showPlaceFilter(alchemists) ? placeOptions(alchemists) : []} />
         </div>
       </section>
 
