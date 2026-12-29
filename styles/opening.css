@@ -1,11 +1,14 @@
-/* The opening film: full screen, the film covering the screen, live wordmark and tagline at the film's own places. */
+/* The opening film: full screen, the film covering the screen, live wordmark and tagline at the film's own places.
+   On a tall screen (a phone held upright) covering would push the honey name past the sides (Cassidy, 29 Dec 2026),
+   so the film is never wider than --fit screen widths: the name (68% of the wide film, 86% of the square one) always
+   fits, and the film's own backdrop still fills above and below it, the film's edges feathered into it. */
 .op {
-  --ar: 1.7778; --wc: 0.23; --wf: 0.38; --tc: 0.865;
-  --W: max(100vw, calc(100vh * var(--ar))); --H: calc(var(--W) / var(--ar));
+  --ar: 1.7778; --wc: 0.23; --wf: 0.38; --tc: 0.865; --fit: 1.35;
+  --W: max(100vw, min(calc(100vh * var(--ar)), calc(100vw * var(--fit)))); --H: calc(var(--W) / var(--ar));
   position: fixed; inset: 0; z-index: 1000; overflow: hidden; background: #FBF7EE;
   opacity: 1; transition: opacity 0.9s ease;
 }
-.op--square { --ar: 1; --wc: 0.18; --wf: 0.56; --tc: 0.85; }
+.op--square { --ar: 1; --wc: 0.18; --wf: 0.56; --tc: 0.85; --fit: 1.08; }
 .op--nojs, .op--gone { display: none; }
 .op--leaving { opacity: 0; pointer-events: none; }
 .op__video {
@@ -32,4 +35,28 @@
 }
 .op__skip:hover { background: #FBF7EE; }
 .op__skip:focus-visible { outline: 3px solid #C8901E; outline-offset: 3px; }
+/* Only where the film no longer covers the screen (taller than 1.35 widths x 9/16, or 1.08 widths for the square
+   film): the film's own backdrop still sits right behind it, mirrored above and below so it runs on without a seam,
+   fading up with the film as it opens from parchment; the film's top and bottom edges are feathered into it. */
+.op::before, .op::after {
+  content: ''; position: absolute; left: 50%; top: 50%; width: var(--W); opacity: 0;
+  transition: opacity 1.1s ease; background-repeat: repeat-y; background-position: center top;
+}
+.op::before { height: calc(var(--H) + 2px); transform: translate(-50%, -50%); background-size: 100% 100%; }
+.op::after { z-index: -1; height: calc(var(--H) * 3); transform: translate(-50%, -50%) scaleY(-1); background-size: 100% var(--H); }
+.op--lit::before, .op--lit::after { opacity: 1; }
+@media (max-aspect-ratio: 1317/1000) {
+  .op--wide::before, .op--wide::after { background-image: url("/golden-pause/breathe-wide.jpg"); }
+  .op--wide .op__video {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  }
+}
+@media (max-aspect-ratio: 25/27) {
+  .op--square::before, .op--square::after { background-image: url("/golden-pause/breathe-square.jpg"); }
+  .op--square .op__video {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
+  }
+}
 @media (prefers-reduced-motion: reduce) { .op { display: none; } }

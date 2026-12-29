@@ -301,3 +301,35 @@ test('no opening film for reduced motion, Save-Data, or a link to part of the pa
   assert.match(read('components/golden-pause/BreathMoment.jsx'), /emp-opening-done/);
   assert.match(read('app/privacy/page.jsx'), /short silent honey film/);
 });
+
+test('the opening film keeps the honey name inside the screen on phones and tablets, and still covers a desktop', () => {
+  const css = strip(read('styles/opening.css'));
+  const fitWide = Number(css.match(/\.op \{[^}]*--fit: ([0-9.]+);/)[1]);
+  const fitSquare = Number(css.match(/\.op--square \{[^}]*--fit: ([0-9.]+);/)[1]);
+  assert.match(css, /--W: max\(100vw, min\(calc\(100vh \* var\(--ar\)\), calc\(100vw \* var\(--fit\)\)\)\);/);
+  const layout = cues.layout;
+  // the same sums as the stylesheet and lib/opening.mjs (square film below 1.2 width/height)
+  const fit = (w, h) => {
+    const square = w / h < 1.2;
+    const ar = square ? 1 : 1.7778;
+    const W = Math.max(w, Math.min(h * ar, w * (square ? fitSquare : fitWide)));
+    return { square, W, H: W / ar, name: W * layout[square ? 'square' : 'wide'].script.widthFrac };
+  };
+  for (const [w, h] of [[360, 740], [375, 667], [390, 844], [412, 915], [430, 932], [768, 1024], [820, 1180], [1024, 768], [844, 390], [1200, 1000]]) {
+    const f = fit(w, h);
+    assert.ok(f.name <= w * 0.95, `${w}x${h}: the name (${Math.round(f.name)}px) fits with room to spare`);
+    assert.ok(f.W >= w, `${w}x${h}: the film still fills the width`);
+  }
+  // a desktop looks as it did: the film covers the screen, nothing behind it
+  for (const [w, h] of [[1280, 720], [1366, 768], [1440, 900], [1920, 1080], [2560, 1080]]) {
+    const f = fit(w, h);
+    assert.ok(f.W >= w && f.H >= h, `${w}x${h} is covered`);
+    assert.ok(w / h > 1317 / 1000, `${w}x${h}: no backdrop or feathering`);
+  }
+  // the backdrop and feathering only where the film no longer covers, and the backdrop fades up with the film
+  assert.ok(Math.abs(1.7778 / fitWide - 1317 / 1000) < 0.002, 'the wide media query matches its fit');
+  assert.ok(Math.abs(1 / fitSquare - 25 / 27) < 0.002, 'the square media query matches its fit');
+  assert.match(css, /@media \(max-aspect-ratio: 1317\/1000\) \{ \.op--wide::before, \.op--wide::after \{ background-image: url\("\/golden-pause\/breathe-wide\.jpg"\); \}/);
+  assert.match(css, /@media \(max-aspect-ratio: 25\/27\) \{ \.op--square::before, \.op--square::after \{ background-image: url\("\/golden-pause\/breathe-square\.jpg"\); \}/);
+  assert.match(read('lib/opening.mjs'), /addEventListener\('playing', function \(\) \{ root\.classList\.add\('op--lit'\); \}\)/);
+});
