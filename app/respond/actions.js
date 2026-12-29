@@ -4,7 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { getStore } from '@/lib/store/index.mjs';
 import { loadContent } from '@/lib/content-store.mjs';
 import { sendMail } from '@/lib/mailer.mjs';
-import { recordResponse, clientResponseEmail, teamResponseEmail } from '@/lib/enquiry-response.mjs';
+import { recordResponse, clientResponseEmail, alchemistCopyEmail, teamResponseEmail } from '@/lib/enquiry-response.mjs';
 
 const text = (fd, k) => String(fd.get(k) ?? '');
 
@@ -23,8 +23,9 @@ export async function respondToEnquiryAction(formData) {
   try {
     const alchemist = (await loadContent(store)).alchemists.find((a) => a.id === enquiry.alchemist_id) ?? { name: enquiry.alchemist_name ?? 'The Alchemist' };
     const client = (await sendMail(clientResponseEmail(enquiry, alchemist), process.env)).ok;
+    const copy = alchemist.enquiry_email ? (await sendMail(alchemistCopyEmail(enquiry, alchemist), process.env)).ok : false;
     const team = process.env.ADMIN_NOTIFY_EMAIL ? (await sendMail(teamResponseEmail(enquiry, alchemist), process.env)).ok : false;
-    await store.put('enquiries', { ...enquiry, response: { ...enquiry.response, notified: { client, team } } });
+    await store.put('enquiries', { ...enquiry, response: { ...enquiry.response, notified: { client, alchemist: copy, team } } });
   } catch (e) {
     console.error('Enquiry response notification failed:', e.message);
   }

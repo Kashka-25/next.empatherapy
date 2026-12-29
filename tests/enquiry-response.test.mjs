@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createMemoryDriver } from '../lib/store/index.mjs';
 import { submitEnquiry } from '../lib/enquiries.mjs';
 import { alchemistEmail } from '../lib/notify.mjs';
-import { recordResponse, tokenMatches, clientResponseEmail, teamResponseEmail, respondLink } from '../lib/enquiry-response.mjs';
+import { recordResponse, tokenMatches, clientResponseEmail, alchemistCopyEmail, teamResponseEmail, respondLink } from '../lib/enquiry-response.mjs';
 
 const live = { id: 'alch-sam', name: 'Sam Example', demo: false, publication_status: 'published', verification_status: 'verified', enquiry_email: 'sam@alchemist.test' };
 const good = { name: 'Alex Seeker', email: 'alex@seeker.test', message: 'I have been feeling disconnected and would love to hear how you work with breath.', consent: true };
@@ -75,4 +75,14 @@ test('declining comes with a kind note ready to send, which the email mentions',
   const { enquiry } = await fresh();
   assert.match(declineNote('Alex'), /^Dear Alex, thank you so much for reaching out/);
   assert.match(alchemistEmail(enquiry, live, env).text, /If you wish to decline, simply tap Decline: a kind note to Alex is already written for you/);
+});
+
+test('the Alchemist gets a copy of what they sent', () => {
+  const base = { id: 'enq-1', ...good, alchemist_name: live.name };
+  const yes = alchemistCopyEmail({ ...base, response: { choice: 'accept', message: 'Free on Thursdays.' } }, live);
+  assert.equal(yes.to, 'sam@alchemist.test'); assert.equal(yes.replyTo, 'alex@seeker.test');
+  assert.ok(yes.text.includes('You accepted Alex Seeker') && yes.text.includes('Free on Thursdays.'));
+  const no = alchemistCopyEmail({ ...base, response: { choice: 'decline', message: 'Dear Alex, thank you.' } }, live);
+  assert.equal(no.replyTo, undefined);
+  assert.ok(no.text.includes('You declined Alex Seeker') && no.text.includes('Dear Alex, thank you.'));
 });
