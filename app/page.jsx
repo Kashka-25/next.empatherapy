@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import Link from 'next/link';
 import Button from '@/components/ui/Button';
 import FadeIn from '@/components/ui/FadeIn';
@@ -7,6 +8,8 @@ import BreathMoment from '@/components/golden-pause/BreathMoment';
 import OpeningFilm from '@/components/golden-pause/OpeningFilm';
 import { publicContent } from '@/lib/content-store.mjs';
 import AlchemistPortrait from '@/components/alchemists/AlchemistPortrait';
+import PlaceRow from '@/components/alchemists/PlaceRow';
+import { placeFacts, placeOptions, showPlaceFilter } from '@/lib/places.mjs';
 import { photoPractices } from '@/lib/content.mjs';
 import '@/styles/calm.css';
 
@@ -95,7 +98,8 @@ export default async function HomePage() {
   const { alchemists, modalities } = await publicContent();
   const founder = alchemists.find((a) => !a.demo && a.verification_status === 'founder') ?? alchemists.find((a) => !a.demo);
   const real = alchemists.filter((a) => !a.demo);
-  const bookable = (founder ? [founder, ...real.filter((a) => a !== founder)] : real).slice(0, BOOK_ROW);
+  const ordered = founder ? [founder, ...real.filter((a) => a !== founder)] : real;
+  const bookable = ordered.slice(0, BOOK_ROW);
 
   return (
     <>
@@ -151,9 +155,10 @@ export default async function HomePage() {
               <h2>Find the Alchemist for you</h2>
               <p>Each Alchemist offers their own ways to work together. Tap a photo to see theirs and book a session.</p>
             </div>
-            <ul className="alchemist-icons" data-count={bookable.length}>
-              {bookable.map((a) => (
-                <li key={a.id ?? a.slug} className="alchemist-icon">
+            {/* Cassidy, 29 Dec 2026: a location filter (shown from two Alchemists) for those who meet in person. */}
+            <PlaceRow className="alchemist-icons" limit={BOOK_ROW} items={ordered.map((a) => ({ id: a.id ?? a.slug, ...placeFacts(a) }))} options={placeOptions(real)} show={showPlaceFilter(real)}>
+              {ordered.map((a) => (
+                <Fragment key={a.id ?? a.slug}>
                   {/* Cassidy, 29 Dec 2026: the photo shows their name, main offering, one-liner and main practices. Two main
                       practices show; "+ more" opens a little list with the third and the rest of what they offer. */}
                   <Link href={`/alchemists/${a.slug}#ways-to-work`} className="alchemist-icon__link">
@@ -164,9 +169,9 @@ export default async function HomePage() {
                   </Link>
                   <PracticeTags practices={photoPractices(a, modalities)} name={a.name.split(' ')[0]} />
                   <Link href={`/alchemists/${a.slug}#ways-to-work`} className="link-arrow alchemist-icon__cta" aria-label={`Book with ${a.name}`}>Book with {a.name.split(' ')[0]}</Link>
-                </li>
+                </Fragment>
               ))}
-            </ul>
+            </PlaceRow>
             {real.length > BOOK_ROW ? (
               <p style={{ marginTop: '1.6rem', textAlign: 'center' }}><Link href="/alchemists" className="link-arrow">Meet all our Alchemists</Link></p>
             ) : null}

@@ -101,8 +101,8 @@ export default function AlchemistEditor({ action, initial, id, locked, modalityO
       <Section title="Where, how and how much">
         <Checks name="delivery_formats" legend="How they work" error={e.delivery_formats} options={[['online', 'Online'], ['in-person', 'In person']]} values={v.delivery_formats} />
         <div className="filters__row">
-          <Text id="location_label" label="Location" value={v.location_label} error={e.location_label} maxLength={120} hint='For example "Inner West, Sydney"' />
-          <Text id="location_region" label="Region (for search)" value={v.location_region} error={e.location_region} maxLength={60} hint="A single word or two, such as sydney. Leave blank to use the location." />
+          <Text id="location_label" label="Where you are based" value={v.location_label} error={e.location_label} maxLength={120} hint='For example "Anjuna, Goa" or "Inner West, Sydney". If you move around, write Travelling and add your places below.' />
+          <Text id="location_region" label="Town for the location filter" value={v.location_region} error={e.location_region} maxLength={60} hint="The place visitors pick to find you in person, such as goa or sydney. Leave blank to use where you are based." />
         </div>
         <Text id="location_note" label="Location note (optional)" value={v.location_note} error={e.location_note} maxLength={240} />
         <TravelRows value={v.travel} error={e.travel} portal={portal} />
