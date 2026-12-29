@@ -34,6 +34,9 @@
 .bm__stage { position: relative; width: min(16rem, 70vw); aspect-ratio: 1; }
 .bm__orb, .bm__cup { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .bm__orb { transform: scale(0.62); opacity: 0.85; transition: transform 4s ease-in-out, opacity 1.2s ease; }
+/* The orb's glow fades out before the picture's edge, so the breath sits on the page's own backdrop, never in a
+   square of colour (Cassidy, 29 Dec 2026). */
+.bm__orb { -webkit-mask-image: radial-gradient(circle closest-side, #000 68%, transparent 100%); mask-image: radial-gradient(circle closest-side, #000 68%, transparent 100%); }
 .bm__cup { opacity: 0; transform: translateY(6px) scale(0.86); transition: opacity 1.6s ease, transform 1.6s ease; }
 .bm[data-phase="in"] .bm__orb, .bm[data-phase="hold"] .bm__orb { transform: scale(1); opacity: 1; }
 .bm[data-phase="out"] .bm__orb { transform: scale(0.62); transition-duration: 6s; }
