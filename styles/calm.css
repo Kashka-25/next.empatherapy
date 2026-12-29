@@ -74,7 +74,7 @@
    centred, so one photo sits in the middle now and the next two join beside it. */
 .alchemist-icons { list-style: none; margin: 0.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(1.6rem, 5vw, 3.5rem); }
 .alchemist-icons > li { flex: 0 1 17rem; display: flex; justify-content: center; }
-.alchemist-icon { display: grid; justify-items: center; gap: 0.35rem; text-align: center; text-decoration: none; color: var(--ink); }
+.alchemist-icon { width: 100%; display: grid; justify-items: center; gap: 0.35rem; text-align: center; text-decoration: none; color: var(--ink); }
 .alchemist-icon__photo { width: 11rem; height: 11rem; border-radius: 50%; overflow: hidden; display: block; border: 5px solid var(--surface); box-shadow: var(--shadow-soft); transition: transform 0.3s ease, box-shadow 0.3s ease; margin-bottom: 0.5rem; }
 .alchemist-icon__photo img, .alchemist-icon__photo svg { width: 100%; height: 100%; display: block; object-fit: cover; }
 .alchemist-icon:hover .alchemist-icon__photo, .alchemist-icon:focus-visible .alchemist-icon__photo { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
