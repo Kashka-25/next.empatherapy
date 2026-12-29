@@ -73,7 +73,7 @@
 /* Book a session on the homepage (Cassidy, 29 Dec 2026): a round photo for each Alchemist, up to three in a row,
    centred, so one photo sits in the middle now and the next two join beside it. */
 .alchemist-icons { list-style: none; margin: 0.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(1.6rem, 5vw, 3.5rem); }
-.alchemist-icons > li { flex: 0 1 17rem; display: flex; justify-content: center; }
+.alchemist-icons > li { flex: 0 1 17rem; }
 .alchemist-icon { width: 100%; display: grid; justify-items: center; gap: 0.5rem; text-align: center; }
 .alchemist-icon__link { display: grid; justify-items: center; gap: 0.35rem; text-decoration: none; color: var(--ink); }
 .alchemist-icon__photo { width: 11rem; height: 11rem; border-radius: 50%; overflow: hidden; display: block; border: 5px solid var(--surface); box-shadow: var(--shadow-soft); transition: transform 0.3s ease, box-shadow 0.3s ease; margin-bottom: 0.5rem; }
