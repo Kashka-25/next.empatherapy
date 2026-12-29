@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="290 30 930 890" width="930" height="890">
   <title>Empatherapy symbol: a cup of chamomile tea with honey and lemon</title>
   <!-- Vector redraw of Cassidy's teacup symbol (provisional until approved).
-       This copy breathes (see the style and the animate elements below). Layers, by id, so the film can animate them: steam, back, tea, lemon, front, drip, flower. -->
+       This copy moves: a steam wave and ripples on the tea (see the style and the animate elements below). Layers, by id, so the film can animate them: steam, back, tea, lemon, front, drip, flower. -->
   <defs>
     <linearGradient id="tea" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#F3C04F"/><stop offset="1" stop-color="#E39B2A"/>
@@ -21,23 +21,19 @@
   </defs>
 
   <style>
-    /* The steam breathes with the tea (Cassidy, 27 Dec 2026: "a steam wave and the tea liquid swells").
-       One slow breath, at the site's own pace: in 4 s, rest 1.5 s, out 6 s. A wave runs up each wisp twice a breath
-       and sways wider as the breath comes in (the animate elements below); the steam rises and brightens with the
-       breath in, and the tea swells up in the cup, with a soft ripple spreading across it. Reduced motion: the site
-       shows the still teacup.svg instead, and these CSS movements stop too. */
-    #tea, #lemon, #steam, #ripple { transform-box: fill-box; animation-duration: 11.5s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(.45,0,.55,1); }
-    #tea { transform-origin: 50% 62%; animation-name: tea-swell; }
-    #lemon { transform-origin: 50% 100%; animation-name: lemon-swell; }
-    #tea .swirl { animation: swirl-glow 11.5s cubic-bezier(.45,0,.55,1) infinite; }
-    #steam { transform-origin: 50% 100%; animation-name: steam-rise; animation-delay: .3s; }
-    #ripple { transform-origin: 50% 50%; animation-name: ripple; animation-timing-function: ease-out; }
-    @keyframes tea-swell { 0%, 100% { transform: translateY(0) scale(1, 1); } 35%, 48% { transform: translateY(-9px) scale(1.03, 1.2); } }
-    @keyframes lemon-swell { 0%, 100% { transform: translateY(0); } 35%, 48% { transform: translateY(-9px); } }
-    @keyframes swirl-glow { 0%, 100% { opacity: .7; } 35%, 48% { opacity: 1; } }
+    /* The steam waves with the breath (Cassidy, 27 Dec 2026), and the tea keeps still but for a simple, subtle ripple
+       (Cassidy, 29 Dec 2026). One slow breath, at the site's own pace: in 4 s, rest 1.5 s, out 6 s. A wave runs up each
+       wisp twice a breath and sways wider as the breath comes in (the animate elements below); the steam rises and
+       brightens with the breath in. On the tea, soft rings spread out and fade, one after another. Reduced motion:
+       the site shows the still teacup.svg instead, and these CSS movements stop too. */
+    #steam, .ripple { transform-box: fill-box; animation-iteration-count: infinite; }
+    #steam { transform-origin: 50% 100%; animation: steam-rise 11.5s cubic-bezier(.45,0,.55,1) .3s infinite; }
+    .ripple { transform-origin: 50% 50%; opacity: 0; animation: ripple 5.75s ease-out infinite; }
+    .ripple.r2 { animation-delay: 1.9s; }
+    .ripple.r3 { animation-delay: 3.8s; }
     @keyframes steam-rise { 0%, 100% { transform: translateY(0) scaleY(1); opacity: .72; } 35%, 48% { transform: translateY(-10px) scaleY(1.04); opacity: 1; } }
-    @keyframes ripple { 0% { transform: scale(.25); opacity: 0; } 8% { opacity: .55; } 40% { transform: scale(1); opacity: 0; } 100% { transform: scale(1); opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) { #tea, #lemon, #steam, #ripple, #tea .swirl { animation: none; } #ripple { opacity: 0; } }
+    @keyframes ripple { 0% { transform: scale(.15); opacity: 0; } 15% { opacity: .65; } 100% { transform: scale(1); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { #steam, .ripple { animation: none; } .ripple { opacity: 0; } }
   </style>
 
   <g mask="url(#steamFade)">
@@ -70,9 +66,11 @@
   <g id="tea">
     <ellipse cx="740" cy="447" rx="246" ry="57" fill="url(#tea)"/>
     <g clip-path="url(#teaClip)">
-      <path class="swirl" d="M560 440 C 600 420, 690 418, 700 440 C 708 458, 650 465, 625 452 C 610 444, 640 432, 668 438" fill="none" stroke="#F8DE9B" stroke-width="9" stroke-linecap="round"/>
+      <path d="M560 440 C 600 420, 690 418, 700 440 C 708 458, 650 465, 625 452 C 610 444, 640 432, 668 438" fill="none" stroke="#F8DE9B" stroke-width="9" stroke-linecap="round"/>
       <ellipse cx="740" cy="430" rx="246" ry="22" fill="#B87318" opacity="0.18"/>
-      <ellipse id="ripple" cx="740" cy="450" rx="200" ry="44" fill="none" stroke="#FCE7A8" stroke-width="6" opacity="0"/>
+      <ellipse class="ripple r1" cx="690" cy="447" rx="190" ry="44" fill="none" stroke="#FCE7A8" stroke-width="5"/>
+      <ellipse class="ripple r2" cx="690" cy="447" rx="190" ry="44" fill="none" stroke="#FCE7A8" stroke-width="5"/>
+      <ellipse class="ripple r3" cx="690" cy="447" rx="190" ry="44" fill="none" stroke="#FCE7A8" stroke-width="5"/>
     </g>
   </g>
 
