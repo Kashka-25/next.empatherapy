@@ -5,6 +5,7 @@ import { getStore } from '@/lib/store/index.mjs';
 import { loadContent } from '@/lib/content-store.mjs';
 import { editorValues } from '@/lib/proposals.mjs';
 import AlchemistEditor from '@/components/admin/AlchemistEditor';
+import PhotoPreview from '@/components/admin/PhotoPreview';
 import { saveOwnProfileAction } from '../../actions';
 
 export const metadata = { title: 'Your profile' };
@@ -26,6 +27,8 @@ export default async function PortalProfile({ searchParams }) {
       {searchParams?.saved ? <p className="admin-flash" role="status">Saved and live. <Link href={`/alchemists/${profile.slug}`} target="_blank" className="link-arrow">See your public profile</Link></p> : null}
       {searchParams?.same ? <p className="admin-flash" role="status">Nothing was different, so nothing changed.</p> : null}
       {profile.pending ? <p className="demo-note" role="status">You sent changes for review earlier. They are shown in the editor below: saving now puts them live.</p> : null}
+
+      <PhotoPreview alchemist={profile} manageHref="/admin/portal/photos" own />
 
       <AlchemistEditor action={saveOwnProfileAction} id={profile.id} initial={editorValues(profile)} locked={locked} modalityOptions={content.modalities} portal />
     </div>

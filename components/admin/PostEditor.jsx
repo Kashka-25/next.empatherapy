@@ -1,5 +1,5 @@
 'use client';
-import { useFormState } from 'react-dom';
+import { useActionState } from 'react';
 import { Text, Area, Select, Checks, Check, Section } from './fields';
 import { POST_KINDS, KIND_LABEL, KIND_HELP, STATUS_LABEL, LICENSE } from '@/lib/posts.mjs';
 
@@ -8,7 +8,7 @@ import { POST_KINDS, KIND_LABEL, KIND_HELP, STATUS_LABEL, LICENSE } from '@/lib/
  * choose the author and where the post stands. Errors sit next to their field and what was typed is kept.
  */
 export default function PostEditor({ action, initial, id, modalities, mode = 'portal', profiles = [], status = 'draft', authorName }) {
-  const [result, formAction] = useFormState(action, { errors: {}, values: null, attempt: 0 });
+  const [result, formAction] = useActionState(action, { errors: {}, values: null, attempt: 0 });
   const state = result ?? { errors: {}, values: null, attempt: 0 };
   const v = state.values ?? initial;
   const e = state.errors ?? {};

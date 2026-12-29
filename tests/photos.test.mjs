@@ -256,3 +256,10 @@ test('carousel photos ask for a copy sized to how wide they are drawn', async ()
   assert.equal(carouselSizes({ w: 1400, h: 933 }), '(max-width: 600px) 100vw, 576px'); // a wide one fills the phone
   assert.match(carouselSizes({}), /^\(max-width: 600px\) \d+px, \d+px$/); // no size known: a portrait shape
 });
+
+test('admin previews use a site-file photo\'s own path and stored photos go through /admin/media', async () => {
+  const { adminPhotoSrc } = await import('../lib/photos.mjs');
+  assert.equal(adminPhotoSrc({ id: 'cassidy-forest', src: '/alchemists/cassidy/forest.webp' }), '/alchemists/cassidy/forest.webp');
+  assert.equal(adminPhotoSrc({ id: 'a'.repeat(32) + '.jpg' }), `/admin/media/${'a'.repeat(32)}.jpg`);
+  assert.equal(adminPhotoSrc({ id: 'x', src: 'https://evil.example/x.jpg' }), '/admin/media/x');
+});

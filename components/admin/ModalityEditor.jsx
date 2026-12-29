@@ -1,5 +1,5 @@
 'use client';
-import { useFormState } from 'react-dom';
+import { useActionState } from 'react';
 import { Text, Area, Select, Checks, Check, Section } from './fields';
 import { THEMES, STYLES } from '@/lib/matching/vocabulary.mjs';
 import { CATEGORIES, ICON_NAMES } from '@/lib/admin-content.mjs';
@@ -7,7 +7,7 @@ import { CATEGORIES, ICON_NAMES } from '@/lib/admin-content.mjs';
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export default function ModalityEditor({ action, initial, id, otherModalities }) {
-  const [result, formAction] = useFormState(action, { errors: {}, values: null, attempt: 0 });
+  const [result, formAction] = useActionState(action, { errors: {}, values: null, attempt: 0 });
   // After a successful save the action redirects and the state is briefly empty, so never assume it is set.
   const state = result ?? { errors: {}, values: null, attempt: 0 };
   const v = state.values ?? initial;

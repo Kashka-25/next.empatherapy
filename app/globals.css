@@ -455,3 +455,13 @@ fieldset { border: 0; }
 .review blockquote { margin: 0; white-space: pre-line; font-size: 1.05rem; line-height: 1.6; }
 .review figcaption { color: var(--muted); font-size: 0.92rem; }
 .review-policy { color: var(--muted); font-size: 0.88rem; max-width: 42rem; }
+
+/* Photo previews above the profile editor (components/admin/PhotoPreview.jsx) */
+.photo-strip { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: 0.8rem; }
+.photo-strip li { display: grid; gap: 0.35rem; }
+.photo-strip img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); display: block; background: var(--parchment); }
+@media (max-width: 36rem) { .photo-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; } }
+
+/* Saving the profile editor: a note beside the button while it saves or when it did not save */
+.save-bar { gap: 0.8rem; align-items: center; flex-wrap: wrap; background: var(--surface); padding: 0.6rem 0.8rem; border-radius: var(--radius); box-shadow: 0 2px 12px rgba(0,0,0,0.08); justify-self: start; }
+.save-bar .error { margin: 0; }

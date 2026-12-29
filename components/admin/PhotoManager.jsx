@@ -1,4 +1,4 @@
-import { adminPhotoUrl, MAX_PHOTOS, photosOf, isApproved, focusStyle, DEFAULT_FOCUS } from '@/lib/photos.mjs';
+import { adminPhotoSrc, MAX_PHOTOS, photosOf, isApproved, focusStyle, DEFAULT_FOCUS } from '@/lib/photos.mjs';
 import FocusFields from './FocusFields.jsx';
 import { MAX_BYTES, MIN_SIDE } from '@/lib/images/inspect.mjs';
 import CropPicker from './CropPicker.jsx';
@@ -35,7 +35,7 @@ export default function PhotoManager({ alchemist, enabled, error, saved, mode = 
             <ol className="photo-grid">
               {photos.map((p, i) => (
                 <li key={p.id} className="photo-card">
-                  <img id={`pm-${p.id}`} src={adminPhotoUrl(p.id)} alt={p.alt} width={p.w} height={p.h} loading="lazy" style={focusStyle(p) ?? { objectPosition: `${DEFAULT_FOCUS.x}% ${DEFAULT_FOCUS.y}%` }} />
+                  <img id={`pm-${p.id}`} src={adminPhotoSrc(p)} alt={p.alt} width={p.w} height={p.h} loading="lazy" style={focusStyle(p) ?? { objectPosition: `${DEFAULT_FOCUS.x}% ${DEFAULT_FOCUS.y}%` }} />
                   <div className="stack" style={{ gap: '0.6rem' }}>
                     <p className="small">
                       {i === 0 ? <strong>Profile picture</strong> : `Photo ${i + 1}`}
