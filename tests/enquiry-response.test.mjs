@@ -53,9 +53,19 @@ test('what the client and the team are told', () => {
   assert.ok(yes.text.includes('would be glad to work with you') && yes.text.includes('Free on Thursdays.') && yes.text.includes('13 11 14'));
   const no = clientResponseEmail({ ...base, response: { choice: 'decline' } }, live, env);
   assert.equal(no.replyTo, undefined, 'a decline does not give out the Alchemist\'s address');
-  assert.ok(no.text.includes('unavailable for this request') && no.text.includes('https://empatherapy.co/alchemists') && !no.text.includes('A message from'));
+  assert.ok(no.text.includes('unavailable for this request') && no.text.includes('https://empatherapy.co/alchemists') && !no.text.includes('added a note'));
   const team = teamResponseEmail({ ...base, response: { choice: 'decline' } }, live, env);
   assert.equal(team.to, 'team@empatherapy.test');
   assert.ok(team.text.includes('declined') && team.text.includes('/admin/enquiries/enq-1'));
   assert.ok(!team.text.includes('alex@seeker.test') && !team.text.includes(good.message), 'no client details in the team email');
+});
+
+test('the Alchemist email reads as sentences, with Accept and Decline buttons, and never lets a message become markup', async () => {
+  const { enquiry } = await fresh();
+  const mail = alchemistEmail({ ...enquiry, message: 'Hi <script>alert(1)</script> & thanks', where: 'Goa', meet: 'online' }, live, env);
+  assert.ok(!/^(Where they are|How they would like to meet|Their message):/m.test(mail.text), 'no labelled lines');
+  assert.match(mail.text, /They are in Goa, and they would like to meet online\./);
+  assert.ok(mail.html.includes('&lt;script&gt;') && !mail.html.includes('<script>'));
+  assert.ok(mail.html.includes(`href="${respondLink(enquiry, 'accept', env).replace(/&/g, '&amp;')}"`) && mail.html.includes('>Decline</a>'));
+  assert.ok(mail.html.includes('If this does not feel like a good fit please respond to Empatherapy'));
 });
