@@ -31,3 +31,11 @@ test('each result lists only published Alchemists who offer it, with public deta
     }
   }
 });
+
+test('one or two letters only match names, so the list stays short', () => {
+  for (const r of searchModalities(entries, 's')) assert.ok(r.name.toLowerCase().split(' ').some((w) => w.includes('s')));
+});
+
+test('a feeling finds practices people explore it for', () => {
+  assert.ok(searchModalities(entries, 'stress').length > 0);
+});
