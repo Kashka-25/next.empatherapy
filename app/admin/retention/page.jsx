@@ -9,7 +9,7 @@ export const metadata = { title: 'Clean-up' };
 export default async function RetentionPage({ searchParams }) {
   await requireAdmin('retention');
   const store = getStore();
-  const found = store ? await findExpired(store) : { applications: [], counters: [], audit: [], enquiries: [], reviews: [] };
+  const found = store ? await findExpired(store) : { applications: [], counters: [], audit: [], enquiries: [], reviews: [], suggestions: [] };
 
   return (
     <div className="stack" style={{ gap: '2rem' }}>
@@ -29,6 +29,7 @@ export default async function RetentionPage({ searchParams }) {
           <li>Enquiries from Seekers are deleted {RETENTION_DAYS.enquiries / 30} months after they were last touched.</li>
           <li>Activity log entries (staff actions only) are deleted after 12 months.</li>
           <li>Hidden reviews are deleted {RETENTION_DAYS.hidden_reviews} days after they were hidden. Reviews that show stay until the person who wrote one asks for it to come down.</li>
+          <li>Suggested practices are deleted 12 months after they were sent.</li>
         </ul>
         <p style={{ color: 'var(--muted)' }}>The same rule is written on the public <a href="/privacy">privacy notice</a>. Change them together.</p>
       </section>
@@ -41,8 +42,8 @@ export default async function RetentionPage({ searchParams }) {
               {found.applications.map((a) => <li key={a.id}>{STATUS_LABEL[a.status] ?? a.status}, last touched {new Date(a.updated_at ?? a.created_at).toLocaleDateString('en-AU')}</li>)}
             </ul>
           ) : <p>No applications are due for deletion.</p>}
-          <p style={{ color: 'var(--muted)' }}>{found.enquiries.length} old {found.enquiries.length === 1 ? 'enquiry' : 'enquiries'}, {found.reviews.length} hidden {found.reviews.length === 1 ? 'review' : 'reviews'}, {found.counters.length} old spam-protection {found.counters.length === 1 ? 'counter' : 'counters'} and {found.audit.length} old activity {found.audit.length === 1 ? 'entry' : 'entries'} also due.</p>
-          {found.applications.length || found.counters.length || found.audit.length || found.enquiries.length || found.reviews.length ? (
+          <p style={{ color: 'var(--muted)' }}>{found.enquiries.length} old {found.enquiries.length === 1 ? 'enquiry' : 'enquiries'}, {found.reviews.length} hidden {found.reviews.length === 1 ? 'review' : 'reviews'}, {found.suggestions.length} old suggested {found.suggestions.length === 1 ? 'practice' : 'practices'}, {found.counters.length} old spam-protection {found.counters.length === 1 ? 'counter' : 'counters'} and {found.audit.length} old activity {found.audit.length === 1 ? 'entry' : 'entries'} also due.</p>
+          {found.applications.length || found.counters.length || found.audit.length || found.enquiries.length || found.reviews.length || found.suggestions.length ? (
             <form action={purgeExpiredAction}>
               <button type="submit" className="btn btn--honey">Permanently delete these</button>
             </form>

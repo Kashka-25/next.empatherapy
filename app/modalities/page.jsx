@@ -1,6 +1,8 @@
 import FadeIn from '@/components/ui/FadeIn';
 import Eyebrow from '@/components/ui/Eyebrow';
 import ModalityCard from '@/components/modalities/ModalityCard';
+import ModalityLookup from '@/components/modalities/ModalityLookup';
+import { lookupEntries } from '@/lib/modality-search.mjs';
 import { publicContent } from '@/lib/content-store.mjs';
 import { currentFeatures } from '@/lib/features.mjs';
 
@@ -12,7 +14,7 @@ export const metadata = {
 };
 
 export default async function ModalitiesPage() {
-  const { modalities } = await publicContent();
+  const { modalities, alchemists } = await publicContent();
   const features = await currentFeatures(new Date());
   const byId = (id) => modalities.find((m) => m.id === id);
   const featuredIds = new Set(features.map((f) => f.modality_id));
@@ -25,6 +27,16 @@ export default async function ModalitiesPage() {
           <Eyebrow>Explore Modalities</Eyebrow>
           <h1>A curious reader&rsquo;s guide to ways of caring for yourself</h1>
           <p className="lede">Every practice here is explained honestly: what it is, where it comes from, what it can feel like and where its limits are. We keep traditional belief, practitioner experience and research clearly apart.</p>
+        </div>
+      </section>
+
+      <section className="section" style={{ paddingBottom: '1rem' }} aria-labelledby="lookup-heading">
+        <div className="container container--narrow">
+          <div className="section-head">
+            <Eyebrow>Find a practice</Eyebrow>
+            <h2 id="lookup-heading">Look up a modality and meet who offers it</h2>
+          </div>
+          <ModalityLookup entries={lookupEntries(modalities, alchemists)} />
         </div>
       </section>
 

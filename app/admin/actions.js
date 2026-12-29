@@ -153,7 +153,7 @@ export async function changeOwnPasswordAction(formData) {
 export async function purgeExpiredAction() {
   const me = await requireAdmin('retention');
   const r = await purgeExpired(needStore());
-  await audit(me, 'retention_purge', 'retention', `Deleted ${r.applications} expired application(s), ${r.enquiries} old enquir${r.enquiries === 1 ? 'y' : 'ies'}, ${r.reviews} hidden review(s), ${r.counters} old spam-protection counter(s) and ${r.audit} old log entr${r.audit === 1 ? 'y' : 'ies'}`);
+  await audit(me, 'retention_purge', 'retention', `Deleted ${r.applications} expired application(s), ${r.enquiries} old enquir${r.enquiries === 1 ? 'y' : 'ies'}, ${r.reviews} hidden review(s), ${r.suggestions} old suggested practice(s), ${r.counters} old spam-protection counter(s) and ${r.audit} old log entr${r.audit === 1 ? 'y' : 'ies'}`);
   revalidatePath('/admin/retention');
   redirect(`/admin/retention?done=${r.applications}`);
 }
