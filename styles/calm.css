@@ -74,14 +74,22 @@
    centred, so one photo sits in the middle now and the next two join beside it. */
 .alchemist-icons { list-style: none; margin: 0.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(1.6rem, 5vw, 3.5rem); }
 .alchemist-icons > li { flex: 0 1 17rem; display: flex; justify-content: center; }
-.alchemist-icon { width: 100%; display: grid; justify-items: center; gap: 0.35rem; text-align: center; text-decoration: none; color: var(--ink); }
+.alchemist-icon { width: 100%; display: grid; justify-items: center; gap: 0.5rem; text-align: center; }
+.alchemist-icon__link { display: grid; justify-items: center; gap: 0.35rem; text-decoration: none; color: var(--ink); }
 .alchemist-icon__photo { width: 11rem; height: 11rem; border-radius: 50%; overflow: hidden; display: block; border: 5px solid var(--surface); box-shadow: var(--shadow-soft); transition: transform 0.3s ease, box-shadow 0.3s ease; margin-bottom: 0.5rem; }
 .alchemist-icon__photo img, .alchemist-icon__photo svg { width: 100%; height: 100%; display: block; object-fit: cover; }
-.alchemist-icon:hover .alchemist-icon__photo, .alchemist-icon:focus-visible .alchemist-icon__photo { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+.alchemist-icon__link:hover .alchemist-icon__photo, .alchemist-icon__link:focus-visible .alchemist-icon__photo { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
 .alchemist-icon__name { font-family: var(--font-display); font-size: 1.3rem; color: var(--botanical-deep); }
 .alchemist-icon__role { font-size: 0.95rem; color: var(--muted); }
 .alchemist-icon__line { font-size: 1.45rem; line-height: 1.2; color: var(--amber-text); }
-.alchemist-icon__mods { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; margin-top: 0.2rem; }
+.alchemist-icon__mods { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 0.35rem; }
+.mods-more { position: relative; }
+.mods-more > summary { list-style: none; cursor: pointer; font-weight: 700; }
+.mods-more > summary::-webkit-details-marker { display: none; }
+.mods-more[open] > summary { background: var(--lemon); }
+.mods-more__list { position: absolute; z-index: 6; top: calc(100% + 0.4rem); left: 50%; transform: translateX(-50%); width: max-content; max-width: min(17rem, 80vw); list-style: none; margin: 0; padding: 0.5rem 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-lift); text-align: left; }
+.mods-more__list a { display: block; padding: 0.4rem 1rem; color: var(--botanical-deep); text-decoration: none; font-size: 0.95rem; }
+.mods-more__list a:hover, .mods-more__list a:focus-visible { background: var(--lemon-soft); }
 .alchemist-icon__mods:empty { display: none; }
 .alchemist-icon__cta { margin-top: 0.3rem; }
 @media (max-width: 600px) {

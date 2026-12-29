@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { alchemists } from '../data/alchemists.mjs';
 import { modalities } from '../data/modalities.mjs';
 import { alchemistToForm, validateAlchemist } from '../lib/admin-content.mjs';
-import { mainModalitiesOf } from '../lib/content.mjs';
+import { mainModalitiesOf, photoPractices } from '../lib/content.mjs';
 
 const ctx = { alchemists, modalities };
 const cassidy = alchemists.find((a) => a.slug === 'cassidy-dugan');
@@ -40,4 +40,13 @@ test('a main practice must be one they offer, and chosen once', () => {
 test('a chosen practice they no longer offer is skipped on the homepage', () => {
   const a = { ...cassidy, main_modalities: ['no-such-practice', offered[3]] };
   assert.deepEqual(mainModalitiesOf(a, modalities).map((m) => m.slug), [offered[3]]);
+});
+
+test('two main practices show, and "+ more" starts with the third, then the rest', () => {
+  const a = { ...cassidy, main_modalities: [offered[4], offered[1], offered[3]] };
+  const { shown, more } = photoPractices(a, modalities);
+  assert.deepEqual(shown.map((m) => m.slug), [offered[4], offered[1]]);
+  assert.equal(more[0].slug, offered[3]);
+  assert.equal(shown.length + more.length, offered.filter((s) => modalities.some((m) => m.slug === s)).length);
+  assert.equal(new Set([...shown, ...more].map((m) => m.slug)).size, shown.length + more.length);
 });

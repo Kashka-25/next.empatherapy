@@ -7,7 +7,7 @@ import BreathMoment from '@/components/golden-pause/BreathMoment';
 import OpeningFilm from '@/components/golden-pause/OpeningFilm';
 import { publicContent } from '@/lib/content-store.mjs';
 import AlchemistPortrait from '@/components/alchemists/AlchemistPortrait';
-import { mainModalitiesOf } from '@/lib/content.mjs';
+import { photoPractices } from '@/lib/content.mjs';
 import '@/styles/calm.css';
 
 export const revalidate = 3600;
@@ -31,6 +31,24 @@ const beliefs = [
 
 /** How many Alchemist photos the Book a session row shows (Cassidy, 29 Dec 2026: her, with space for two more). */
 const BOOK_ROW = 3;
+
+/** Two main practices as tags, then "+ more" opening a small list of the rest (no script needed: a details element). */
+function PracticeTags({ practices: { shown, more }, name }) {
+  if (!shown.length) return null;
+  return (
+    <div className="alchemist-icon__mods">
+      {shown.map((m) => <span key={m.slug} className="tag tag--sage">{m.modality.name}</span>)}
+      {more.length ? (
+        <details className="mods-more">
+          <summary className="tag tag--honey" aria-label={`${more.length} more practices ${name} offers`}>+ {more.length} more</summary>
+          <ul className="mods-more__list">
+            {more.map((m) => <li key={m.slug}><Link href={`/modalities/${m.slug}`}>{m.modality.name}</Link></li>)}
+          </ul>
+        </details>
+      ) : null}
+    </div>
+  );
+}
 
 export default async function HomePage() {
   const { alchemists, modalities } = await publicContent();
@@ -86,19 +104,17 @@ export default async function HomePage() {
             </div>
             <ul className="alchemist-icons" data-count={bookable.length}>
               {bookable.map((a) => (
-                <li key={a.id ?? a.slug}>
-                  <Link href={`/alchemists/${a.slug}#ways-to-work`} className="alchemist-icon">
+                <li key={a.id ?? a.slug} className="alchemist-icon">
+                  {/* Cassidy, 29 Dec 2026: the photo shows their name, main offering, one-liner and main practices. Two main
+                      practices show; "+ more" opens a little list with the third and the rest of what they offer. */}
+                  <Link href={`/alchemists/${a.slug}#ways-to-work`} className="alchemist-icon__link">
                     <span className="alchemist-icon__photo"><AlchemistPortrait alchemist={a} label={false} sizes="(max-width: 600px) 9rem, 11rem" /></span>
                     <span className="alchemist-icon__name">{a.name}</span>
                     {a.offering_name || a.title ? <span className="alchemist-icon__role">{a.offering_name || a.title}</span> : null}
                     {a.tagline ? <span className="hand alchemist-icon__line">{a.tagline}</span> : null}
-                    {/* Cassidy, 29 Dec 2026: the photo shows their name, main offering and modalities, and their one-liner.
-                        The modalities are the up to three main practices the Alchemist chose in their profile editor. */}
-                    <span className="alchemist-icon__mods">
-                      {mainModalitiesOf(a, modalities).map((m) => <span key={m.slug} className="tag tag--sage">{m.modality.name}</span>)}
-                    </span>
-                    <span className="link-arrow alchemist-icon__cta">Book with {a.name.split(' ')[0]}</span>
                   </Link>
+                  <PracticeTags practices={photoPractices(a, modalities)} name={a.name.split(' ')[0]} />
+                  <Link href={`/alchemists/${a.slug}#ways-to-work`} className="link-arrow alchemist-icon__cta" aria-label={`Book with ${a.name}`}>Book with {a.name.split(' ')[0]}</Link>
                 </li>
               ))}
             </ul>
