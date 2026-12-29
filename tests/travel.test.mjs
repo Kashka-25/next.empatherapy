@@ -107,9 +107,9 @@ test('an enquiry can say where the Seeker is and how they would like to meet, an
 
 test('the Alchemist email includes where they are and how they would like to meet', () => {
   const mail = alchemistEmail({ id: 'e1', name: 'Alex', email: 'alex@example.com', message: 'Hello there', where: 'Goa', meet: 'either' }, traveller, {});
-  assert.match(mail.text, /Where they are: Goa/);
-  assert.match(mail.text, /How they would like to meet: Either is fine/);
-  assert.doesNotMatch(alchemistEmail({ id: 'e1', name: 'Alex', email: 'a@b.co', message: 'Hi' }, traveller, {}).text, /Where they are/);
+  assert.match(mail.text, /They are in Goa/);
+  assert.match(mail.text, /would like to meet online or in person, whichever suits/);
+  assert.doesNotMatch(alchemistEmail({ id: 'e1', name: 'Alex', email: 'a@b.co', message: 'Hi' }, traveller, {}).text, /They are in/);
 });
 
 test('while site enquiries are closed, the email fallback carries the whole message to the right address', () => {
@@ -171,7 +171,7 @@ test('a booking request carries the chosen session to the email and the fallback
   assert.match(link, /Booking request: IntoTheLighthouse, from Alex Rivers/);
   assert.match(link, /I would like to book: IntoTheLighthouse/);
   const cass = alchemists.find((a) => a.id === 'alch-cassidy');
-  assert.match(alchemistEmail({ id: 'e1', name: 'Alex', email: 'a@b.co', message: 'Hi', session: 'IntoTheLighthouse' }, cass, {}).text, /Session they would like to book: IntoTheLighthouse/);
+  assert.match(alchemistEmail({ id: 'e1', name: 'Alex', email: 'a@b.co', message: 'Hi', session: 'IntoTheLighthouse' }, cass, {}).text, /would love to connect, ideally for IntoTheLighthouse\./);
 });
 
 test('while the site stores nothing, booking is one press into the Seeker\'s own email, and Copy covers anyone without an email app', async () => {
