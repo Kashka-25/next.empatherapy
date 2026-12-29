@@ -6,6 +6,7 @@ import { loadContent } from '@/lib/content-store.mjs';
 import { alchemistToForm } from '@/lib/admin-content.mjs';
 import AlchemistEditor from '@/components/admin/AlchemistEditor';
 import PhotoManager from '@/components/admin/PhotoManager';
+import PhotoPreview from '@/components/admin/PhotoPreview';
 import { getBlobStore } from '@/lib/images/blobs.mjs';
 import { describeChanges } from '@/lib/proposals.mjs';
 import { FOUNDER_ID } from '@/lib/delete-alchemist.mjs';
@@ -83,6 +84,8 @@ export default async function EditAlchemistPage({ params, searchParams }) {
         </section>
       ) : null}
       {isNew ? <p className="demo-note">New profiles start as hidden drafts. They go public only when published <em>and</em> verified, after you have checked their training and registration.</p> : null}
+
+      {a ? <PhotoPreview alchemist={a} manageHref="#photos" /> : null}
 
       <AlchemistEditor
         action={saveAlchemistAction}

@@ -243,7 +243,7 @@ const formValues = (fd) => {
   return raw;
 };
 
-/** Used with useFormState: returns errors and the typed values when something needs fixing, redirects when saved. */
+/** Used with useActionState: returns errors and the typed values when something needs fixing, redirects when saved. */
 export async function saveAlchemistAction(_prev, formData) {
   const me = await requireAdmin('content');
   const store = needStore();
@@ -490,7 +490,7 @@ export async function cancelTwoStepAction() {
   accountBack('x=1');
 }
 
-/** Used with useFormState: returns an error, or the recovery codes (shown once). */
+/** Used with useActionState: returns an error, or the recovery codes (shown once). */
 export async function confirmTwoStepAction(_prev, formData) {
   const me = await requireAdmin();
   const store = needStore();
@@ -559,7 +559,7 @@ async function ownProfile(store, me) {
   return { content, profile };
 }
 
-/** Used with useFormState. An Alchemist's own changes go live on saving (checked by every publishing rule). */
+/** Used with useActionState. An Alchemist's own changes go live on saving (checked by every publishing rule). */
 export async function saveOwnProfileAction(_prev, formData) {
   const me = await requirePortal();
   const store = needStore();
@@ -656,7 +656,7 @@ export async function portalUpdateEnquiryAction(formData) {
 /* ---------- the knowledge feed ---------- */
 const postLabel = (title) => `"${String(title).slice(0, 60)}"`;
 
-/** Used with useFormState. An Alchemist saves a draft or sends a post for review. Editing a live post takes it offline until it is approved again. */
+/** Used with useActionState. An Alchemist saves a draft or sends a post for review. Editing a live post takes it offline until it is approved again. */
 export async function portalSavePostAction(_prev, formData) {
   const me = await requirePortal();
   const store = needStore();
@@ -689,7 +689,7 @@ export async function portalDeletePostAction(formData) {
   redirect('/admin/portal/posts?deleted=1');
 }
 
-/** Used with useFormState. The team writes or edits a post for any real profile, and sets where it stands. */
+/** Used with useActionState. The team writes or edits a post for any real profile, and sets where it stands. */
 export async function savePostAction(_prev, formData) {
   const me = await requireAdmin('content');
   const store = needStore();

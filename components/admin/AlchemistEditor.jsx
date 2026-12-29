@@ -1,20 +1,56 @@
 'use client';
-import { useFormState } from 'react-dom';
+import { useActionState, useEffect, useRef } from 'react';
 import { Text, Area, Select, Checks, Check, Section } from './fields';
 import { SessionRows, SlidingScale, TravelRows } from './RowEditors';
 
+const MULTI = ['delivery_formats'];
+/** What was typed, so nothing is lost when a save does not go through. */
+const typed = (fd) => {
+  const raw = Object.fromEntries([...fd.entries()].filter(([k]) => !k.startsWith('$')));
+  for (const k of MULTI) raw[k] = fd.getAll(k);
+  return raw;
+};
+// A save that ends by moving to the saved page arrives here as a navigation signal: it must be passed on, not caught.
+const isNavigation = (err) => typeof err?.digest === 'string' && /^NEXT_(REDIRECT|NOT_FOUND|HTTP_ERROR)/.test(err.digest);
+
 export default function AlchemistEditor({ action, initial, id, locked, modalityOptions, portal = false }) {
-  const [result, formAction] = useFormState(action, { errors: {}, values: null, attempt: 0 });
+  // A save that fails on the way (the connection drops, or the site was updated while the page was open) says so,
+  // keeps what was typed, and never fails silently.
+  const save = async (prev, formData) => {
+    try {
+      return await action(prev, formData);
+    } catch (err) {
+      if (isNavigation(err)) throw err;
+      return { errors: { _form: 'That did not save: the connection to Empatherapy was interrupted, or the site was just updated. Your writing is still here. Press save again; if it still does not save, copy anything long, then reload the page.' }, values: typed(formData), attempt: Date.now() };
+    }
+  };
+  const [result, formAction, saving] = useActionState(save, { errors: {}, values: null, attempt: 0 });
   // After a successful save the action redirects and the state is briefly empty, so never assume it is set.
   const state = result ?? { errors: {}, values: null, attempt: 0 };
   const v = state.values ?? initial;
   const e = state.errors ?? {};
+  const fieldErrors = Object.entries(e).filter(([k]) => k !== '_form');
   const failed = Object.keys(e).length > 0;
+  const formRef = useRef(null);
+
+  // When something needs fixing, bring the first marked field into view and put the cursor there,
+  // so a press of the button at the bottom of a long form never seems to do nothing.
+  useEffect(() => {
+    if (!state.attempt || !failed) return;
+    const form = formRef.current;
+    // The first marked field in reading order: a field marked invalid, or the note under a row editor or a group of choices.
+    const first = form?.querySelector('[aria-invalid="true"], .field > .error, fieldset .error') ?? form?.querySelector('[data-error-summary]');
+    if (first) {
+      first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (first.matches('input, textarea, select, [tabindex]')) first.focus({ preventScroll: true });
+    }
+  }, [state.attempt, failed]);
 
   return (
-    <form action={formAction} key={state.attempt} className="stack" style={{ gap: '1.4rem' }} noValidate>
+    <form ref={formRef} action={formAction} key={state.attempt} className="stack" style={{ gap: '1.4rem' }} noValidate aria-busy={saving || undefined}>
       <input type="hidden" name="id" value={id} />
-      {failed ? <p className="error" role="alert">Some things need another look. Nothing was saved. The first one is marked below.</p> : null}
+      {e._form ? <p className="error" role="alert" data-error-summary tabIndex={-1}>{e._form}</p> : null}
+      {fieldErrors.length ? <p className="error" role="alert" data-error-summary tabIndex={-1}>Some things need another look. Nothing was saved. The first one is marked below.</p> : null}
 
       <Section title="The basics">
         <div className="filters__row">
@@ -88,8 +124,11 @@ export default function AlchemistEditor({ action, initial, id, locked, modalityO
         </div>
       </Section>}
 
-      <div className="row" style={{ position: 'sticky', bottom: '1rem', zIndex: 5 }}>
-        <button type="submit" className="btn btn--honey btn--lg">{portal ? 'Save and publish my changes' : 'Save changes'}</button>
+      <div className="row save-bar" style={{ position: 'sticky', bottom: '1rem', zIndex: 5 }}>
+        <button type="submit" className="btn btn--honey btn--lg" disabled={saving} aria-disabled={saving || undefined}>{saving ? 'Saving, one moment…' : portal ? 'Save and publish my changes' : 'Save changes'}</button>
+        <span role="status" aria-live="polite" className="small">
+          {saving ? null : e._form ? <span className="error">Not saved. See the note at the top.</span> : fieldErrors.length ? <span className="error">Not saved yet: {fieldErrors[0][1]}</span> : null}
+        </span>
       </div>
     </form>
   );

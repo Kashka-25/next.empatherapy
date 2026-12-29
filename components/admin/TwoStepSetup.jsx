@@ -1,12 +1,12 @@
 'use client';
-import { useFormState } from 'react-dom';
+import { useActionState } from 'react';
 
 /**
  * The last step of turning on two-step sign-in: type the code your app shows. On success the recovery codes are
  * shown once, here, and never again.
  */
 export default function TwoStepConfirm({ action }) {
-  const [state, formAction] = useFormState(action, { error: null, codes: null });
+  const [state, formAction] = useActionState(action, { error: null, codes: null });
   const s = state ?? { error: null, codes: null };
 
   if (s.codes) {
