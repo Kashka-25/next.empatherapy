@@ -7,7 +7,7 @@ import BreathMoment from '@/components/golden-pause/BreathMoment';
 import OpeningFilm from '@/components/golden-pause/OpeningFilm';
 import { publicContent } from '@/lib/content-store.mjs';
 import AlchemistPortrait from '@/components/alchemists/AlchemistPortrait';
-import { modalitiesOf } from '@/lib/content.mjs';
+import { mainModalitiesOf } from '@/lib/content.mjs';
 import '@/styles/calm.css';
 
 export const revalidate = 3600;
@@ -92,9 +92,10 @@ export default async function HomePage() {
                     <span className="alchemist-icon__name">{a.name}</span>
                     {a.offering_name || a.title ? <span className="alchemist-icon__role">{a.offering_name || a.title}</span> : null}
                     {a.tagline ? <span className="hand alchemist-icon__line">{a.tagline}</span> : null}
-                    {/* Cassidy, 29 Dec 2026: the photo shows their name, main offering and modalities, and their one-liner. */}
+                    {/* Cassidy, 29 Dec 2026: the photo shows their name, main offering and modalities, and their one-liner.
+                        The modalities are the up to three main practices the Alchemist chose in their profile editor. */}
                     <span className="alchemist-icon__mods">
-                      {modalitiesOf(a, modalities).slice(0, 3).map((m) => <span key={m.slug} className="tag tag--sage">{m.modality.name}</span>)}
+                      {mainModalitiesOf(a, modalities).map((m) => <span key={m.slug} className="tag tag--sage">{m.modality.name}</span>)}
                     </span>
                     <span className="link-arrow alchemist-icon__cta">Book with {a.name.split(' ')[0]}</span>
                   </Link>
