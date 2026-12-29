@@ -5,9 +5,8 @@ import Eyebrow from '@/components/ui/Eyebrow';
 import { Lighthouse } from '@/components/art/Botanicals';
 import BreathMoment from '@/components/golden-pause/BreathMoment';
 import OpeningFilm from '@/components/golden-pause/OpeningFilm';
-import { DEFAULT_SLIDING_NOTE } from '@/lib/pricing-rows.mjs';
 import { publicContent } from '@/lib/content-store.mjs';
-import { currentTravel, sayWhen } from '@/lib/travel.mjs';
+import AlchemistPortrait from '@/components/alchemists/AlchemistPortrait';
 import '@/styles/calm.css';
 
 export const revalidate = 3600;
@@ -29,14 +28,15 @@ const beliefs = [
   { t: 'There are many pathways', p: 'No single practice or person is right for everyone.' },
 ];
 
-const lower = (s) => s.replace(/^(Now|From)/, (w) => w.toLowerCase());
+/** How many Alchemist photos the Book a session row shows (Cassidy, 29 Dec 2026: her, with space for two more). */
+const BOOK_ROW = 3;
 
 export default async function HomePage() {
   const { alchemists } = await publicContent();
   const founder = alchemists.find((a) => !a.demo && a.verification_status === 'founder') ?? alchemists.find((a) => !a.demo);
   const first = founder?.name.split(' ')[0];
-  const travel = founder ? currentTravel(founder).slice(0, 2) : [];
-  const sessions = (founder?.pricing.sessions ?? []).filter((s) => s.title !== 'IntoTheLighthouse');
+  const real = alchemists.filter((a) => !a.demo);
+  const bookable = (founder ? [founder, ...real.filter((a) => a !== founder)] : real).slice(0, BOOK_ROW);
 
   return (
     <>
@@ -72,29 +72,32 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 2. Booking: Cassidy's own practice, in her words */}
-      {founder ? (
+      {/* 2. Booking: one round photo for each Alchemist (Cassidy, 29 Dec 2026: "make the book a session on the home page
+          ... the image icon of the Alchemists"). The founder comes first; the row holds three, so two more appear beside
+          her as they join. A tap opens that Alchemist's ways to work together, where each session has its booking link. */}
+      {bookable.length ? (
         <section className="section section--lemon" id="book">
           <div className="container">
-            <div className="section-head">
+            <div className="section-head section-head--center">
               <Eyebrow>Book a session</Eyebrow>
-              <h2>Sessions with {first}, our founding practitioner</h2>
-              <p>Choose a session and {first} will reply by email to find a time with you.{travel.length ? ` ${travel.map((s) => `${s.place}: ${lower(sayWhen(s))}`).join('. ')}.` : ''}</p>
+              <h2>{bookable.length === 1 ? `Book a session with ${first}` : 'Choose who you would like to see'}</h2>
+              <p>Tap a photo to see the ways to work together and book a session.</p>
             </div>
-            <div className="session-boxes">
-              {sessions.map((s) => (
-                <div className="session-box" key={s.title}>
-                  <h3>{s.title}</h3>
-                  <span className="session-box__meta">{s.duration} · {s.price}</span>
-                  <p>{s.description}</p>
-                  <Link href={`/book?session=${encodeURIComponent(s.title)}`} className="link-arrow">Book this session</Link>
-                </div>
+            <ul className="alchemist-icons" data-count={bookable.length}>
+              {bookable.map((a) => (
+                <li key={a.id ?? a.slug}>
+                  <Link href={`/alchemists/${a.slug}#ways-to-work`} className="alchemist-icon">
+                    <span className="alchemist-icon__photo"><AlchemistPortrait alchemist={a} label={false} sizes="(max-width: 600px) 9rem, 11rem" /></span>
+                    <span className="alchemist-icon__name">{a.name}</span>
+                    {a.offering_name || a.title ? <span className="alchemist-icon__role">{a.offering_name || a.title}</span> : null}
+                    <span className="link-arrow alchemist-icon__cta">Book with {a.name.split(' ')[0]}</span>
+                  </Link>
+                </li>
               ))}
-            </div>
-            {founder.pricing.sliding_scale ? (
-              <div className="note-box"><p><strong>{first}&rsquo;s sliding scale.</strong> {founder.pricing.sliding_note || DEFAULT_SLIDING_NOTE}</p></div>
+            </ul>
+            {real.length > BOOK_ROW ? (
+              <p style={{ marginTop: '1.6rem', textAlign: 'center' }}><Link href="/alchemists" className="link-arrow">Meet all our Alchemists</Link></p>
             ) : null}
-            <p style={{ marginTop: '1.4rem' }}><Link href={`/alchemists/${founder.slug}`} className="link-arrow">Meet {first}</Link></p>
           </div>
         </section>
       ) : null}

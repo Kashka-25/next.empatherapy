@@ -204,7 +204,7 @@ export default async function AlchemistPage({ params }) {
             </section>
           ) : null}
 
-          <section className="profile-section" aria-labelledby="price-h">
+          <section className="profile-section" id="ways-to-work" aria-labelledby="price-h">
             <Eyebrow>Sessions and pricing</Eyebrow>
             <h2 id="price-h">Ways to work together</h2>
             {canEnquire && a.pricing.sessions.length ? <p style={{ marginTop: '-0.4rem' }}>Choose a way below and the booking form opens with it filled in.</p> : null}
