@@ -106,6 +106,7 @@ export default async function HomePage() {
           <div className="stack">
             <Eyebrow>IntoTheLighthouse</Eyebrow>
             <h2>Fifteen minutes with someone who cares.</h2>
+            <p className="lh-beacon">IntoTheLighthouse is the beacon of safe ground when someone is facing a turbulent sea.</p>
             <p className="lede" style={{ color: 'rgba(238,243,238,.85)' }}>A 15-minute conversation with a compassionate, trained ear, by donation: give what you feel the time was worth. It is a growing movement, and practitioners who share the vision can offer it too.</p>
             <div className="row">
               <Button href={`/book?session=${encodeURIComponent('IntoTheLighthouse')}`} variant="lantern">Book IntoTheLighthouse</Button>
