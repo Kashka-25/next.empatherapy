@@ -103,3 +103,9 @@
   .alchemist-icon__photo { width: 9rem; height: 9rem; }
 }
 @media (prefers-reduced-motion: reduce) { .alchemist-icon__photo { transition: none; } }
+
+/* The location filter above the Book a session photos (Cassidy, 29 Dec 2026). */
+.place-row__picker { display: flex; justify-content: center; text-align: center; margin: 0 auto 1.8rem; max-width: 40rem; }
+.place-row__picker .chips { justify-content: center; }
+#book .place-none { text-align: center; }
+.alchemist-icon__where { display: block; margin-top: 0.2rem; font-size: 0.88rem; font-weight: 600; color: var(--botanical-deep); text-align: center; }

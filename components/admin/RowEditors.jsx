@@ -78,7 +78,7 @@ export function TravelRows({ value, error, portal = false }) {
   return (
     <fieldset className="field rows-editor" aria-describedby={error ? 'travel-err' : undefined}>
       <legend>Where you will be (optional, for travelling Alchemists)</legend>
-      <span className="hint">Dates as 2027-01 for a whole month, or 2027-01-27 for a day. Leave the end empty if you are not sure. Stops that have ended disappear by themselves.</span>
+      <span className="hint">Dates as 2027-01 for a whole month, or 2027-01-27 for a day. Leave the end empty if you are not sure. Stops that have ended disappear by themselves. If you work in person, each place shows in the location filter, by the town before the comma.</span>
       <input type="hidden" name="travel" value={travelToText(rows)} />
       {rows.map((r, i) => (
         <div className="row-card" key={i}>
