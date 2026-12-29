@@ -7,6 +7,7 @@ import BreathMoment from '@/components/golden-pause/BreathMoment';
 import OpeningFilm from '@/components/golden-pause/OpeningFilm';
 import { publicContent } from '@/lib/content-store.mjs';
 import AlchemistPortrait from '@/components/alchemists/AlchemistPortrait';
+import { modalitiesOf } from '@/lib/content.mjs';
 import '@/styles/calm.css';
 
 export const revalidate = 3600;
@@ -32,7 +33,7 @@ const beliefs = [
 const BOOK_ROW = 3;
 
 export default async function HomePage() {
-  const { alchemists } = await publicContent();
+  const { alchemists, modalities } = await publicContent();
   const founder = alchemists.find((a) => !a.demo && a.verification_status === 'founder') ?? alchemists.find((a) => !a.demo);
   const first = founder?.name.split(' ')[0];
   const real = alchemists.filter((a) => !a.demo);
@@ -90,6 +91,11 @@ export default async function HomePage() {
                     <span className="alchemist-icon__photo"><AlchemistPortrait alchemist={a} label={false} sizes="(max-width: 600px) 9rem, 11rem" /></span>
                     <span className="alchemist-icon__name">{a.name}</span>
                     {a.offering_name || a.title ? <span className="alchemist-icon__role">{a.offering_name || a.title}</span> : null}
+                    {a.tagline ? <span className="hand alchemist-icon__line">{a.tagline}</span> : null}
+                    {/* Cassidy, 29 Dec 2026: the photo shows their name, main offering and modalities, and their one-liner. */}
+                    <span className="alchemist-icon__mods">
+                      {modalitiesOf(a, modalities).slice(0, 3).map((m) => <span key={m.slug} className="tag tag--sage">{m.modality.name}</span>)}
+                    </span>
                     <span className="link-arrow alchemist-icon__cta">Book with {a.name.split(' ')[0]}</span>
                   </Link>
                 </li>
