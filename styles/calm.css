@@ -87,9 +87,16 @@
 .mods-more > summary { list-style: none; cursor: pointer; font-weight: 700; }
 .mods-more > summary::-webkit-details-marker { display: none; }
 .mods-more[open] > summary { background: var(--lemon); }
-.mods-more__list { position: absolute; z-index: 6; top: calc(100% + 0.4rem); left: 50%; transform: translateX(-50%); width: max-content; max-width: min(17rem, 80vw); list-style: none; margin: 0; padding: 0.5rem 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-lift); text-align: left; }
-.mods-more__list a { display: block; padding: 0.4rem 1rem; color: var(--botanical-deep); text-decoration: none; font-size: 0.95rem; }
-.mods-more__list a:hover, .mods-more__list a:focus-visible { background: var(--lemon-soft); }
+/* The "+ more" list in the brand's look (Cassidy, 29 Dec 2026): a parchment card with a honey edge and a small pointer,
+   the practices as the same sage tags as above, warming to honey when pointed at. Each opens its modality page. */
+.mods-more__panel { position: absolute; z-index: 6; top: calc(100% + 0.7rem); left: 50%; transform: translateX(-50%); width: max-content; max-width: min(18rem, 86vw); padding: 0.9rem 1rem 1rem; background: var(--parchment); border: 1px solid var(--lemon); border-top: 3px solid var(--honey); border-radius: var(--radius); box-shadow: var(--shadow-lift); text-align: center; animation: mods-more-in 0.25s ease-out; }
+.mods-more__panel::before { content: ''; position: absolute; top: calc(-0.55rem - 3px); left: 50%; transform: translateX(-50%); border: 0.55rem solid transparent; border-top: 0; border-bottom-color: var(--honey); }
+.mods-more__panel .eyebrow { font-size: 0.68rem; margin: 0 0 0.6rem; }
+.mods-more__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
+.mods-more__list .tag { text-decoration: none; transition: background 0.2s, border-color 0.2s, color 0.2s; }
+.mods-more__list .tag:hover, .mods-more__list .tag:focus-visible { background: var(--lemon-soft); border-color: var(--honey); color: var(--amber-text); }
+@keyframes mods-more-in { from { opacity: 0; transform: translate(-50%, -4px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@media (prefers-reduced-motion: reduce) { .mods-more__panel { animation: none; } }
 .alchemist-icon__mods:empty { display: none; }
 .alchemist-icon__cta { margin-top: 0.3rem; }
 @media (max-width: 600px) {

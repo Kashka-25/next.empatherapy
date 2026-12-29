@@ -41,9 +41,12 @@ function PracticeTags({ practices: { shown, more }, name }) {
       {more.length ? (
         <details className="mods-more">
           <summary className="tag tag--honey" aria-label={`${more.length} more practices ${name} offers`}>+ {more.length} more</summary>
-          <ul className="mods-more__list">
-            {more.map((m) => <li key={m.slug}><Link href={`/modalities/${m.slug}`}>{m.modality.name}</Link></li>)}
-          </ul>
+          <div className="mods-more__panel">
+            <p className="eyebrow">More of {name}&rsquo;s practices</p>
+            <ul className="mods-more__list">
+              {more.map((m) => <li key={m.slug}><Link href={`/modalities/${m.slug}`} className="tag tag--sage">{m.modality.name}</Link></li>)}
+            </ul>
+          </div>
         </details>
       ) : null}
     </div>
